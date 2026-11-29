@@ -20,6 +20,17 @@ It never trades, never connects to a broker, never downloads data and collects n
 
 New to trading? Read [LEARN.md](LEARN.md) first.
 
+## Quick start (no coding, no Claude Code, about 2 minutes)
+
+1. **[Download paper-checker.zip](https://github.com/MozartofCode/backtest-the-paper/raw/main/dist/paper-checker.zip)** (don't unzip it).
+2. In Claude (web, desktop or mobile app): **Settings > Capabilities**, switch on
+   **"Code execution and file creation"**.
+3. **Customize > Skills > + > Create skill > Upload a skill**, and choose the zip.
+
+Then start a chat, attach a paper (PDF) and your price file (CSV), and say *"Test this
+trading paper with paper-checker."* Want to try it first? Say *"Show me the
+paper-checker demo."*
+
 ## Which papers can it test?
 
 Any paper can go in. Every paper gets its rules extracted (with page numbers) and a report
@@ -70,8 +81,7 @@ skills and code execution as available on all plans, Free included.
 
 1. In Claude, open **Settings > Capabilities** and switch on **"Code execution and file
    creation"** (in newer layouts: "Create and edit files").
-2. Download [`dist/paper-checker.zip`](dist/paper-checker.zip) from this repository. On
-   GitHub, open the file and click **"Download raw file"**. Don't unzip it.
+2. **[Download paper-checker.zip](https://github.com/MozartofCode/backtest-the-paper/raw/main/dist/paper-checker.zip)** (a direct download; don't unzip it).
 3. In Claude, go to **Customize > Skills**, click **+**, then **Create skill > Upload a
    skill**, and choose the zip. Make sure the skill is switched on.
 

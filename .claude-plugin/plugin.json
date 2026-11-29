@@ -10,5 +10,8 @@
     "research",
     "education",
     "papers"
-  ]
+  ],
+  "author": {
+    "name": "Bertan Berker"
+  }
 }

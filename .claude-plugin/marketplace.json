@@ -1,7 +1,9 @@
 {
   "name": "paper-checker-marketplace",
   "description": "Marketplace for the paper-checker plugin.",
-  "owner": { "name": "paper-checker maintainers" },
+  "owner": {
+    "name": "Bertan Berker"
+  },
   "plugins": [
     {
       "name": "paper-checker",
