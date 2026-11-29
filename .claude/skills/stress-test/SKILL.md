@@ -15,6 +15,7 @@ A single backtest can be luck. This step asks: does the result survive small, fa
 **Writes:** `results/<paper-name>/stress.json`
 **Never modifies** `strategy.json`.
 
+
 ## Steps
 
 1. Run:

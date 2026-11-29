@@ -41,6 +41,8 @@ VALUES: Dict[str, Dict[str, str]] = {
         "PAPER_LOC": "usually in `papers/`",
         "DATA_LOC": "usually in `data/`",
         "SKILL_PREFIX": "",
+        "LOCATE": "",
+        "FETCH_NETWORK": "",
     },
     "plugin": {
         "PC": 'python3 "${CLAUDE_PLUGIN_ROOT}/paper_checker.py"',
@@ -50,6 +52,9 @@ VALUES: Dict[str, Dict[str, str]] = {
         "PAPER_LOC": "a PDF or text file the user points to",
         "DATA_LOC": "CSV files the user points to",
         "SKILL_PREFIX": "paper-checker:",
+        "LOCATE": "If a command below still shows `${CLAUDE_PLUGIN_ROOT}` literally instead of a folder path, find the plugin folder with `find / -name paper_checker.py -path \"*paper*\" 2>/dev/null | head -1` and use that file's folder in its place.\n",
+        "FETCH_NETWORK": " (in the Claude app the sandbox may only reach package sites; the "
+                         "user can allow *.yahoo.com under Settings > Capabilities > Domain allowlist)",
     },
     "claude_ai": {
         "PC": "python3 <SKILL_DIR>/paper_checker.py",
@@ -59,6 +64,9 @@ VALUES: Dict[str, Dict[str, str]] = {
         "PAPER_LOC": "uploaded by the user",
         "DATA_LOC": "uploaded by the user",
         "SKILL_PREFIX": "",
+        "LOCATE": "",
+        "FETCH_NETWORK": " (the Claude app's sandbox may only reach package sites; the user "
+                         "can allow *.yahoo.com under Settings > Capabilities > Domain allowlist)",
     },
 }
 

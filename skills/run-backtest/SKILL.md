@@ -13,6 +13,8 @@ allowed-tools: Read Bash(python3 *paper_checker.py* run *)
 **Writes:** `results/<paper-name>/results.json`
 **Never modifies** `strategy.json`.
 
+If a command below still shows `${CLAUDE_PLUGIN_ROOT}` literally instead of a folder path, find the plugin folder with `find / -name paper_checker.py -path "*paper*" 2>/dev/null | head -1` and use that file's folder in its place.
+
 ## Steps
 
 1. Read `feasibility.md`. If it says `NOT TESTABLE`, stop and say so.

@@ -18,6 +18,9 @@
     changes over time can come from a rate file.
   - Safety: the rules lock once confirmed, and every number and the verdict come from
     code. No look-ahead, proven by tests that scramble future prices and future rates.
+- **Optional price download** from Yahoo Finance (`fetch-data`, needs `yfinance`, asks
+  first). Verified against the real service in a scratch environment: `^DJI` from 1992,
+  `SPY` from 1993, a bad ticker reported cleanly.
 - **Packaging:**
   - claude.ai: `dist/paper-checker.zip`, one skill with all five steps.
   - Claude Code plugin: `.claude-plugin/` plus `skills/`.
@@ -26,7 +29,7 @@
 - **README** explains which papers can be tested, the five steps, and how to install and
   use them in the Claude app and in Claude Code. It covers running all steps at once or
   one at a time.
-- **77 tests pass**, also from a fresh clone, with no data or papers present:
+- **82 tests pass**, also from a fresh clone, with no data or papers present:
   `python3 -m unittest discover -s tests -t .`
 - No personal information in the repository or the zip. Data, papers and secrets are
   git-ignored.
@@ -45,6 +48,15 @@
   - when a paper tests many versions of a rule, only the one you pick is tested.
 - Many-stock papers are only as good as your data. Without stocks that later failed,
   results look better than they were.
+
+## Tested in the Claude app (so far)
+
+- Installing from GitHub works: Plugins > Add marketplace > `MozartofCode/backtest-the-paper`
+  > Paper Checker > Add.
+- In an **incognito** chat the skills can't load ("This skill cannot run in this
+  conversation"), because incognito has no code execution. The Claude in that chat said
+  so honestly and did not invent results.
+- A full run in a **normal** chat has not been done yet; it was stopped by usage limits.
 
 ## Not verified (I can't from here; you'll see these on your first run)
 

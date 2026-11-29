@@ -109,10 +109,32 @@ observation_date,TB3MS
 
 ## Where to get data
 
-paper-checker doesn't fetch data, and this guide doesn't recommend a provider. Many
-finance websites and central-bank statistics sites let you download historical prices or
-rates as CSV files for personal use. Check each site's terms: many allow personal
-downloads but not sharing the files.
+You can download prices yourself from any site whose terms allow it, or let paper-checker
+fetch them from Yahoo Finance.
+
+**Optional: automatic download from Yahoo Finance.** Ask Claude to "download the prices
+from Yahoo Finance", or run it yourself:
+
+```
+pip install yfinance
+python3 paper_checker.py fetch-data --symbols ^DJI,SPY --start 1990-01-01 --end 2024-12-31 --out data/prices.csv --accept-terms
+```
+
+- It uses `yfinance`, an unofficial library that isn't made or endorsed by Yahoo. It can
+  break when Yahoo changes its site.
+- **Personal use only.** Yahoo's terms don't allow sharing the downloaded data, so keep
+  the files to yourself (`data/` is git-ignored).
+- Prices are adjusted for splits and dividends. Weekly and monthly bars are dated at the
+  end of their period. A `prices.csv.source.json` file records what was downloaded and
+  when, and every report says the data came from Yahoo.
+- **Check the history length.** For example, Yahoo's Dow Jones index (`^DJI`) starts in
+  1992, long after many classic papers' samples began. The report shows the period
+  actually tested.
+- **No delisted stocks.** Yahoo only has stocks that still trade, so many-stock papers
+  will look better than they really were (survivorship bias).
+- In the Claude app, the code sandbox usually only reaches package sites. To allow the
+  download, add `*.yahoo.com` under **Settings > Capabilities > Domain allowlist**, or
+  just upload a file you downloaded yourself.
 
 ## Checking your files
 

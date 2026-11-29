@@ -172,3 +172,18 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     selection method, long/short mode, weighting, overlap); numeric ones are.
 49. **Results list at most 5,000 trades** (`trades_total` gives the full count), so
     many-stock results files stay small.
+
+## Optional Yahoo Finance download
+50. **Bring-your-own data stays the default.** `fetch-data` is opt-in: the user has to
+    agree (the skills ask first, and the command needs `--accept-terms`), because yfinance
+    is unofficial and Yahoo's terms allow personal use only.
+51. **yfinance is optional**, imported only by `fetch-data`; the engine stays standard-library
+    only. Prices are adjusted closes (`auto_adjust=True`), written as `adj_close` with
+    `source = YAHOO_FINANCE`, plus a `.source.json` provenance file.
+52. **Weekly/monthly bars are re-dated to the end of their period** (Yahoo dates them at the
+    start), so a price is never dated before it was known.
+53. **Every report names the data source** when it is Yahoo, and repeats the short-history
+    and no-delisted-stocks caveats.
+54. **Claude app install**: skills now live under Plugins. The README recommends adding the
+    repository as a marketplace (updates follow the repo); the zip remains as a fallback via
+    "Upload plugin". Incognito chats can't run code, so the skill can't load there.

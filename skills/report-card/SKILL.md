@@ -14,6 +14,8 @@ allowed-tools: Read Bash(python3 *paper_checker.py* tables *) Bash(python3 *pape
 **Writes:** `results/<paper-name>/report.md`
 **Never modifies** any other file.
 
+If a command below still shows `${CLAUDE_PLUGIN_ROOT}` literally instead of a folder path, find the plugin folder with `find / -name paper_checker.py -path "*paper*" 2>/dev/null | head -1` and use that file's folder in its place.
+
 ## Hard rules
 
 - **Numbers only from the engine.** Get them with:

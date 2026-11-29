@@ -8,14 +8,30 @@ allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *pa
 # check-feasibility
 
 **Input:** {{INPUT}}: the paper name (folder under `{{RESULTS}}/`) and one or more price
-CSV files the user supplied ({{DATA_LOC}}). Never download or scrape data. If the user has
-not given a data file, ask for one and explain the format in `{{ROOT}}/DATA.md` in plain
-words.
+CSV files the user supplied ({{DATA_LOC}}). Never download data without the user's
+explicit OK.
+
+**No price file?** Offer two choices and let the user pick:
+1. They download prices themselves and attach or point to the file (see `{{ROOT}}/DATA.md`).
+2. Optional automatic download from Yahoo Finance. First tell the user, in plain words:
+   it uses the unofficial `yfinance` library, it is for personal use only (no sharing the
+   files), Yahoo's history may start long after the paper's sample (for example the Dow
+   only from 1992), and Yahoo has no delisted stocks. Only with their OK run:
+
+   ```
+   {{PC}} fetch-data --symbols <tickers> --start <YYYY-MM-DD> --end <YYYY-MM-DD> --out {{RESULTS}}/<paper-name>/prices.csv --accept-terms
+   ```
+
+   Add `--frequency monthly` for monthly papers. If it says yfinance is missing, install
+   it with `pip install yfinance` (with the user's OK). If the download fails because the
+   network is blocked{{FETCH_NETWORK}}, tell the user and fall back to choice 1.
+
 
 **Reads:** `{{RESULTS}}/<paper-name>/strategy.json`
 **Writes:** `{{RESULTS}}/<paper-name>/feasibility.md`
 **Never modifies** `strategy.json`.
 
+{{LOCATE}}
 ## Steps
 
 1. Run:

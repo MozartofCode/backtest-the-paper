@@ -9,13 +9,30 @@ allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *pa
 # check-feasibility
 
 **Input:** `$ARGUMENTS`: the paper name (folder under `results/`) and one or more price
-CSV files the user supplied (CSV files the user points to). Never download or scrape data. If the user has
-not given a data file, ask for one and explain the format in `${CLAUDE_PLUGIN_ROOT}/DATA.md` in plain
-words.
+CSV files the user supplied (CSV files the user points to). Never download data without the user's
+explicit OK.
+
+**No price file?** Offer two choices and let the user pick:
+1. They download prices themselves and attach or point to the file (see `${CLAUDE_PLUGIN_ROOT}/DATA.md`).
+2. Optional automatic download from Yahoo Finance. First tell the user, in plain words:
+   it uses the unofficial `yfinance` library, it is for personal use only (no sharing the
+   files), Yahoo's history may start long after the paper's sample (for example the Dow
+   only from 1992), and Yahoo has no delisted stocks. Only with their OK run:
+
+   ```
+   python3 "${CLAUDE_PLUGIN_ROOT}/paper_checker.py" fetch-data --symbols <tickers> --start <YYYY-MM-DD> --end <YYYY-MM-DD> --out results/<paper-name>/prices.csv --accept-terms
+   ```
+
+   Add `--frequency monthly` for monthly papers. If it says yfinance is missing, install
+   it with `pip install yfinance` (with the user's OK). If the download fails because the
+   network is blocked (in the Claude app the sandbox may only reach package sites; the user can allow *.yahoo.com under Settings > Capabilities > Domain allowlist), tell the user and fall back to choice 1.
+
 
 **Reads:** `results/<paper-name>/strategy.json`
 **Writes:** `results/<paper-name>/feasibility.md`
 **Never modifies** `strategy.json`.
+
+If a command below still shows `${CLAUDE_PLUGIN_ROOT}` literally instead of a folder path, find the plugin folder with `find / -name paper_checker.py -path "*paper*" 2>/dev/null | head -1` and use that file's folder in its place.
 
 ## Steps
 

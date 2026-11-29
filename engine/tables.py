@@ -49,6 +49,14 @@ def portfolio_lines(results: dict) -> list:
     return out
 
 
+def source_lines(results: dict) -> list:
+    tags = {tag for f in results.get("data_files", []) for tag in f.get("source_tags", [])}
+    if "YAHOO_FINANCE" in tags:
+        return ["**Data source:** Yahoo Finance, downloaded with yfinance (unofficial; personal use). "
+                "History may be shorter than the paper's sample; no delisted stocks."]
+    return []
+
+
 def render(results: dict, stress: Optional[dict]) -> str:
     s, b = results["strategy"], results["benchmark_buy_and_hold"]
     out = []
@@ -65,6 +73,7 @@ def render(results: dict, stress: Optional[dict]) -> str:
         f"({results.get('periods_per_year', 252)} periods per year used for volatility and Sharpe).",
         *window_line(results),
         *portfolio_lines(results),
+        *source_lines(results),
         f"**Execution:** {results['execution']}.",
         "",
         f"| Measure | Strategy | Buy-and-hold {results['benchmark']} |",

@@ -8,6 +8,8 @@
     python3 -m engine tables     --strategy S.json --results results.json [--stress stress.json]
     python3 -m engine verdict    --results results.json [--stress stress.json]
     python3 -m engine synth      --out data/SYNTHETIC_prices.csv --symbols AAA,BBB --start 2005-01-01 --end 2020-12-31
+    python3 -m engine fetch-data --symbols ^DJI,SPY --start 1990-01-01 --end 2020-12-31 --out data/yahoo.csv --accept-terms
+                                 (OPTIONAL, needs `pip install yfinance`; see engine/fetch.py)
 
 Data options (inspect-data, check-data, run, stress):
     --data FILE or --data SYMBOL=FILE   repeat for several files (see DATA.md)
@@ -241,6 +243,42 @@ def cmd_synth(a) -> int:
     return 0
 
 
+def cmd_fetch_data(a) -> int:
+    from .fetch import NOTICE, FetchError, fetch, write
+    print("NOTE: " + NOTICE, file=sys.stderr)
+    if not a.accept_terms:
+        print("ERROR: add --accept-terms to confirm personal, non-redistributed use of Yahoo "
+              "Finance data (or download prices yourself; see DATA.md)", file=sys.stderr)
+        return 1
+    syms = [x.strip() for x in a.symbols.split(",") if x.strip()]
+    if not syms:
+        print("ERROR: give at least one symbol, e.g. --symbols ^DJI", file=sys.stderr)
+        return 1
+    if "SYNTHETIC" in os.path.basename(a.out).upper():
+        print("ERROR: real downloaded data must not be named SYNTHETIC", file=sys.stderr)
+        return 1
+    try:
+        series = fetch(syms, a.start, a.end, a.frequency)
+    except FetchError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    if not any(series.values()):
+        print("ERROR: Yahoo returned no prices for any symbol; check the tickers and dates",
+              file=sys.stderr)
+        return 1
+    summary = write(a.out, {s: r for s, r in series.items() if r},
+                    {"requested": {"symbols": syms, "start": a.start, "end": a.end,
+                                   "frequency": a.frequency}})
+    for sym, info in summary["symbols"].items():
+        print(f"{sym}: {info.get('rows', 0)} rows" +
+              (f", {info['first']} to {info['last']}" if info.get("rows") else f" ({info.get('note')})"))
+    missing = [s for s, r in series.items() if not r]
+    for s in missing:
+        print(f"{s}: no data returned (check the ticker)")
+    print(f"wrote {a.out} (+ {os.path.basename(a.out)}.source.json)")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python3 -m engine", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -304,6 +342,16 @@ def main(argv=None) -> int:
     g.add_argument("--end", required=True)
     g.add_argument("--seed", type=int, default=42)
     g.set_defaults(fn=cmd_synth)
+
+    fd = sub.add_parser("fetch-data", help="OPTIONAL: download prices from Yahoo Finance (needs yfinance)")
+    fd.add_argument("--symbols", required=True, help="comma-separated Yahoo tickers, e.g. ^DJI,SPY")
+    fd.add_argument("--start", required=True)
+    fd.add_argument("--end", required=True)
+    fd.add_argument("--out", required=True)
+    fd.add_argument("--frequency", choices=("daily", "weekly", "monthly"), default="daily")
+    fd.add_argument("--accept-terms", action="store_true",
+                    help="confirm personal, non-redistributed use of Yahoo Finance data")
+    fd.set_defaults(fn=cmd_fetch_data)
 
     a = p.parse_args(argv)
     try:

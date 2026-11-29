@@ -20,16 +20,21 @@ It never trades, never connects to a broker, never downloads data and collects n
 
 New to trading? Read [LEARN.md](LEARN.md) first.
 
-## Quick start (no coding, no Claude Code, about 2 minutes)
+## Quick start (no coding, no Claude Code)
 
-1. **[Download paper-checker.zip](https://github.com/MozartofCode/backtest-the-paper/raw/main/dist/paper-checker.zip)** (don't unzip it).
-2. In Claude (web, desktop or mobile app): **Settings > Capabilities**, switch on
-   **"Code execution and file creation"**.
-3. **Customize > Skills > + > Create skill > Upload a skill**, and choose the zip.
+In Claude (web or desktop app):
 
-Then start a chat, attach a paper (PDF) and your price file (CSV), and say *"Test this
-trading paper with paper-checker."* Want to try it first? Say *"Show me the
-paper-checker demo."*
+1. Open **[claude.ai/plugins](https://claude.ai/plugins)** (the Plugins page).
+2. Click **Add > Add marketplace > Add from a repository**, type
+   `MozartofCode/backtest-the-paper`, click **Sync**.
+3. Open **Paper Checker**, click **Add**, then **Continue**.
+
+Then start a **normal** chat (not incognito, which can't run code), attach a paper (PDF)
+and your price file (CSV), and say *"Test this trading paper with paper-checker."* No
+price file? Ask it to download prices from Yahoo Finance (see [DATA.md](DATA.md)).
+
+"Code execution and file creation" must be on (Settings > Capabilities). It's on by
+default for most accounts.
 
 ## Which papers can it test?
 
@@ -77,15 +82,17 @@ seeing results.
 Works on claude.ai (web), Claude Desktop and Claude Mobile. Anthropic's help centre lists
 skills and code execution as available on all plans, Free included.
 
-**Install (once):**
+**Install (once):** either
 
-1. In Claude, open **Settings > Capabilities** and switch on **"Code execution and file
-   creation"** (in newer layouts: "Create and edit files").
-2. **[Download paper-checker.zip](https://github.com/MozartofCode/backtest-the-paper/raw/main/dist/paper-checker.zip)** (a direct download; don't unzip it).
-3. In Claude, go to **Customize > Skills**, click **+**, then **Create skill > Upload a
-   skill**, and choose the zip. Make sure the skill is switched on.
+- **From GitHub (recommended):** Plugins > **Add > Add marketplace > Add from a
+  repository**, type `MozartofCode/backtest-the-paper`, **Sync**, then open **Paper
+  Checker** > **Add** > **Continue**. Updates come from the repository.
+- **From the zip:** **[download paper-checker.zip](https://github.com/MozartofCode/backtest-the-paper/raw/main/dist/paper-checker.zip)**, then Plugins > **Add >
+  Upload plugin**, and choose the zip. It is a single skill named `paper-checker` that
+  contains all five steps.
 
-The zip is a single skill named `paper-checker` that contains all five steps.
+Make sure **Settings > Capabilities > Code execution and file creation** is on. Use a
+normal chat: incognito chats can't run code, so the skill can't load there.
 
 **Use it, all steps in one go:** start a new chat, attach the paper (PDF) and your price
 file(s) (CSV, as downloaded, see [DATA.md](DATA.md)), and write:
@@ -216,9 +223,10 @@ Each step is also its own skill: `/extract-strategy`, `/check-feasibility`,
 
 ## Data requirements
 
-You supply the data: CSV files with columns `date,symbol,close` (one row per asset per
-day, ideally split- and dividend-adjusted closes). Full details, an example and a checker
-command are in [DATA.md](DATA.md).
+Upload the price files you downloaded, as they are (one file per ticker, or one file with
+many). Or let paper-checker download them from **Yahoo Finance** (optional, personal use,
+needs the free `yfinance` library). Yahoo's history can be short and has no delisted
+stocks, and the report says so. Details: [DATA.md](DATA.md).
 
 ## What the engine supports (and does not)
 

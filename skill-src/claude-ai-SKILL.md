@@ -23,8 +23,8 @@ uploads, stress-tests the result, and explains honestly whether it held up.
    `/mnt/user-data/uploads`). Price files can be uploaded exactly as downloaded (one file
    per ticker, or one file with many); see [DATA.md](DATA.md). Run
    `python3 <SKILL_DIR>/paper_checker.py inspect-data --data <file> ...` to see how they
-   were read. Never download a paper or prices from the internet; only use what the user
-   uploaded.
+   were read. Never download a paper. If the user has no price file, follow "No price
+   file?" in [steps/check-feasibility.md](steps/check-feasibility.md).
 4. **Choose `<OUT>`**: a writable folder whose files the user can download (on claude.ai
    usually `/mnt/user-data/outputs`). All outputs go to `<OUT>/<paper-name>/`. At the end,
    give the user `report.md` (and the other files if they want them) as downloads.
@@ -75,7 +75,8 @@ data is random, so the result means nothing about real markets.
 - The rules are frozen once the user confirms them. The engine stores a hash of
   `strategy.json` and refuses to continue if it changes.
 - All numbers come from the engine. The verdict comes from the engine's fixed rules.
-- Never place trades, connect to a broker, or download prices.
+- Never place trades or connect to a broker. Download prices only with `fetch-data`,
+  and only after the user agrees.
 - The user may be new to trading: short sentences, explain each term the first time.
 - End with where the report is, its verdict, and: "Education only, not financial advice."
 

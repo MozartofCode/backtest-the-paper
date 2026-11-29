@@ -15,6 +15,8 @@ A single backtest can be luck. This step asks: does the result survive small, fa
 **Writes:** `results/<paper-name>/stress.json`
 **Never modifies** `strategy.json`.
 
+If a command below still shows `${CLAUDE_PLUGIN_ROOT}` literally instead of a folder path, find the plugin folder with `find / -name paper_checker.py -path "*paper*" 2>/dev/null | head -1` and use that file's folder in its place.
+
 ## Steps
 
 1. Run:

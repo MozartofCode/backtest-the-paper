@@ -14,6 +14,7 @@ allowed-tools: Read Bash(python3 *paper_checker.py* tables *) Bash(python3 *pape
 **Writes:** `results/<paper-name>/report.md`
 **Never modifies** any other file.
 
+
 ## Hard rules
 
 - **Numbers only from the engine.** Get them with:

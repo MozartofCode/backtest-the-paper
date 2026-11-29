@@ -12,6 +12,7 @@ allowed-tools: Read Bash(python3 *paper_checker.py* run *)
 **Writes:** `{{RESULTS}}/<paper-name>/results.json`
 **Never modifies** `strategy.json`.
 
+{{LOCATE}}
 ## Steps
 
 1. Read `feasibility.md`. If it says `NOT TESTABLE`, stop and say so.

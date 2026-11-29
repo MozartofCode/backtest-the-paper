@@ -232,6 +232,7 @@ def load_file(spec: str, date_order: Optional[str] = None):
     synthetic = "SYNTHETIC" in os.path.basename(path).upper()
     src_i = find(("source",))
     mi = find(MCAP_KEYS)
+    sources = set()
     caps_out: Dict[str, Dict[dt.date, float]] = {}
 
     if si is not None and pi is not None:
@@ -278,8 +279,12 @@ def load_file(spec: str, date_order: Optional[str] = None):
             raise DataError(f"{path}:{lineno}: {e}")
         except ValueError:
             raise DataError(f"{path}:{lineno}: impossible date {row[di]!r}")
-        if src_i is not None and len(row) > src_i and row[src_i].strip().upper() == "SYNTHETIC":
-            synthetic = True
+        if src_i is not None and len(row) > src_i:
+            tag = row[src_i].strip().upper()
+            if tag == "SYNTHETIC":
+                synthetic = True
+            elif tag:
+                sources.add(tag)
         if layout == "wide":
             cells = [(price_cols[i], row[i] if len(row) > i else "") for i in price_cols]
         else:
@@ -326,6 +331,7 @@ def load_file(spec: str, date_order: Optional[str] = None):
         "skipped_empty_values": skipped,
         "frequency": detect_frequency(sorted({d for s in out.values() for d in s})),
         "market_cap_column": header[mi].strip() if mi is not None and caps_out else None,
+        "source_tags": sorted(sources),
     }
     return out, info, synthetic, caps_out
 
@@ -348,6 +354,10 @@ def load_prices(paths: List[str], date_order: Optional[str] = None) -> PriceData
                 closes[sym].update(s)
             else:
                 closes[sym] = dict(s)
+        if "YAHOO_FINANCE" in info.get("source_tags", []):
+            warnings.append(f"{info['path']}: downloaded from Yahoo Finance with yfinance (unofficial; "
+                            "personal use only). Yahoo history can be shorter than a paper's sample, "
+                            "and Yahoo has no delisted stocks (survivorship bias)")
         if syn:
             pass  # generated data: adjustment does not apply
         elif info["adjusted"] is False:

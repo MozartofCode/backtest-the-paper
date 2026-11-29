@@ -22,7 +22,7 @@ EXPECTED = {
     "report-card": "report.md",
     "test-paper": "report.md",
 }
-ENGINE_COMMANDS = {"validate", "inspect-data", "check-data", "run", "stress", "tables", "verdict", "synth"}
+ENGINE_COMMANDS = {"validate", "inspect-data", "check-data", "run", "stress", "tables", "verdict", "synth", "fetch-data"}
 TARGETS = {".claude/skills": "${CLAUDE_PROJECT_DIR}", "skills": "${CLAUDE_PLUGIN_ROOT}"}
 
 
@@ -64,7 +64,7 @@ class ClaudeCodeSkills(unittest.TestCase):
                     self.assertLess(len(text.splitlines()), 500)
                     self.assertNotIn("{{", text)
                     self.assertNotIn("python3 -m engine", text)
-                    for cmd in re.findall(r'paper_checker\.py"? ([a-z-]+)', text):
+                    for cmd in re.findall(r'paper_checker\.py"? ([a-z][a-z-]*)', text):
                         self.assertIn(cmd, ENGINE_COMMANDS)
                     if "paper_checker.py" in text:
                         self.assertIn(f'python3 "{root_var}/paper_checker.py"', text)
