@@ -43,6 +43,11 @@ words.
    - **Confirmed by user?** (`confirmed_by_user`). If false: NOT TESTABLE until confirmed.
    - **Does the engine support it?** Copy `runnable_errors` (empty = yes). Mention
      `unsupported_features`.
+   - **Many-stock strategies** (`cross_sectional`, `pairs`, or universe `all_in_data`):
+     the number of stocks, how many start or stop trading during the data
+     (`universe_summary`), and a warning if none stop. A list of today's stocks misses
+     companies that failed (survivorship bias). For `weighting: value`, whether market
+     caps are present.
    - **Is the data available?** For each needed symbol: available or not, first and last
      date, frequency (daily/weekly/monthly), and whether it covers the paper's period.
      For each file: which price column was used and whether it is adjusted. Copy the
@@ -50,9 +55,12 @@ words.
    - **Cash rate:** fixed number, or the rate file and its dates.
    - **Data options:** the exact `--data`, `--dates` and `--cash-rate-file` arguments
      used. Later steps must pass exactly the same ones (the engine checks).
-   - **Could a retail investor do this?** One line each, from `requirements` and the rules:
-     - Shorting needed? (engine is long-only)
-     - Leverage needed? (engine allows none)
+   - **Could a retail investor do this?** One line each, from `requirements` and the rules.
+     The engine can simulate all of these; this section is about real life:
+     - Shorting needed? (needs a margin account, shares available to borrow, and a fee)
+     - Leverage needed? (borrowing money: margin interest, and losses can exceed
+       the original stake)
+     - Many stocks? (hundreds of positions; lots of small trades)
      - Large capital needed? (what the paper says; `unspecified` if silent; note that
        more assets means more positions to buy)
      - Frequent trading? (signal frequency from `rebalance`; daily checks can mean many

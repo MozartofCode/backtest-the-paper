@@ -23,19 +23,30 @@ New to trading? Read [LEARN.md](LEARN.md) first.
 ## Which papers can it test?
 
 Any paper can go in. Every paper gets its rules extracted (with page numbers) and a report
-card. But the backtester only reproduces two families of strategy:
+card. The backtester reproduces seven families of rules, including short selling,
+leverage (capped at the paper's limit or one you choose) and strategies that trade
+hundreds of stocks:
 
-| Strategy family | Example of a rule | Backtested? |
-|---|---|---|
-| Moving-average / trend timing on one or a few assets | "Hold the index when its price is above its 10-month average, otherwise cash" | Yes |
-| Momentum rotation among a small set of assets | "Each month, hold the 2 of these 5 funds with the best 12-month return" | Yes |
-| Anything needing short selling, leverage, options or futures | long-short portfolios, managed futures | No → *could not test* |
-| Picking from hundreds or thousands of stocks | stock momentum deciles, value/quality factors | No → *could not test* |
-| Accounting data, intraday data, pairs trading | | No → *could not test* |
+| Family | Typical rule |
+|---|---|
+| Moving-average timing | "Hold the index when its price is above its 10-month average, otherwise cash"; with bands, fixed holding periods, or shorting on sell signals |
+| Breakouts | "Buy when the price rises above its highest close of the last 50 days" |
+| Rotation momentum | "Each month, hold the 2 of these 5 funds with the best 12-month return" |
+| Time-series momentum | "Each asset long if its 12-month return is positive, short if negative, sized to equal volatility" |
+| Volatility-managed | "Invest less when last month's volatility was high, more when it was low" |
+| Cross-sectional (many stocks) | "Buy the top 10% of stocks by past 6-month return, short the bottom 10%, hold 6 months"; also 52-week-high nearness, volatility, reversal |
+| Pairs trading | "Find pairs that moved together for a year, bet on gaps closing over the next 6 months" |
 
-For a paper outside the first two rows, you still get the extracted rules and a report
-card that says *could not test* and explains why. It never forces a paper into a strategy
-it doesn't describe.
+Details and every parameter: [STRATEGIES.md](STRATEGIES.md).
+
+Still *could not test*: options, futures-specific features (roll yields, contract
+details), intraday data, accounting-data rules (value, profitability, accruals),
+machine-learning or regression forecasts used as the trading rule. These papers still get
+their rules extracted and a report explaining why.
+
+**Your data decides the quality.** Many-stock papers need prices for every stock,
+including ones that later failed; free sources often lack these, which makes results too
+rosy. See [DATA.md](DATA.md).
 
 ## The five steps (skills)
 
@@ -201,13 +212,14 @@ command are in [DATA.md](DATA.md).
 
 ## What the engine supports (and does not)
 
-Supported: moving-average crossover (or price vs. moving average) on one or a few assets;
-momentum rotation among a small set of assets; long-only; daily, weekly or monthly closing prices (files as downloaded, see DATA.md); daily,
-weekly or monthly signal checks; trading costs; fixed or time-varying cash rate.
+Supported: the seven families in [STRATEGIES.md](STRATEGIES.md); long-only and long-short;
+leverage up to a cap; borrow fees for shorts; hundreds of stocks that enter and leave the
+data; daily, weekly or monthly closing prices (files as downloaded, see DATA.md); trading
+costs; fixed or time-varying cash rate.
 
-Not supported: shorting, leverage, options/futures, intraday data, stock-picking from
-fundamentals, large stock universes, volatility targeting, taxes. Papers that need these
-get the verdict *could not test*.
+Not supported: options, futures-specific features, intraday data, accounting-data rules,
+forecasting models as trading rules, taxes. Papers that need these get the verdict
+*could not test*.
 
 ## Limits
 
@@ -233,6 +245,7 @@ dist/paper-checker.zip           generated: upload this to the Claude app
 paper_checker.py                 runs the engine from any folder
 engine/                          Python backtester (standard library only)
 schema/strategy.json             JSON Schema for a strategy
+STRATEGIES.md                    the strategy families and their parameters
 examples/                        demo strategies (not from any paper)
 tests/                           unit tests (synthetic data only)
 evaluation/                      answer-key template + scorer for extraction accuracy

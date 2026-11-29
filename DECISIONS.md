@@ -144,3 +144,31 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     later if you want tagged releases (and bump it every release).
 40. **Plugin skill names are namespaced** (`/paper-checker:extract-strategy`), so the
     plugin build of test-paper refers to its steps by those names.
+
+## Short selling, leverage and many stocks
+41. **Hurdles, fixed before any paper is tested.** Strategies with market exposure must
+    beat buy-and-hold's Sharpe ratio (as before). Market-neutral long-short books
+    (cross-sectional long-short, pairs) are judged on whether their return is reliably
+    above zero: base case Sharpe > 0 and t-statistic ≥ 2; a stress variation passes with
+    Sharpe > 0. This matches how such papers state their claim.
+42. **Weights are fractions of capital**, signed. Cash = 1 − net exposure earns the cash
+    rate; negative cash (leverage) pays the same rate; short value pays
+    `borrow_fee_bps_annual`. Real retail borrowing costs more; the stress test adds
+    +100 bps borrow fee and shows a no-leverage variant.
+43. **Leverage must be stated.** Strategies that can lever need
+    `constraints.max_gross_leverage` (the paper's limit or a recorded assumption);
+    strategies that short need `constraints.borrow_fee_bps_annual`. Defaults would hide
+    an important choice. Market-neutral books default to 2× gross ($1 long + $1 short).
+44. **Total loss stops the strategy** (equity at 0 stays at 0). No intermediate margin
+    calls are modelled.
+45. **Many-stock panels** use the benchmark's dates (or all dates for an equal-weight
+    benchmark). A stock without a price on a decision date is not selected; one that stops
+    trading while held is sold at its last price, and the report counts these exits.
+46. **Overlapping portfolios** (Jegadeesh-Titman style): K = holding period ÷ rebalance
+    spacing cohorts, each weighted 1/K; empty slots sit in cash at the start.
+47. **Retail stress variations** (long-only version, no leverage) are logged and shown
+    but not counted in the verdict, because they test a different strategy.
+48. **Rule-defining parameters are not varied** in the stress test (signal, direction,
+    selection method, long/short mode, weighting, overlap); numeric ones are.
+49. **Results list at most 5,000 trades** (`trades_total` gives the full count), so
+    many-stock results files stay small.

@@ -28,7 +28,7 @@ CLAUDE_AI_NAME = "paper-checker"
 ZIP_PATH = os.path.join(ROOT, "dist", CLAUDE_AI_NAME + ".zip")
 
 # Files bundled into the claude.ai skill, besides SKILL.md and steps/.
-BUNDLE = ["paper_checker.py", "DATA.md", "LEARN.md", "DECISIONS.md", "LICENSE",
+BUNDLE = ["paper_checker.py", "STRATEGIES.md", "DATA.md", "LEARN.md", "DECISIONS.md", "LICENSE",
           "schema/strategy.json", "examples/demo-ma-crossover/strategy.json",
           "examples/demo-momentum/strategy.json"]
 

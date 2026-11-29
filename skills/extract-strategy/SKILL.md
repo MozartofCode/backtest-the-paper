@@ -44,18 +44,23 @@ name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-r
    stop and tell the user.
 
 2. **Find each item** and note its page:
-   - Strategy type. The engine supports only:
-     - `ma_crossover`: hold an asset when a fast moving average is above a slow one
-       (or price above a moving average: `fast_window: 1`), else cash. Long-only.
-     - `momentum`: each rebalance, hold the top N assets of a small universe by past
-       return, equal weight, optional "only if return > 0" filter. Long-only.
-     If the paper's strategy is anything else (shorting, leverage, options, intraday,
-     fundamentals, volatility targeting, hundreds of stocks, ...), set
-     `strategy_type` to `unsupported`, still record its rules, and list the reasons in
-     `unsupported_features`.
-   - Universe (which assets), benchmark the paper compares against.
-   - Parameters: `fast_window`, `slow_window`, `ma_type` (`simple`/`exponential`) for
-     ma_crossover; `lookback_days`, `skip_days`, `top_n`, `absolute_filter` for momentum.
+   - Strategy type: read `${CLAUDE_PLUGIN_ROOT}/STRATEGIES.md` and pick the family that matches the
+     paper's main rule: `ma_crossover`, `breakout`, `momentum`, `time_series_momentum`,
+     `volatility_managed`, `cross_sectional` or `pairs`. Shorting, leverage and
+     many-stock strategies are supported. If nothing fits (options, intraday data,
+     accounting data, machine-learning forecasts, regressions used as the trading rule,
+     ...), set `strategy_type` to `unsupported`, still record its rules, and list the
+     reasons in `unsupported_features`. If the paper's rule fits only approximately,
+     choose the family, and list each difference in `unsupported_features` and in your
+     summary to the user.
+   - **Many variants:** papers often test many versions (several windows, holding
+     periods, bands). Ask the user which single version to test *before any backtest*.
+     Suggest the one the paper itself highlights, with its page. Record the others in
+     `extraction_notes.md`. Each further version needs its own results folder, chosen
+     before seeing results.
+   - Universe (which assets; `"all_in_data"` for papers that use every stock in a market),
+     benchmark the paper compares against (a symbol, or `"equal_weight_universe"`).
+   - Parameters: every parameter of the chosen family listed in `${CLAUDE_PLUGIN_ROOT}/STRATEGIES.md`.
      Record windows **in the paper's own unit** and set `window_unit` to match:
      `trading_days` (also for "days" on daily data), `weeks` or `months`. Example: "10-month
      moving average" → `slow_window: 10`, `window_unit: months`. The engine converts to
@@ -69,6 +74,10 @@ name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-r
      Treasury bills), record that in the quote; the user can later choose a fixed number or
      `"from_file"` with a rate file they supply (see `${CLAUDE_PLUGIN_ROOT}/DATA.md`).
    - Requirements: shorting, leverage, minimum capital, trading frequency.
+   - Constraints the engine needs: `constraints.max_gross_leverage` (the paper's leverage
+     limit, if stated) and `constraints.borrow_fee_bps_annual` (the cost of borrowing
+     shares for shorting; papers rarely state it, so it is usually `unspecified` for
+     the user to choose).
    - Publication date (from the paper itself: journal issue, working-paper date, SSRN
      date on the first page). If not in the file, `unspecified`.
    - Every rule as a plain-English sentence with page, in `rules`.

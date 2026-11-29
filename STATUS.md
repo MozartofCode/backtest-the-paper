@@ -6,7 +6,14 @@
   confirmation) → feasibility → backtest → stress test → plain-English report card with a
   verdict. Also available as one command (`test-paper`).
 - **Engine** (standard-library Python 3.9+, no dependencies):
-  - Strategies: moving-average crossover and momentum rotation, long-only.
+  - Strategies: seven families (see [STRATEGIES.md](STRATEGIES.md)). Moving-average timing
+    can use bands, fixed holding periods or shorting. Also: breakouts, rotation
+    momentum, time-series momentum with volatility targeting, volatility-managed
+    exposure, cross-sectional rankings across many stocks (past return, nearness to the
+    52-week high, volatility, residual volatility, with overlapping portfolios and
+    equal or value weights), and pairs trading.
+  - Short selling, leverage up to a stated cap, borrow fees, and stocks that list and
+    delist during the test.
   - Data: daily, weekly or monthly prices, in files as downloaded. A cash rate that
     changes over time can come from a rate file.
   - Safety: the rules lock once confirmed, and every number and the verdict come from
@@ -19,16 +26,25 @@
 - **README** explains which papers can be tested, the five steps, and how to install and
   use them in the Claude app and in Claude Code. It covers running all steps at once or
   one at a time.
-- **58 tests pass**, also from a fresh clone, with no data or papers present:
+- **77 tests pass**, also from a fresh clone, with no data or papers present:
   `python3 -m unittest discover -s tests -t .`
 - No personal information in the repository or the zip. Data, papers and secrets are
   git-ignored.
 
-## Known limit (by design, documented in the README)
+## Known limits (documented in the README)
 
-Only moving-average/trend and small-universe momentum strategies are backtested. Any other
-paper still gets its rules extracted and a report card saying *could not test*, with the
-reason.
+- Not backtested: options, futures-specific features, intraday data, accounting-data
+  rules, and forecasting models used as the trading rule. Those papers get their rules
+  extracted and a *could not test* report with the reason.
+- Approximations, flagged in every report where they apply:
+  - stocks that stop trading are sold at their last price;
+  - borrowing costs the cash rate;
+  - residual volatility uses one market factor;
+  - volatility-managed scaling uses a fixed target instead of a constant chosen with
+    hindsight;
+  - when a paper tests many versions of a rule, only the one you pick is tested.
+- Many-stock papers are only as good as your data. Without stocks that later failed,
+  results look better than they were.
 
 ## Not verified (I can't from here; you'll see these on your first run)
 

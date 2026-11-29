@@ -37,6 +37,26 @@ date,symbol,close
 2020-01-02,BBB,50.00
 ```
 
+## Many-stock papers
+
+Papers that rank hundreds of stocks need one price series per stock. Any of the shapes
+above works: one file per stock, one big long file, or one wide file. Set the universe to
+`all_in_data` and every symbol except the benchmark is used.
+
+- **Include stocks that later stopped trading** (bankrupt, taken over, delisted). If you
+  only include stocks that exist today, failures are missing and results look better
+  than they were (survivorship bias). paper-checker warns when no stock in your data
+  stops trading.
+- A stock that stops trading is sold at its last price. Real delisting losses are often
+  bigger.
+- **Value weighting** needs market caps: add a `market_cap` column to the long layout
+  (`date,symbol,close,market_cap`).
+- Monthly data is usually enough for monthly-rebalanced papers and is much faster.
+  Residual-volatility and pairs papers need daily data.
+- Speed (pure Python, typical laptop): 500 stocks × 40 years of monthly data ≈ 1 second
+  per backtest; pairs on 200 stocks × 10 years of daily data ≈ 15 seconds. The stress
+  test runs about 20 backtests.
+
 ## Which price is used
 
 - If there is an **adjusted close** column ("Adj Close", "Adjusted Close"), it is used.

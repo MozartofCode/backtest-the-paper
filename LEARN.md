@@ -139,6 +139,48 @@ loses about 0.6% a year to costs.
 
 Code: the `cost =` line in `run_backtest`.
 
+### Short selling
+
+Selling borrowed shares, hoping to buy them back cheaper. You profit when the price falls
+and lose when it rises, without limit. You pay a fee to borrow the shares.
+
+*Example:* short $1,000 of a stock; it falls 10%; you buy back for $900 and keep $100,
+minus the borrow fee (say 1% a year = about $0.83 a month).
+
+Code: negative weights in `run_backtest` ([engine/backtest.py](engine/backtest.py));
+the borrow fee is `borrow_per_bar`.
+
+### Leverage
+
+Holding positions worth more than your money, using borrowed money. Gains and losses grow
+in the same proportion. paper-checker caps total exposure at `max_gross_leverage`.
+
+*Example:* $1,000 of capital at 2× leverage holds $2,000 of stock. A 10% fall loses $200,
+or 20% of your money. A 50% fall wipes you out.
+
+Code: `cap_gross` in [engine/strategies.py](engine/strategies.py).
+
+### Long-short (market-neutral) portfolios
+
+Buy one group (say the past winners) and short another (the past losers) for the same
+amount. The market's ups and downs mostly cancel; what's left is the difference between
+the groups. Papers report this "long minus short" return.
+
+*Example:* winners rise 3% in a month, losers rise 1%: long $1 and short $1 earns 2%,
+whatever the market did.
+
+Code: `cross_sectional` and `pairs` in [engine/strategies.py](engine/strategies.py).
+
+### t-statistic
+
+How many "standard errors" the average return is above zero: average ÷ (spread ÷ √number
+of periods). Around 2 or more is the usual bar for "probably not luck".
+
+*Example:* a strategy averages 0.5% a month with a 3% monthly spread over 144 months:
+t = 0.5 ÷ (3 ÷ 12) = 2.0.
+
+Code: `t_stat` in [engine/metrics.py](engine/metrics.py).
+
 ### Adjusted prices
 
 Companies pay dividends and sometimes split their shares. An **adjusted** price series

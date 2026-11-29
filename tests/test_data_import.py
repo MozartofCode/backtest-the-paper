@@ -92,6 +92,12 @@ class Layouts(unittest.TestCase):
         d = load_prices([f"XYZ={p}"])
         self.assertEqual(d.symbols(), ["XYZ"])
 
+    def test_market_cap_column(self):
+        p = write(self.t, "l.csv", "date,symbol,close,market_cap\n2020-01-02,A,1,500\n2020-01-03,A,2,\n")
+        d = load_prices([p])
+        self.assertEqual(d.caps["A"], {dt.date(2020, 1, 2): 500.0})
+        self.assertEqual(d.files[0]["market_cap_column"], "market_cap")
+
     def test_long_layout_still_works(self):
         p = write(self.t, "l.csv", "date,symbol,close\n2020-01-02,A,1\n2020-01-02,B,2\n")
         self.assertEqual(load_prices([p]).symbols(), ["A", "B"])

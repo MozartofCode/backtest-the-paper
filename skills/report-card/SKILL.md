@@ -55,17 +55,23 @@ Test window, assets/symbols, benchmark, costs, cash rate.>
 <Every value with source "assumption" (who chose it and why), every proxy symbol, any
 period difference (requested vs actual), unsupported parts, and engine simplifications:
 fills at the next day's close, closing prices only, no taxes, no dividends unless the
-CSV prices are adjusted, holdings drift between trades.>
+CSV prices are adjusted, holdings drift between trades. For short or leveraged
+strategies: borrow fee and leverage cap used, borrowing at the cash rate. For many-stock
+strategies: delisted stocks sold at their last price, and possible survivorship bias.>
 
 ## Results against buy-and-hold
-<pasted main table, then 3-5 plain sentences explaining what each row shows here.>
+<pasted main table, then 3-5 plain sentences explaining what each row shows here. If the
+hurdle is "zero" (market-neutral long-short), explain that the question is whether the
+long-minus-short return is reliably above zero, and what the t-statistic means.>
 
 ## Worst fall
 <Explain the max drawdown row in words: how far it fell, from when to when, whether and
 when it recovered, compared with the benchmark. Use only numbers and dates from the table.>
 
 ## Stress test
-<pasted stress table, then plain-English summary per category.>
+<pasted stress table, then plain-English summary per category. Explain the "retail"
+rows (long-only, no leverage) separately: they show what an ordinary investor could do,
+and they are not counted in the verdict.>
 
 ## Limits of this test
 <Data source and quality, survivorship bias if the universe was chosen with hindsight,

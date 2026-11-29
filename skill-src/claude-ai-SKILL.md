@@ -81,6 +81,7 @@ data is random, so the result means nothing about real markets.
 
 ## Reference files
 
+- [STRATEGIES.md](STRATEGIES.md): the strategy families and their parameters
 - [DATA.md](DATA.md): the price file format, explained for the user
 - [LEARN.md](LEARN.md): plain-language explanations of every concept and metric
 - [DECISIONS.md](DECISIONS.md): every modelling choice the engine makes
