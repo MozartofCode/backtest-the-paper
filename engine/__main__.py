@@ -1,0 +1,231 @@
+"""Command line for the paper-checker engine.
+
+    python3 -m engine validate   --strategy S.json
+    python3 -m engine check-data --strategy S.json --data prices.csv [--data more.csv]
+    python3 -m engine run        --strategy S.json --data prices.csv --out results.json
+    python3 -m engine stress     --strategy S.json --data prices.csv --results results.json --out stress.json
+    python3 -m engine tables     --strategy S.json --results results.json [--stress stress.json]
+    python3 -m engine verdict    --results results.json [--stress stress.json]
+    python3 -m engine synth      --out data/SYNTHETIC_prices.csv --symbols AAA,BBB --start 2005-01-01 --end 2020-12-31
+
+Exit code 0 = success, 1 = the request could not be completed (reason printed).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+
+from . import __version__
+from .backtest import BacktestError, _parse, _parse_end, run_backtest
+from .data import DataError, load_prices
+from .strategy import (StrategyError, check_runnable, file_sha256, find_unspecified,
+                       load_strategy, runnable_errors, schema_errors)
+from .stress import run_stress
+from .synth import generate, write_csv
+from .tables import render
+from .verdict import decide
+
+
+def _write_json(path: str, obj: dict) -> None:
+    d = os.path.dirname(path)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+
+
+def _read_json(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
+
+
+def _check_lock(strategy_path: str, results: dict) -> None:
+    now = file_sha256(strategy_path)
+    if results.get("strategy_sha256") != now:
+        raise StrategyError(
+            "strategy.json has changed since run-backtest produced results.json "
+            f"(was {results.get('strategy_sha256', '?')[:12]}, now {now[:12]}). Rules may not be "
+            "changed after seeing results. Restore the original file, or start a new "
+            "results folder and disclose the change in the report.")
+
+
+def cmd_validate(a) -> int:
+    s = load_strategy(a.strategy)
+    report = {
+        "file": a.strategy,
+        "sha256": s.sha256,
+        "schema_errors": schema_errors(s.doc),
+        "unspecified_values": find_unspecified(s.doc) if isinstance(s.doc, dict) else [],
+        "runnable_errors": runnable_errors(s.doc),
+        "confirmed_by_user": bool(s.doc.get("confirmation", {}).get("confirmed_by_user")),
+    }
+    report["schema_valid"] = not report["schema_errors"]
+    report["runnable"] = not report["runnable_errors"]
+    print(json.dumps(report, indent=2))
+    return 0 if report["schema_valid"] else 1
+
+
+def cmd_check_data(a) -> int:
+    s = load_strategy(a.strategy)
+    data = load_prices(a.data)
+    syms = []
+    uni = s.doc.get("universe", {}).get("value")
+    if isinstance(uni, list):
+        syms += uni
+    bench = s.doc.get("benchmark", {}).get("value")
+    if isinstance(bench, str) and bench != "unspecified":
+        syms.append(bench)
+    start, end = s.doc["period"]["start"]["value"], s.doc["period"]["end"]["value"]
+    report = {
+        "data_label": "SYNTHETIC" if data.synthetic else "USER-SUPPLIED",
+        "files": data.files,
+        "symbols_in_data": data.symbols(),
+        "needed": [data.coverage(x) for x in dict.fromkeys(syms)],
+        "paper_period": {"start": start, "end": end},
+    }
+    problems = [f"no data for {c['symbol']}" for c in report["needed"] if not c["available"]]
+    if start != "unspecified" and end != "unspecified":
+        ps, pe = _parse(start), _parse_end(end)
+        for c in report["needed"]:
+            if c["available"]:
+                if dt.date.fromisoformat(c["first"]) > ps:
+                    problems.append(f"{c['symbol']} data starts {c['first']}, after paper start {ps}")
+                if dt.date.fromisoformat(c["last"]) < pe:
+                    problems.append(f"{c['symbol']} data ends {c['last']}, before paper end {pe}")
+    report["problems"] = problems
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+def cmd_run(a) -> int:
+    s = load_strategy(a.strategy)
+    check_runnable(s, allow_unconfirmed=a.allow_unconfirmed)
+    data = load_prices(a.data)
+    res = run_backtest(s, data, start=a.start, end=a.end, include_curve=not a.no_curve)
+    res = {
+        "engine_version": __version__,
+        "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "strategy_file": a.strategy,
+        "strategy_sha256": s.sha256,
+        "confirmed_by_user": s.confirmed,
+        "data_files": data.files,
+        **res,
+    }
+    if not s.confirmed:
+        res["warnings"].insert(0, "run with --allow-unconfirmed: rules were NOT confirmed by a user")
+    _write_json(a.out, res)
+    m, b = res["strategy"], res["benchmark_buy_and_hold"]
+    print(f"[{res['data_label']}] wrote {a.out}: strategy CAGR {m['cagr']}, Sharpe {m['sharpe']}; "
+          f"benchmark CAGR {b['cagr']}, Sharpe {b['sharpe']}")
+    return 0
+
+
+def cmd_stress(a) -> int:
+    s = load_strategy(a.strategy)
+    results = _read_json(a.results)
+    _check_lock(a.strategy, results)
+    check_runnable(s, allow_unconfirmed=not results.get("confirmed_by_user", False))
+    data = load_prices(a.data)
+    out = run_stress(s, data, results)
+    _write_json(a.out, out)
+    ran = sum(1 for v in out["variations"] if v["status"] == "ran")
+    print(f"[{out['data_label']}] wrote {a.out}: {len(out['variations'])} variations logged, {ran} ran")
+    return 0
+
+
+def cmd_tables(a) -> int:
+    results = _read_json(a.results)
+    if a.strategy:
+        _check_lock(a.strategy, results)
+    stress = _read_json(a.stress) if a.stress else None
+    if stress and stress.get("strategy_sha256") != results.get("strategy_sha256"):
+        raise StrategyError("stress.json was produced from a different strategy.json than results.json")
+    sys.stdout.write(render(results, stress))
+    return 0
+
+
+def cmd_verdict(a) -> int:
+    results = _read_json(a.results) if a.results and os.path.exists(a.results) else None
+    stress = _read_json(a.stress) if a.stress and os.path.exists(a.stress) else None
+    print(json.dumps(decide(results, stress), indent=2))
+    return 0
+
+
+def cmd_synth(a) -> int:
+    if "SYNTHETIC" not in os.path.basename(a.out).upper():
+        raise DataError("synthetic data file names must contain 'SYNTHETIC'")
+    series = generate([x.strip() for x in a.symbols.split(",") if x.strip()],
+                      dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end), seed=a.seed)
+    d = os.path.dirname(a.out)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    write_csv(a.out, series)
+    print(f"wrote SYNTHETIC prices to {a.out}")
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="python3 -m engine", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    v = sub.add_parser("validate", help="check a strategy.json against the schema")
+    v.add_argument("--strategy", required=True)
+    v.set_defaults(fn=cmd_validate)
+
+    c = sub.add_parser("check-data", help="report which needed symbols/dates the CSV covers")
+    c.add_argument("--strategy", required=True)
+    c.add_argument("--data", required=True, action="append")
+    c.set_defaults(fn=cmd_check_data)
+
+    r = sub.add_parser("run", help="run the backtest and write results.json")
+    r.add_argument("--strategy", required=True)
+    r.add_argument("--data", required=True, action="append", help="CSV file; repeat for several")
+    r.add_argument("--out", required=True)
+    r.add_argument("--start", help="override start date YYYY-MM-DD")
+    r.add_argument("--end", help="override end date YYYY-MM-DD")
+    r.add_argument("--allow-unconfirmed", action="store_true",
+                   help="tests/demos only: run even if the user has not confirmed the rules")
+    r.add_argument("--no-curve", action="store_true", help="omit the daily equity curve")
+    r.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("stress", help="rerun under varied costs, parameters and periods")
+    s.add_argument("--strategy", required=True)
+    s.add_argument("--data", required=True, action="append")
+    s.add_argument("--results", required=True)
+    s.add_argument("--out", required=True)
+    s.set_defaults(fn=cmd_stress)
+
+    t = sub.add_parser("tables", help="print markdown tables for report.md")
+    t.add_argument("--results", required=True)
+    t.add_argument("--stress")
+    t.add_argument("--strategy", help="if given, refuse when the strategy changed since the run")
+    t.set_defaults(fn=cmd_tables)
+
+    vd = sub.add_parser("verdict", help="print the rule-based verdict as JSON")
+    vd.add_argument("--results")
+    vd.add_argument("--stress")
+    vd.set_defaults(fn=cmd_verdict)
+
+    g = sub.add_parser("synth", help="write SYNTHETIC random-walk prices for demos/tests")
+    g.add_argument("--out", required=True)
+    g.add_argument("--symbols", required=True, help="comma-separated, e.g. AAA,BBB,CCC")
+    g.add_argument("--start", required=True)
+    g.add_argument("--end", required=True)
+    g.add_argument("--seed", type=int, default=42)
+    g.set_defaults(fn=cmd_synth)
+
+    a = p.parse_args(argv)
+    try:
+        return a.fn(a)
+    except (StrategyError, DataError, BacktestError, FileNotFoundError, KeyError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

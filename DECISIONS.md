@@ -42,8 +42,15 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     first day of the test window.
 13. **Calendar-day CAGR**: years = (last date − first date) / 365.25.
     Volatility and Sharpe use daily returns × √252, sample standard deviation.
-14. **Turnover** = sum of one-way traded weight, reported both in total and per year.
+14. **Turnover** = sum of |change in weight| over every buy and sell, reported in
+    total and per year. Selling everything is 100%; switching everything from asset A
+    to asset B is 200% (100% sold + 100% bought). Costs are charged on this same amount.
     **Number of trades** = number of (day, asset) pairs where the weight changed.
+    Note: when one asset in a multi-asset portfolio changes, the others are reset to
+    their target weight, which adds small "top-up"/"trim" trades.
+20. **Missing days**: the engine only uses dates on which *every* symbol it needs
+    (universe + benchmark) has a price. Gaps are skipped, not filled.
+21. **Benchmark** buy-and-hold enters at the close of the first day of the test window.
 
 ## Safety against hindsight
 15. **Locking**: `strategy.json` must have `confirmation.confirmed_by_user: true`

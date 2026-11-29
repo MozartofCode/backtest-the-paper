@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "name": "demo-ma-crossover",
+  "paper": {
+    "title": "DEMO - not taken from any paper",
+    "authors": [],
+    "publication_date": "unspecified",
+    "source_file": "none",
+    "notes": "Hand-written demo strategy for trying the engine on SYNTHETIC data."
+  },
+  "strategy_type": {"value": "ma_crossover", "source": "assumption", "note": "demo"},
+  "universe": {"value": ["AAA"], "source": "assumption", "note": "demo; synthetic symbol"},
+  "benchmark": {"value": "AAA", "source": "assumption", "note": "demo; buy-and-hold of the same asset"},
+  "parameters": {
+    "fast_window": {"value": 50, "source": "assumption", "note": "demo"},
+    "slow_window": {"value": 200, "source": "assumption", "note": "demo"},
+    "ma_type": {"value": "simple", "source": "assumption", "note": "demo"}
+  },
+  "rebalance": {"value": "daily", "source": "assumption", "note": "demo"},
+  "period": {
+    "start": {"value": "2005-01-01", "source": "assumption", "note": "demo; leaves 2004 for indicator warm-up"},
+    "end": {"value": "2020-12-31", "source": "assumption", "note": "demo"}
+  },
+  "costs": {
+    "commission_bps": {"value": 0, "source": "assumption", "note": "demo"},
+    "slippage_bps": {"value": 5, "source": "assumption", "note": "demo"}
+  },
+  "cash_rate_annual": {"value": 0.0, "source": "assumption", "note": "demo; 0% cash rate"},
+  "requirements": {
+    "shorting": {"value": false, "source": "assumption", "note": "demo"},
+    "leverage": {"value": 1, "source": "assumption", "note": "demo"},
+    "min_capital": {"value": "unspecified", "source": "paper_silent"},
+    "trading_frequency": {"value": "daily signal check", "source": "assumption", "note": "demo"}
+  },
+  "rules": [
+    {"id": "R1", "plain_english": "Each day after the close, compute the 50-day and 200-day simple moving averages of AAA.", "page": "n/a (demo)"},
+    {"id": "R2", "plain_english": "If the 50-day average is above the 200-day average, hold AAA; otherwise hold cash. Trade at the next day's close.", "page": "n/a (demo)"}
+  ],
+  "unsupported_features": [],
+  "confirmation": {"confirmed_by_user": false, "confirmed_at": null, "note": "demo file; run with --allow-unconfirmed"}
+}

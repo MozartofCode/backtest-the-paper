@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "name": "demo-momentum",
+  "paper": {
+    "title": "DEMO - not taken from any paper",
+    "authors": [],
+    "publication_date": "unspecified",
+    "source_file": "none",
+    "notes": "Hand-written demo strategy for trying the engine on SYNTHETIC data."
+  },
+  "strategy_type": {"value": "momentum", "source": "assumption", "note": "demo"},
+  "universe": {"value": ["AAA", "BBB", "CCC", "DDD"], "source": "assumption", "note": "demo; synthetic symbols"},
+  "benchmark": {"value": "AAA", "source": "assumption", "note": "demo"},
+  "parameters": {
+    "lookback_days": {"value": 252, "source": "assumption", "note": "demo; about 12 months"},
+    "skip_days": {"value": 21, "source": "assumption", "note": "demo; skip the most recent month"},
+    "top_n": {"value": 2, "source": "assumption", "note": "demo"},
+    "absolute_filter": {"value": true, "source": "assumption", "note": "demo; hold cash if the return is not positive"}
+  },
+  "rebalance": {"value": "monthly", "source": "assumption", "note": "demo"},
+  "period": {
+    "start": {"value": "2005-06-01", "source": "assumption", "note": "demo; leaves time for warm-up"},
+    "end": {"value": "2020-12-31", "source": "assumption", "note": "demo"}
+  },
+  "costs": {
+    "commission_bps": {"value": 5, "source": "assumption", "note": "demo"},
+    "slippage_bps": {"value": 5, "source": "assumption", "note": "demo"}
+  },
+  "cash_rate_annual": {"value": 0.0, "source": "assumption", "note": "demo; 0% cash rate"},
+  "requirements": {
+    "shorting": {"value": false, "source": "assumption", "note": "demo"},
+    "leverage": {"value": 1, "source": "assumption", "note": "demo"},
+    "min_capital": {"value": "unspecified", "source": "paper_silent"},
+    "trading_frequency": {"value": "monthly", "source": "assumption", "note": "demo"}
+  },
+  "rules": [
+    {"id": "R1", "plain_english": "On the last trading day of each month, measure each asset's return from 273 to 21 trading days ago.", "page": "n/a (demo)"},
+    {"id": "R2", "plain_english": "Hold the 2 assets with the highest return, half the money in each, but only if that return is above zero; otherwise keep that half in cash. Trade at the next day's close.", "page": "n/a (demo)"}
+  ],
+  "unsupported_features": [],
+  "confirmation": {"confirmed_by_user": false, "confirmed_at": null, "note": "demo file; run with --allow-unconfirmed"}
+}

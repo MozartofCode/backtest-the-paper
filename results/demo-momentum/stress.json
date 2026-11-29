@@ -1,0 +1,682 @@
+{
+  "data_label": "SYNTHETIC",
+  "strategy_name": "demo-momentum",
+  "strategy_sha256": "1ca4d4eecc55fe1e1f98c9c33eb5f9987d724fd49b1c13a5182915adb1ed455c",
+  "note": "All variations use the locked rules in strategy.json; only the listed setting changes. Publication split uses all available data on each side.",
+  "generated_at": "2026-11-29T16:30:54",
+  "variations": [
+    {
+      "id": "base",
+      "category": "base",
+      "description": "Same settings as run-backtest",
+      "changes": {},
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.06403081724474569,
+        "volatility": 0.10902257765429664,
+        "sharpe": 0.6043970236876728,
+        "max_drawdown": -0.16486045432200513,
+        "number_of_trades": 167,
+        "turnover_per_year": 3.3742822952271823,
+        "total_return": 1.6305721715077461
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "cost_20bps",
+      "category": "costs",
+      "description": "Trading cost 20 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 20.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.060441740816996825,
+        "volatility": 0.10911533863572387,
+        "sharpe": 0.5740626333949407,
+        "max_drawdown": -0.16820378096520472,
+        "number_of_trades": 167,
+        "turnover_per_year": 3.3742822952271823,
+        "total_return": 1.495643812957454
+      },
+      "benchmark": {
+        "cagr": -0.008022505293250659,
+        "volatility": 0.12598048753860838,
+        "sharpe": 0.0021947673356897167,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11796688971105718
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "cost_35bps",
+      "category": "costs",
+      "description": "Trading cost 35 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 35.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.0550748440587161,
+        "volatility": 0.10930327007875448,
+        "sharpe": 0.5284216509476118,
+        "max_drawdown": -0.1738663342620026,
+        "number_of_trades": 167,
+        "turnover_per_year": 3.3742822952271823,
+        "total_return": 1.305912822902719
+      },
+      "benchmark": {
+        "cagr": -0.008118245307941585,
+        "volatility": 0.12598048753860847,
+        "sharpe": 0.00219476733568977,
+        "max_drawdown": -0.4494312879289891,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11929259077862575
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "cost_50bps",
+      "category": "costs",
+      "description": "Trading cost 50 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 50.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.04972796515836331,
+        "volatility": 0.10954947469728628,
+        "sharpe": 0.482680454316063,
+        "max_drawdown": -0.18254317650310115,
+        "number_of_trades": 167,
+        "turnover_per_year": 3.3742822952271823,
+        "total_return": 1.1303801528863362
+      },
+      "benchmark": {
+        "cagr": -0.008214120284486648,
+        "volatility": 0.12598048753860855,
+        "sharpe": 0.0021947673356907515,
+        "max_drawdown": -0.4494312879289891,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.12061829184619421
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_lookback_days_126",
+      "category": "parameters",
+      "description": "lookback_days = 126 (base 252)",
+      "changes": {
+        "lookback_days": 126
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.0432136207004441,
+        "volatility": 0.1074534723605302,
+        "sharpe": 0.4340043349086411,
+        "max_drawdown": -0.23496768956258107,
+        "number_of_trades": 237,
+        "turnover_per_year": 5.204654871220234,
+        "total_return": 0.9334185988966455
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_lookback_days_189",
+      "category": "parameters",
+      "description": "lookback_days = 189 (base 252)",
+      "changes": {
+        "lookback_days": 189
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.04244913217395463,
+        "volatility": 0.10944662597299526,
+        "sharpe": 0.4216176510261336,
+        "max_drawdown": -0.27184069422288226,
+        "number_of_trades": 182,
+        "turnover_per_year": 3.805923864963254,
+        "total_return": 0.9114562363807064
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_lookback_days_315",
+      "category": "parameters",
+      "description": "lookback_days = 315 (base 252)",
+      "changes": {
+        "lookback_days": 315
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.03998163643359964,
+        "volatility": 0.11003405401471734,
+        "sharpe": 0.39913964303258953,
+        "max_drawdown": -0.19469475714037054,
+        "number_of_trades": 169,
+        "turnover_per_year": 3.629578143631188,
+        "total_return": 0.8421519195780536
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_lookback_days_378",
+      "category": "parameters",
+      "description": "lookback_days = 378 (base 252)",
+      "changes": {
+        "lookback_days": 378
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.0418894676433339,
+        "volatility": 0.11006856843188358,
+        "sharpe": 0.41513783646032965,
+        "max_drawdown": -0.20144777288606297,
+        "number_of_trades": 176,
+        "turnover_per_year": 3.696243478184232,
+        "total_return": 0.8955263548514978
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": [
+        "first position signal only on 2005-07-29 (not enough price history before the start to compute the indicators)"
+      ]
+    },
+    {
+      "id": "param_skip_days_10",
+      "category": "parameters",
+      "description": "skip_days = 10 (base 21)",
+      "changes": {
+        "skip_days": 10
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.05156247396732039,
+        "volatility": 0.10894658860941328,
+        "sharpe": 0.500218995651142,
+        "max_drawdown": -0.16770289646361614,
+        "number_of_trades": 188,
+        "turnover_per_year": 3.956105172667301,
+        "total_return": 1.1891450130821042
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_skip_days_16",
+      "category": "parameters",
+      "description": "skip_days = 16 (base 21)",
+      "changes": {
+        "skip_days": 16
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.06370473867078541,
+        "volatility": 0.11061110886781508,
+        "sharpe": 0.594615865580113,
+        "max_drawdown": -0.14781986133064318,
+        "number_of_trades": 179,
+        "turnover_per_year": 3.7043257143991752,
+        "total_return": 1.6180372185161005
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_skip_days_26",
+      "category": "parameters",
+      "description": "skip_days = 26 (base 21)",
+      "changes": {
+        "skip_days": 26
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.07628559231140719,
+        "volatility": 0.10877193768840261,
+        "sharpe": 0.7072498821675545,
+        "max_drawdown": -0.159729827027292,
+        "number_of_trades": 170,
+        "turnover_per_year": 3.5159285921933514,
+        "total_return": 2.144515066720126
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_skip_days_32",
+      "category": "parameters",
+      "description": "skip_days = 32 (base 21)",
+      "changes": {
+        "skip_days": 32
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.057793839269907776,
+        "volatility": 0.10743548261422461,
+        "sharpe": 0.5588628554663383,
+        "max_drawdown": -0.16960104237443285,
+        "number_of_trades": 180,
+        "turnover_per_year": 3.7549651987358192,
+        "total_return": 1.4002803060737365
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_top_n_1",
+      "category": "parameters",
+      "description": "top_n = 1 (base 2)",
+      "changes": {
+        "top_n": 1
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.08266539898926584,
+        "volatility": 0.16297213184054968,
+        "sharpe": 0.5522280391345322,
+        "max_drawdown": -0.4118478840119567,
+        "number_of_trades": 93,
+        "turnover_per_year": 5.967717849613493,
+        "total_return": 2.4478885385715823
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_top_n_3",
+      "category": "parameters",
+      "description": "top_n = 3 (base 2)",
+      "changes": {
+        "top_n": 3
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.03944478974545995,
+        "volatility": 0.08192431532134828,
+        "sharpe": 0.49707391557336683,
+        "max_drawdown": -0.14774314666193433,
+        "number_of_trades": 267,
+        "turnover_per_year": 2.859208333982288,
+        "total_return": 0.8273883725009359
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "param_absolute_filter_False",
+      "category": "parameters",
+      "description": "absolute_filter = False (base True)",
+      "changes": {
+        "absolute_filter": false
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.06555902843665828,
+        "volatility": 0.11203743444070902,
+        "sharpe": 0.603479441840148,
+        "max_drawdown": -0.16980692752891868,
+        "number_of_trades": 146,
+        "turnover_per_year": 3.160550201590398,
+        "total_return": 1.6900709674677308
+      },
+      "benchmark": {
+        "cagr": -0.007958753401746677,
+        "volatility": 0.1259804875386085,
+        "sharpe": 0.0021947673356878033,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06416900913562895,
+        "total_return": -0.11708308899934472
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "period_half_1",
+      "category": "periods",
+      "description": "half 1 of 2: 2005-06-01 to 2013-03-15",
+      "changes": {
+        "start": "2005-06-01",
+        "end": "2013-03-15"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2013-03-15"
+      },
+      "strategy": {
+        "cagr": 0.06129009025633647,
+        "volatility": 0.10738521720941438,
+        "sharpe": 0.588631460179268,
+        "max_drawdown": -0.1570916180036851,
+        "number_of_trades": 95,
+        "turnover_per_year": 3.7968996972422646,
+        "total_return": 0.589117233126168
+      },
+      "benchmark": {
+        "cagr": -0.0449672418606335,
+        "volatility": 0.12753445998292395,
+        "sharpe": -0.28365669850134245,
+        "max_drawdown": -0.449431287928989,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.1284282700421941,
+        "total_return": -0.3011028122125078
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "period_half_2",
+      "category": "periods",
+      "description": "half 2 of 2: 2013-03-18 to 2020-12-31",
+      "changes": {
+        "start": "2013-03-18",
+        "end": "2020-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2013-03-18",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.06713598455025771,
+        "volatility": 0.11054904169388324,
+        "sharpe": 0.6228222020003211,
+        "max_drawdown": -0.14110477237817898,
+        "number_of_trades": 74,
+        "turnover_per_year": 3.0837546873378288,
+        "total_return": 0.6588571267956467
+      },
+      "benchmark": {
+        "cagr": 0.03183127302305433,
+        "volatility": 0.12436314835149988,
+        "sharpe": 0.30644080227145254,
+        "max_drawdown": -0.3435860118527463,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.12838312829525483,
+        "total_return": 0.2764405224380442
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "period_third_1",
+      "category": "periods",
+      "description": "third 1 of 3: 2005-06-01 to 2010-08-10",
+      "changes": {
+        "start": "2005-06-01",
+        "end": "2010-08-10"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2005-06-01",
+        "end": "2010-08-10"
+      },
+      "strategy": {
+        "cagr": 0.11193734422706747,
+        "volatility": 0.10563801679055997,
+        "sharpe": 1.0233459942038,
+        "max_drawdown": -0.1390308160881275,
+        "number_of_trades": 64,
+        "turnover_per_year": 3.8394863274183435,
+        "total_return": 0.7346078710958215
+      },
+      "benchmark": {
+        "cagr": -0.09832613965920056,
+        "volatility": 0.12571679715277484,
+        "sharpe": -0.7309544750696343,
+        "max_drawdown": -0.44331391436986334,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.19264240506329114,
+        "total_return": -0.41566295808486275
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "period_third_2",
+      "category": "periods",
+      "description": "third 2 of 3: 2010-08-11 to 2015-10-21",
+      "changes": {
+        "start": "2010-08-11",
+        "end": "2015-10-21"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2010-08-11",
+        "end": "2015-10-21"
+      },
+      "strategy": {
+        "cagr": -0.0017798722283624002,
+        "volatility": 0.10742120854750865,
+        "sharpe": 0.037661324273243084,
+        "max_drawdown": -0.16486045432200336,
+        "number_of_trades": 54,
+        "turnover_per_year": 3.2939377745793506,
+        "total_return": -0.009209692673266545
+      },
+      "benchmark": {
+        "cagr": 0.11081238230267587,
+        "volatility": 0.127904902009356,
+        "sharpe": 0.8591059465467775,
+        "max_drawdown": -0.13526906869409705,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.1925408539799684,
+        "total_return": 0.7260139496594342
+      },
+      "beats_benchmark_sharpe": false,
+      "warnings": []
+    },
+    {
+      "id": "period_third_3",
+      "category": "periods",
+      "description": "third 3 of 3: 2015-10-22 to 2020-12-31",
+      "changes": {
+        "start": "2015-10-22",
+        "end": "2020-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2015-10-22",
+        "end": "2020-12-31"
+      },
+      "strategy": {
+        "cagr": 0.09111644831422971,
+        "volatility": 0.11321783533486644,
+        "sharpe": 0.8006398262264939,
+        "max_drawdown": -0.1253444614068937,
+        "number_of_trades": 51,
+        "turnover_per_year": 3.274464735726144,
+        "total_return": 0.5728643087685548
+      },
+      "benchmark": {
+        "cagr": -0.02641057481708442,
+        "volatility": 0.12414013122588487,
+        "sharpe": -0.14471101329428973,
+        "max_drawdown": -0.3435860118527464,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.1925408539799684,
+        "total_return": -0.12978291018682808
+      },
+      "beats_benchmark_sharpe": true,
+      "warnings": []
+    },
+    {
+      "id": "publication_split",
+      "category": "publication",
+      "description": "Before vs after publication",
+      "status": "skipped",
+      "reason": "publication date unspecified in strategy.json"
+    }
+  ],
+  "warning": "SYNTHETIC DATA: these prices were generated by a random number generator. The results say nothing about real markets."
+}

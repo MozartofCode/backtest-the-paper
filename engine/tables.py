@@ -1,0 +1,72 @@
+"""Markdown tables of results, so report.md never contains hand-typed numbers."""
+from __future__ import annotations
+
+from typing import Optional
+
+from .verdict import decide
+
+
+def pct(x, digits=1) -> str:
+    return "n/a" if x is None else f"{x * 100:.{digits}f}%"
+
+
+def num(x, digits=2) -> str:
+    return "n/a" if x is None else f"{x:.{digits}f}"
+
+
+def render(results: dict, stress: Optional[dict]) -> str:
+    s, b = results["strategy"], results["benchmark_buy_and_hold"]
+    out = []
+    if results.get("data_label") == "SYNTHETIC":
+        out += ["> **SYNTHETIC DATA.** " + results.get("warning", ""), ""]
+    out += [
+        f"**Test window:** {results['actual_period']['start']} to {results['actual_period']['end']} "
+        f"({num(s['years'], 1)} years). Requested: {results['requested_period']['start']} to "
+        f"{results['requested_period']['end']}.",
+        f"**Trading cost assumed:** {num(results['cost_bps_per_unit_traded'], 1)} bps (hundredths of a percent) "
+        "per unit traded.",
+        f"**Cash rate assumed (also used in Sharpe):** {pct(results['cash_rate_annual_assumed'], 2)} per year.",
+        f"**Execution:** {results['execution']}.",
+        "",
+        f"| Measure | Strategy | Buy-and-hold {results['benchmark']} |",
+        "|---|---|---|",
+        f"| Growth of $1 | ${num(s['final_value_of_1'])} | ${num(b['final_value_of_1'])} |",
+        f"| CAGR (yearly growth) | {pct(s['cagr'])} | {pct(b['cagr'])} |",
+        f"| Volatility (yearly) | {pct(s['volatility'])} | {pct(b['volatility'])} |",
+        f"| Sharpe ratio | {num(s['sharpe'])} | {num(b['sharpe'])} |",
+        f"| Worst fall (max drawdown) | {pct(s['max_drawdown'])} | {pct(b['max_drawdown'])} |",
+        f"| Worst fall: peak to bottom | {s['peak_date']} to {s['trough_date']} | "
+        f"{b['peak_date']} to {b['trough_date']} |",
+        f"| Recovered to old peak on | {s['recovery_date'] or 'not recovered in window'} | "
+        f"{b['recovery_date'] or 'not recovered in window'} |",
+        f"| Turnover per year | {pct(s['turnover_per_year'], 0)} | {pct(b['turnover_per_year'], 0)} |",
+        f"| Number of trades | {s['number_of_trades']} | {b['number_of_trades']} |",
+        f"| Average share invested | {pct(s['average_exposure'], 0)} | 100% |",
+        "",
+    ]
+    if results.get("warnings"):
+        out += ["**Engine warnings:**", ""] + [f"- {w}" for w in results["warnings"]] + [""]
+
+    if stress:
+        out += [
+            "| Variation | Status | Strategy CAGR | Strategy Sharpe | Benchmark Sharpe | "
+            "Worst fall | Beats benchmark? |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for v in stress["variations"]:
+            if v["status"] == "ran":
+                vs, vb = v["strategy"], v["benchmark"]
+                out.append(f"| {v['description']} | ran | {pct(vs['cagr'])} | {num(vs['sharpe'])} | "
+                           f"{num(vb['sharpe'])} | {pct(vs['max_drawdown'])} | "
+                           f"{'yes' if v['beats_benchmark_sharpe'] else 'no'} |")
+            else:
+                out.append(f"| {v['description']} | {v['status']}: {v.get('reason', '')} | | | | | |")
+        out.append("")
+
+    d = decide(results, stress)
+    out += [
+        f"**Verdict (computed by fixed rules): {d['verdict'].upper()}** — {d['reason']}.",
+        "",
+        f"_Rules:_ {d['rules']}",
+    ]
+    return "\n".join(out) + "\n"
