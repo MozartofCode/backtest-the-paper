@@ -78,3 +78,11 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     printed page number differs, extract-strategy records both, e.g. `"pdf 5 (printed 112)"`.
 19. **Numbers in report.md** are pasted from `python3 -m engine tables` output, never
     typed by the model.
+22. **Extraction snapshot**: extract-strategy saves `strategy.extracted.json` before you
+    fill any gaps, so `evaluation/score_extraction.py` measures the AI's extraction, not
+    your choices. When scoring `strategy.json` instead, values with source `assumption`
+    count as "unspecified".
+23. **Demo results are committed** (`results/demo-*`, SYNTHETIC) so you can see the output
+    format without running anything. Delete them if you prefer a clean `results/`.
+24. **Skill tool permissions**: each skill pre-approves only the engine commands it needs
+    (`allowed-tools`). File writes still ask for your permission as usual.
