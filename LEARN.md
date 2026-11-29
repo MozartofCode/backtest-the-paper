@@ -139,6 +139,33 @@ loses about 0.6% a year to costs.
 
 Code: the `cost =` line in `run_backtest`.
 
+### Adjusted prices
+
+Companies pay dividends and sometimes split their shares. An **adjusted** price series
+rewrites past prices so that returns include dividends and ignore splits.
+
+*Example:* a stock at $100 splits 2-for-1 and now trades at $50. Unadjusted prices show
+a 50% "crash" that never happened; adjusted prices show no change. And a fund paying 2% a
+year in dividends looks about 2% a year worse than it really was if you use unadjusted
+closes.
+
+Code: the loader prefers an adjusted-close column and warns otherwise; see
+`load_prices` in [engine/data.py](engine/data.py).
+
+### Cash rate
+
+Money not invested is assumed to earn interest, usually the short-term Treasury bill
+rate. It matters for trend strategies, which sit in cash a lot, and for the Sharpe ratio,
+which subtracts it. Rates were above 10% a year in the early 1980s and near 0% in the
+2010s, so one fixed number can be badly wrong for long tests; you can supply a rate file
+that changes over time.
+
+*Example:* a strategy is in cash half the time. At 8% cash rates, that half earns 4% a
+year for the whole portfolio; at 0% it earns nothing.
+
+Code: `load_rates` in [engine/data.py](engine/data.py); the per-period rate is applied in
+`run_backtest` ([engine/backtest.py](engine/backtest.py)).
+
 ---
 
 ## Biases: why backtests often look better than reality

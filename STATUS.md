@@ -28,8 +28,19 @@
   - **Claude Code plugin:** `.claude-plugin/plugin.json` and `marketplace.json`, with
     skills in `skills/` that call `${CLAUDE_PLUGIN_ROOT}/paper_checker.py`.
   - **This repo:** `.claude/skills/`.
+- **Data import for non-coders** (see [DATA.md](DATA.md)):
+  - Price files are read as downloaded, in three shapes: one file per asset, one column
+    per asset, or one row per asset per day.
+  - Adjusted close is preferred, and using an unadjusted close is reported as a warning.
+  - `$` signs, thousands separators, decimal commas and several date styles are
+    handled. Dates that could be month-first or day-first stop the run and ask.
+  - Weekly and monthly data work. Window lengths can be given in the paper's unit
+    (`window_unit`: trading_days, weeks or months), and any rounding is reported.
+  - A cash rate that changes over time can come from a rate file (e.g. T-bill rates).
+  - `inspect-data` shows how files were read. `stress` refuses if any input file changed
+    since the backtest.
 - **Extraction scorer** (`evaluation/score_extraction.py`).
-- **39 tests:** `python3 -m unittest discover -s tests -t .` → all pass.
+- **58 tests:** `python3 -m unittest discover -s tests -t .` → all pass.
 
 ## What is untested
 
@@ -47,7 +58,11 @@
   they don't, Claude Code simply asks for approval as usual.
 - **The skills on a real paper**: extraction quality, page references, the confirmation
   step, the report wording.
-- **Real market data.** Only synthetic prices have been used.
+- **Real market data and real downloads.** Only synthetic prices have been used. The
+  layouts are the common ones (Date/Open/High/Low/Close/Adj Close/Volume, Close/Last
+  with `$` signs, one column per asset, semicolon files with decimal commas), but the
+  loader has not been tried on files from actual websites. Excel `.xlsx` files are not
+  read; they must be saved as CSV first.
 - **Windows.** The skills tell Claude to use `python` or `py -3` if `python3` is missing.
 
 ## What I assumed
@@ -59,6 +74,8 @@ Everything is in [DECISIONS.md](DECISIONS.md). The ones most worth reviewing:
 - #17: the stress set.
 - #25–31: packaging, including one skill on claude.ai versus six in Claude Code, and a
   placeholder marketplace owner name.
+- #32–38: data import, especially 1 month = 21 trading days, and refusing ambiguous
+  dates.
 
 ## Exact next steps for you
 
@@ -83,9 +100,7 @@ Everything is in [DECISIONS.md](DECISIONS.md). The ones most worth reviewing:
 
 ## Still to build (from the roadmap)
 
-1. **Data import for non-coders.** Accept common download formats as they are (one file
-   per ticker with Date/Close/Adj Close columns), plus monthly data and a cash-rate
-   series that changes over time (e.g. T-bills).
+1. ~~Data import for non-coders~~ (done).
 2. **Article-quality output.** Show the paper's claimed numbers next to ours (quoted with
    pages), add charts, handle papers with many variants (you choose the main one before
    any results), and add a summary across papers.

@@ -27,8 +27,8 @@ def _param_neighbours(strategy: Strategy) -> List[tuple]:
         if isinstance(v, bool):
             out.append((key, not v))
         elif isinstance(v, int):
-            if v == 0:
-                continue
+            if v == 0 or (key == "fast_window" and v == 1):
+                continue  # 0 has no neighbours; fast_window 1 means "the price", not a setting
             cands = sorted({max(0, int(round(v * f))) for f in (0.5, 0.75, 1.25, 1.5)} - {v})
             for c in cands:
                 out.append((key, c))

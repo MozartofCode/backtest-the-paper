@@ -114,3 +114,26 @@ Each entry: what I chose, and why. Change any of them if you disagree.
 31. **Permissions**: `allowed-tools` patterns match the launcher (`python3
     *paper_checker.py* run *`). Whether Claude Code matches `*` inside a command like this
     is not confirmed in the docs; if it doesn't, you simply get the normal approval prompt.
+
+## Data import
+32. **Files are read as downloaded.** The loader recognises three layouts (one file per
+    asset, one column per asset, one row per asset per day) by their column names. The
+    asset name for a one-asset file comes from the file name, with common endings removed
+    (`spy_us_d.csv` → `SPY`), or from `SYMBOL=file`.
+33. **Adjusted close is preferred** over close; using an unadjusted column is reported as
+    a warning in every result (not for SYNTHETIC files).
+34. **Ambiguous dates stop the run.** If no day in the file is above 12, `03/04/2020` could
+    be March or April; the engine refuses to guess and asks for `--dates mdy` or `dmy`.
+35. **Weekly and monthly data**: frequency comes from the median gap between dates.
+    Volatility and Sharpe use 52 or 12 periods per year. Weekly or monthly signal checks on
+    coarser data simply happen every bar (a warning says so).
+36. **Window units**: windows are stored in the paper's own unit (`window_unit`:
+    trading_days, weeks or months) and converted to bars at 1 month = 21 trading days =
+    52/12 weeks, 1 week = 5 trading days. Non-whole results are rounded and reported.
+    `fast_window: 1` always means "the price itself".
+37. **Cash-rate files**: percent per year by default (the usual format for published
+    T-bill series); each period earns the rate known at the previous close; a rate above
+    50% stops the run as a likely units mistake. A fixed rate and a file can't both be
+    set.
+38. **Stress tests must use the same inputs**: the engine compares the SHA-256 of every
+    price file and of the cash-rate file with those recorded in results.json.

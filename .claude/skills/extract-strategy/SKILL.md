@@ -2,7 +2,7 @@
 name: extract-strategy
 description: Read a trading-strategy paper (PDF or text) and turn its rules into results/<paper-name>/strategy.json, with a page reference for every rule and "unspecified" wherever the paper is silent. Use when the user wants to test, check or extract the rules of a trading paper, or as step 1 of test-paper. Shows the rules in plain English and asks the user to confirm before anything is backtested.
 argument-hint: <path-to-paper> [paper-name]
-allowed-tools: Read Bash(python3 *paper_checker.py* validate *)
+allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *paper_checker.py* inspect-data *)
 ---
 <!-- Generated from skill-src/extract-strategy.md by tools/build_skills.py. Edit the source, then rebuild. -->
 
@@ -56,13 +56,18 @@ name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-r
    - Universe (which assets), benchmark the paper compares against.
    - Parameters: `fast_window`, `slow_window`, `ma_type` (`simple`/`exponential`) for
      ma_crossover; `lookback_days`, `skip_days`, `top_n`, `absolute_filter` for momentum.
-     The engine counts in **trading days**. If the paper says "10 months", record what the
-     paper says in the quote and leave the value `unspecified` for the user to convert in
-     step 5 (e.g. 10 months is about 210 trading days, but that conversion is a choice).
+     Record windows **in the paper's own unit** and set `window_unit` to match:
+     `trading_days` (also for "days" on daily data), `weeks` or `months`. Example: "10-month
+     moving average" → `slow_window: 10`, `window_unit: months`. The engine converts to
+     bars of the user's data and reports any rounding. If the paper mixes units, keep the
+     main rule's unit and mark the rest `unspecified` for the user. `fast_window: 1` always
+     means "the price itself".
    - Rebalance / signal frequency (`daily`, `weekly`, `monthly`).
    - Sample period (start, end) the paper tested.
    - Trading costs the paper assumed (`commission_bps`, `slippage_bps`; 1 bp = 0.01%).
-   - Cash / risk-free rate assumption.
+   - Cash / risk-free rate assumption. If the paper uses a varying rate (e.g. 3-month
+     Treasury bills), record that in the quote; the user can later choose a fixed number or
+     `"from_file"` with a rate file they supply (see `${CLAUDE_PROJECT_DIR}/DATA.md`).
    - Requirements: shorting, leverage, minimum capital, trading frequency.
    - Publication date (from the paper itself: journal issue, working-paper date, SSRN
      date on the first page). If not in the file, `unspecified`.
@@ -87,8 +92,11 @@ name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-r
    - Every `unspecified` value, explained simply, and what the engine needs to run.
    - Anything unsupported.
    - Proxies: the paper's assets (e.g. "S&P 500 total return index") must be matched to
-     the symbol names in the user's CSV (e.g. `SPY`). Ask the user which symbol stands in
-     for each asset.
+     the symbol names in the user's price files (e.g. `SPY`). If the user has given price
+     files, list their symbols with
+     `python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" inspect-data --data <file> [--data <file> ...]` and ask which symbol stands
+     in for each asset. Mention any warning it prints (e.g. prices not adjusted for
+     dividends).
 
    Ask the user to (a) correct anything wrong, (b) choose a value for each `unspecified`
    item that the engine needs, and (c) confirm. You may suggest neutral starting points

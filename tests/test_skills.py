@@ -22,7 +22,7 @@ EXPECTED = {
     "report-card": "report.md",
     "test-paper": "report.md",
 }
-ENGINE_COMMANDS = {"validate", "check-data", "run", "stress", "tables", "verdict", "synth"}
+ENGINE_COMMANDS = {"validate", "inspect-data", "check-data", "run", "stress", "tables", "verdict", "synth"}
 TARGETS = {".claude/skills": "${CLAUDE_PROJECT_DIR}", "skills": "${CLAUDE_PLUGIN_ROOT}"}
 
 

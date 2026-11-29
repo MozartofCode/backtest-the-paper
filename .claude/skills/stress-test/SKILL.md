@@ -20,11 +20,13 @@ A single backtest can be luck. This step asks: does the result survive small, fa
 1. Run:
 
    ```
-   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" stress --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] --results results/<paper-name>/results.json --out results/<paper-name>/stress.json
+   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" stress --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] [--dates mdy|dmy] [--cash-rate-file <rates.csv> [--cash-rate-decimal]] --results results/<paper-name>/results.json --out results/<paper-name>/stress.json
    ```
 
-   The engine refuses to run if `strategy.json` changed since `results.json` was made.
-   If that happens, tell the user; do not work around it.
+   Use the same data options as run-backtest (they are recorded under `data_options` and
+   `data_files` in `results.json`). The engine refuses to run if `strategy.json`, the
+   price files or the cash-rate file changed since `results.json` was made. If that
+   happens, tell the user; do not work around it.
 
 2. The engine runs a fixed, pre-decided set of variations (see `${CLAUDE_PROJECT_DIR}/DECISIONS.md`
    #17) and logs every one, including skipped ones with the reason:

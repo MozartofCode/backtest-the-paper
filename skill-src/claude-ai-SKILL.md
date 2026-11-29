@@ -18,9 +18,13 @@ uploads, stress-tests the result, and explains honestly whether it held up.
 2. **Check the engine runs:** `python3 <SKILL_DIR>/paper_checker.py --help`. It needs only
    Python 3.9 or newer: no packages and no internet. If this fails, tell the user that
    code execution must be turned on (Settings > Capabilities) and stop.
-3. **Find the user's uploaded files** (the paper PDF and price CSV files) with `ls` or
-   `find` (on claude.ai they are often under `/mnt/user-data/uploads`). Never download a
-   paper or prices from the internet; only use what the user uploaded.
+3. **Find the user's uploaded files** (the paper PDF, price CSV files, and optionally a
+   cash-rate CSV) with `ls` or `find` (on claude.ai they are often under
+   `/mnt/user-data/uploads`). Price files can be uploaded exactly as downloaded (one file
+   per ticker, or one file with many); see [DATA.md](DATA.md). Run
+   `python3 <SKILL_DIR>/paper_checker.py inspect-data --data <file> ...` to see how they
+   were read. Never download a paper or prices from the internet; only use what the user
+   uploaded.
 4. **Choose `<OUT>`**: a writable folder whose files the user can download (on claude.ai
    usually `/mnt/user-data/outputs`). All outputs go to `<OUT>/<paper-name>/`. At the end,
    give the user `report.md` (and the other files if they want them) as downloads.

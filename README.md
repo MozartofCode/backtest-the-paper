@@ -149,8 +149,8 @@ command are in [DATA.md](DATA.md).
 ## What the engine supports (and does not)
 
 Supported: moving-average crossover (or price vs. moving average) on one or a few assets;
-momentum rotation among a small set of assets; long-only; daily closing prices; daily,
-weekly or monthly signal checks; trading costs; cash rate.
+momentum rotation among a small set of assets; long-only; daily, weekly or monthly closing prices (files as downloaded, see DATA.md); daily,
+weekly or monthly signal checks; trading costs; fixed or time-varying cash rate.
 
 Not supported: shorting, leverage, options/futures, intraday data, stock-picking from
 fundamentals, large stock universes, volatility targeting, taxes. Papers that need these
@@ -159,7 +159,7 @@ get the verdict *could not test*.
 ## Limits
 
 - A backtest is one path through history. Passing it does not mean a strategy will work.
-- Fills happen at the **next day's close**, using closing prices only.
+- Fills happen at the **next bar's close** (next day for daily data, next month for monthly), using closing prices only.
 - Holdings drift between trades; no taxes; dividends only if your prices include them.
 - Results are only as good as your data. Survivorship bias (testing only assets that still
   exist today) can make results look better than they were; see [LEARN.md](LEARN.md).

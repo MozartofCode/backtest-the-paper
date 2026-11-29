@@ -1,6 +1,6 @@
 {
   "engine_version": "0.1.0",
-  "generated_at": "2026-11-29T16:56:18",
+  "generated_at": "2026-11-29T16:57:52",
   "strategy_file": "examples/demo-momentum/strategy.json",
   "strategy_sha256": "1ca4d4eecc55fe1e1f98c9c33eb5f9987d724fd49b1c13a5182915adb1ed455c",
   "confirmed_by_user": false,

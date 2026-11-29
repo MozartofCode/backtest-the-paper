@@ -2,7 +2,7 @@
 name: check-feasibility
 description: Check whether a confirmed results/<paper-name>/strategy.json can be backtested and whether a retail investor could follow it; writes results/<paper-name>/feasibility.md. Use after extract-strategy and before run-backtest, or as step 2 of test-paper. Stops the pipeline if the data or engine cannot support the strategy.
 argument-hint: <paper-name> <data.csv> [more.csv ...]
-allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *paper_checker.py* check-data *)
+allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *paper_checker.py* check-data *) Bash(python3 *paper_checker.py* inspect-data *)
 ---
 <!-- Generated from skill-src/check-feasibility.md by tools/build_skills.py. Edit the source, then rebuild. -->
 
@@ -23,8 +23,14 @@ words.
 
    ```
    python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" validate --strategy results/<paper-name>/strategy.json
-   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" check-data --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...]
+   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" check-data --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] [--dates mdy|dmy] [--cash-rate-file <rates.csv> [--cash-rate-decimal]]
    ```
+
+   Files can be in any layout described in `${CLAUDE_PROJECT_DIR}/DATA.md` (one file per ticker as
+   downloaded, a long file, or one column per asset). If the engine says dates are
+   ambiguous, ask the user whether their dates are month-first (US) or day-first and
+   add `--dates mdy` or `--dates dmy`. Use `--cash-rate-file` only if
+   `cash_rate_annual` is `"from_file"`.
 
 2. Write `feasibility.md` with these sections, using only facts from the two command
    outputs and from `strategy.json` (quote paths and values; do not estimate numbers):
@@ -38,8 +44,12 @@ words.
    - **Does the engine support it?** Copy `runnable_errors` (empty = yes). Mention
      `unsupported_features`.
    - **Is the data available?** For each needed symbol: available or not, first and last
-     date, and whether it covers the paper's period. Copy the `problems` list. Say if the
-     data is SYNTHETIC.
+     date, frequency (daily/weekly/monthly), and whether it covers the paper's period.
+     For each file: which price column was used and whether it is adjusted. Copy the
+     `problems` and `warnings` lists. Say if the data is SYNTHETIC.
+   - **Cash rate:** fixed number, or the rate file and its dates.
+   - **Data options:** the exact `--data`, `--dates` and `--cash-rate-file` arguments
+     used. Later steps must pass exactly the same ones (the engine checks).
    - **Could a retail investor do this?** One line each, from `requirements` and the rules:
      - Shorting needed? (engine is long-only)
      - Leverage needed? (engine allows none)

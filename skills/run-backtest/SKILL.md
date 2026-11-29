@@ -19,9 +19,10 @@ allowed-tools: Read Bash(python3 *paper_checker.py* run *)
 2. Run:
 
    ```
-   python3 "${CLAUDE_PLUGIN_ROOT}/paper_checker.py" run --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] --out results/<paper-name>/results.json
+   python3 "${CLAUDE_PLUGIN_ROOT}/paper_checker.py" run --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] [--dates mdy|dmy] [--cash-rate-file <rates.csv> [--cash-rate-decimal]] --out results/<paper-name>/results.json
    ```
 
+   - Use exactly the data options listed under "Data options" in `feasibility.md`.
    - Do not pass `--allow-unconfirmed` for a real paper. It exists only for the demo files
      in `${CLAUDE_PLUGIN_ROOT}/examples/` and the tests.
    - Do not pass `--start`/`--end` unless the user chose a different test window *before*
