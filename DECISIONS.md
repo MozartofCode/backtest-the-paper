@@ -86,3 +86,31 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     format without running anything. Delete them if you prefer a clean `results/`.
 24. **Skill tool permissions**: each skill pre-approves only the engine commands it needs
     (`allowed-tools`). File writes still ask for your permission as usual.
+
+## Packaging (claude.ai first, then Claude Code plugin)
+25. **One skill on claude.ai, six in Claude Code.** On claude.ai each skill is uploaded
+    separately, and each would need its own copy of the engine, so the claude.ai build is
+    a single `paper-checker` skill: SKILL.md runs the pipeline and reads `steps/*.md` for
+    each step. Claude Code keeps the six separate skills.
+26. **Single source, generated targets.** Skills are written once in `skill-src/` and
+    rendered by `tools/build_skills.py` into `.claude/skills/` (this repo), `skills/`
+    (plugin) and `dist/paper-checker.zip` (claude.ai). The zip is committed so non-coders
+    can download it from GitHub; it is built byte-for-byte reproducibly and a test fails if
+    it is stale.
+27. **claude.ai frontmatter is only `name` and `description`**, with the description at
+    most 200 characters: Anthropic's help article states 200, the developer docs 1,024; I
+    used the stricter limit.
+28. **`paper_checker.py` launcher** runs the engine by full path from any folder (plugin
+    cache, claude.ai sandbox). `python3 -m engine` still works inside the repo.
+29. **claude.ai sandbox paths are discovered at run time**, because they are not
+    documented: the skill finds its own folder, the uploads and a downloadable output
+    folder (it suggests `/mnt/user-data/uploads` and `/mnt/user-data/outputs` as likely
+    places). Because file persistence between turns is not documented either, the skill
+    shows the confirmed `strategy.json` in chat so it can be restored exactly.
+30. **Plugin layout**: the repository root is the plugin (`.claude-plugin/plugin.json`,
+    skills in `skills/`), and `.claude-plugin/marketplace.json` lists it with
+    `"source": "./"`. Marketplace name `paper-checker-marketplace`; its `owner.name` is a
+    placeholder you may want to change.
+31. **Permissions**: `allowed-tools` patterns match the launcher (`python3
+    *paper_checker.py* run *`). Whether Claude Code matches `*` inside a command like this
+    is not confirmed in the docs; if it doesn't, you simply get the normal approval prompt.

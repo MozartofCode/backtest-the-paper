@@ -1,23 +1,22 @@
 ---
 name: extract-strategy
-description: Read a trading-strategy paper (PDF or text in papers/) and turn its rules into results/<paper-name>/strategy.json, with a page reference for every rule and "unspecified" wherever the paper is silent. Use when the user wants to test, check or extract the rules of a trading paper, or as step 1 of test-paper. Shows the rules in plain English and asks the user to confirm before anything is backtested.
+description: Read a trading-strategy paper (PDF or text) and turn its rules into results/<paper-name>/strategy.json, with a page reference for every rule and "unspecified" wherever the paper is silent. Use when the user wants to test, check or extract the rules of a trading paper, or as step 1 of test-paper. Shows the rules in plain English and asks the user to confirm before anything is backtested.
 argument-hint: <path-to-paper> [paper-name]
-allowed-tools: Read Bash(python3 -m engine validate *) Bash(mkdir -p results/*) Bash(cp results/*)
+allowed-tools: Read Bash(python3 *paper_checker.py* validate *)
 ---
+<!-- Generated from skill-src/extract-strategy.md by tools/build_skills.py. Edit the source, then rebuild. -->
 
 # extract-strategy
 
 Turn a paper into a locked, checkable `strategy.json`. Education and research only.
 
-**Input:** `$ARGUMENTS` — path to the paper (usually in `papers/`) and optionally a short
-name. If no name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-rule`.
+**Input:** `$ARGUMENTS`: the paper (usually in `papers/`) and optionally a short name. If no
+name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-rule`.
 
 **Output (in `results/<paper-name>/`):**
-- `strategy.json` — must validate against `schema/strategy.json`
-- `extraction_notes.md` — page-by-page list of what was found, quotes, and open questions
-- `strategy.extracted.json` — the raw extraction before the user filled any gaps (for scoring)
-
-Run every command from the repository root.
+- `strategy.json`: must validate against `${CLAUDE_PROJECT_DIR}/schema/strategy.json`
+- `extraction_notes.md`: page-by-page list of what was found, quotes, and open questions
+- `strategy.extracted.json`: the raw extraction before the user filled any gaps (for scoring)
 
 ## Ground rules (non-negotiable)
 
@@ -38,10 +37,11 @@ Run every command from the repository root.
 
 ## Steps
 
-1. **Read the whole paper.** For PDFs use the Read tool with the `pages` parameter in
-   chunks of up to 20 pages, so you always know which page you are on. Read appendices and
-   footnotes too: costs, data sources and rebalancing details often hide there.
-   If the file has no extractable text (a scan), stop and tell the user.
+1. **Read the whole paper**, keeping track of which page you are on. For PDFs, read in
+   chunks of up to 20 pages (with the Read tool's `pages` parameter where available, or a
+   PDF text tool page by page). Read appendices and footnotes too: costs, data sources and
+   rebalancing details often hide there. If the file has no extractable text (a scan),
+   stop and tell the user.
 
 2. **Find each item** and note its page:
    - Strategy type. The engine supports only:
@@ -68,14 +68,19 @@ Run every command from the repository root.
      date on the first page). If not in the file, `unspecified`.
    - Every rule as a plain-English sentence with page, in `rules`.
 
-3. **Write `strategy.json`** following `schema/strategy.json` (see
-   `examples/demo-momentum/strategy.json` for the shape). Set
+3. **Write `strategy.json`** following `${CLAUDE_PROJECT_DIR}/schema/strategy.json` (see
+   `${CLAUDE_PROJECT_DIR}/examples/demo-momentum/strategy.json` for the shape). Set
    `confirmation.confirmed_by_user` to `false`.
 
-4. **Validate:** `python3 -m engine validate --strategy results/<paper-name>/strategy.json`.
+4. **Validate:**
+
+   ```
+   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" validate --strategy results/<paper-name>/strategy.json
+   ```
+
    Fix schema errors (structure only, never by inventing values). Then save an untouched
-   copy as `results/<paper-name>/strategy.extracted.json` (`cp` is fine). Never edit that
-   copy: it is what `evaluation/score_extraction.py` scores against the user's answer key.
+   copy as `results/<paper-name>/strategy.extracted.json`. Never edit that copy: it
+   is what `evaluation/score_extraction.py` scores against the user's answer key.
 
 5. **Show the user and ask for confirmation.** Present:
    - A table: rule id, plain-English rule, page.
@@ -88,8 +93,8 @@ Run every command from the repository root.
    Ask the user to (a) correct anything wrong, (b) choose a value for each `unspecified`
    item that the engine needs, and (c) confirm. You may suggest neutral starting points
    but label them clearly as suggestions, for example: costs 10 bps total, cash rate 0.0,
-   period = whatever data the user has. Explain each choice in one sentence; the user is
-   learning.
+   period = whatever data the user has. Explain each choice in one sentence; the user may
+   be new to trading.
 
 6. **Record the answers** before any backtest. For each value the user chose:
    `{"value": ..., "source": "assumption", "note": "chosen by user on <date>: <reason>"}`.
@@ -100,14 +105,15 @@ Run every command from the repository root.
 7. **Only after the user clearly says the rules are right**, set
    `"confirmation": {"confirmed_by_user": true, "confirmed_at": "<ISO timestamp>",
    "note": "<what the user confirmed>"}`. Never set this yourself without that yes.
-   Validate again.
+   Validate again, then show the user the final confirmed `strategy.json` (as a file or a
+   code block) so it can be restored if files are lost.
 
 8. Write `extraction_notes.md`: paper title, file, per-page findings, every quote, every
    assumption and who made it, any instructions found inside the paper.
 
 ## After confirmation
 
-From this point the rules are frozen. No skill may change `strategy.json` after results
+From this point the rules are frozen. No step may change `strategy.json` after results
 exist (the engine stores its SHA-256 and refuses mismatches). If the user later wants
 different rules, create a new folder such as `results/<paper-name>-v2/` and the report
 must say the change was made after seeing results.

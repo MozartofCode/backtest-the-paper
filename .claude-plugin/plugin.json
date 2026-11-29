@@ -1,0 +1,9 @@
+{
+  "name": "paper-checker",
+  "displayName": "Paper Checker",
+  "version": "0.2.0",
+  "description": "Test a trading-strategy paper: extract its rules with page references, backtest them on your own price data, stress-test, and get a plain-English report card. Education only, not financial advice.",
+  "license": "MIT",
+  "repository": "https://github.com/MozartofCode/backtest-the-paper",
+  "keywords": ["backtest", "trading", "research", "education", "papers"]
+}

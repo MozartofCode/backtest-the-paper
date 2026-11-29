@@ -2,7 +2,7 @@
 
 **Education only, not financial advice.**
 
-paper-checker is a free, open-source set of [Claude Code](https://code.claude.com) skills
+paper-checker is a free, open-source Claude skill (for the Claude app and for Claude Code)
 plus a small Python backtester. You give it a trading-strategy paper and your own price
 data. It:
 
@@ -20,26 +20,74 @@ It never trades, never connects to a broker, never downloads data and collects n
 
 New to trading? Read [LEARN.md](LEARN.md) first.
 
-## Setup
+## Use it in the Claude app (no coding)
 
-You need Python 3.9 or newer and Claude Code. No Python packages are required.
+1. Turn on code execution: in Claude, open **Settings > Capabilities** and switch on
+   "Code execution and file creation" (it may be called "Create and edit files").
+2. Download [`dist/paper-checker.zip`](dist/paper-checker.zip) from this repository
+   (on GitHub: open the file, then click "Download raw file"). Don't unzip it.
+3. In Claude, go to **Customize > Skills**, click **+**, then **Create skill > Upload a
+   skill**, and choose the zip. Make sure the skill is switched on.
+4. Start a new chat, attach the paper (PDF) and your price file (CSV, see
+   [DATA.md](DATA.md)), and write something like:
+   *"Test this trading paper with paper-checker."*
+5. Claude shows you the rules it found, with page numbers, and asks you to fill in
+   anything the paper left out. Nothing is backtested until you say the rules are right.
+6. At the end you get `report.md` to download, plus the data files behind it.
 
-```bash
-git clone <this repo> paper-checker
+Want to see it first? Ask: *"Show me the paper-checker demo."* It runs on random
+(SYNTHETIC) prices and a demo strategy.
+
+Which plans include skills, and whether Free plans can upload custom skills, has been
+described differently on Anthropic's pages; check Anthropic's help centre for the
+current answer. paper-checker itself costs nothing and needs no extra packages or
+internet access.
+
+## Use it in Claude Code (plugin)
+
+In Claude Code, add this repository as a plugin marketplace and install the plugin:
+
+```
+/plugin marketplace add MozartofCode/backtest-the-paper
 ```
 
-```bash
-cd paper-checker
 ```
+/plugin install paper-checker@paper-checker-marketplace
+```
+
+Then, in any folder with your paper and data:
+
+```
+/paper-checker:test-paper papers/my-paper.pdf data/my-prices.csv
+```
+
+Each step is also its own skill: `extract-strategy`, `check-feasibility`,
+`run-backtest`, `stress-test`, `report-card`. Outputs go to `results/<paper-name>/` in
+your current folder. You need Python 3.9 or newer on your computer (on Windows, install
+it from python.org). No Python packages are needed.
+
+## For developers
+
+Clone the repository and run the tests (Python 3.9+, standard library only):
 
 ```bash
 python3 -m unittest discover -s tests -t .
 ```
 
-The skills live in `.claude/skills/`, so Claude Code picks them up automatically when you
-open this folder.
+Opening this folder in Claude Code also loads the skills from `.claude/skills/`, so you
+can run `/test-paper` here directly.
 
-## One example run (synthetic data, no paper needed)
+**Skills are generated.** Edit the sources in `skill-src/`, then rebuild all three
+targets (in-repo skills, plugin skills, claude.ai zip):
+
+```bash
+python3 tools/build_skills.py
+```
+
+The tests fail if the generated files are out of date. If you have the `claude` CLI,
+also run `claude plugin validate .` before publishing.
+
+### One example run (synthetic data, no paper needed)
 
 This uses a made-up demo strategy and random-walk prices. The output is labelled
 SYNTHETIC because it says nothing about real markets.
@@ -74,7 +122,7 @@ Part of the output (copied from the engine):
 
 `--allow-unconfirmed` is only for demos: a real strategy must be confirmed by you first.
 
-## Testing a real paper
+### Testing a real paper in this repository
 
 1. Put the paper (PDF) in `papers/` and your price CSV in `data/`. Both folders are
    git-ignored so you never commit someone else's paper or data.
@@ -94,29 +142,9 @@ Each step is also its own skill: `/extract-strategy`, `/check-feasibility`,
 
 ## Data requirements
 
-You supply the data. One or more CSV files, "long" format, one row per symbol per day:
-
-```
-date,symbol,close
-2020-01-02,SPY,324.87
-2020-01-02,TLT,136.10
-2020-01-03,SPY,322.41
-```
-
-| Column | Meaning |
-|---|---|
-| `date` | Trading day, `YYYY-MM-DD` |
-| `symbol` | Any label. Must match the symbols in `strategy.json` |
-| `close` | Daily closing price, > 0. Use prices **adjusted for splits and dividends** if you can; otherwise returns are wrong around splits and dividends are missed |
-| `source` | Optional. `SYNTHETIC` marks generated data |
-
-- Rows can be in any order; extra columns are ignored.
-- The engine only uses days on which every needed symbol has a price.
-- Include some history *before* the test start so moving averages / lookbacks can warm up.
-- Check the licence of wherever you get data from. This project does not scrape any site.
-
-Check your file against a strategy with
-`python3 -m engine check-data --strategy <strategy.json> --data <file.csv>`.
+You supply the data: CSV files with columns `date,symbol,close` (one row per asset per
+day, ideally split- and dividend-adjusted closes). Full details, an example and a checker
+command are in [DATA.md](DATA.md).
 
 ## What the engine supports (and does not)
 
@@ -143,7 +171,13 @@ get the verdict *could not test*.
 ## Project layout
 
 ```
-.claude/skills/<name>/SKILL.md   the six skills
+skill-src/                       skill sources (edit these)
+tools/build_skills.py            renders skill-src/ into the three targets below
+.claude/skills/<name>/SKILL.md   generated: skills when this repo is open in Claude Code
+skills/<name>/SKILL.md           generated: Claude Code plugin skills
+.claude-plugin/                  plugin manifest + marketplace file
+dist/paper-checker.zip           generated: upload this to the Claude app
+paper_checker.py                 runs the engine from any folder
 engine/                          Python backtester (standard library only)
 schema/strategy.json             JSON Schema for a strategy
 examples/                        demo strategies (not from any paper)

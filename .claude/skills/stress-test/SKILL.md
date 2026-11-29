@@ -2,33 +2,32 @@
 name: stress-test
 description: Re-run the locked strategy under higher costs, nearby parameter values, sub-periods, and before/after the paper's publication date, logging every variation to results/<paper-name>/stress.json. Use after run-backtest, or as step 4 of test-paper.
 argument-hint: <paper-name> <data.csv> [more.csv ...]
-allowed-tools: Read Bash(python3 -m engine stress *)
+allowed-tools: Read Bash(python3 *paper_checker.py* stress *)
 ---
+<!-- Generated from skill-src/stress-test.md by tools/build_skills.py. Edit the source, then rebuild. -->
 
 # stress-test
 
 A single backtest can be luck. This step asks: does the result survive small, fair changes?
 
-**Input:** `$ARGUMENTS` — paper name and the same CSV file(s) used by run-backtest.
+**Input:** `$ARGUMENTS`: the paper name and the same CSV file(s) used by run-backtest.
 **Reads:** `results/<paper-name>/strategy.json`, `results/<paper-name>/results.json`
 **Writes:** `results/<paper-name>/stress.json`
 **Never modifies** `strategy.json`.
-
-Run from the repository root.
 
 ## Steps
 
 1. Run:
 
    ```
-   python3 -m engine stress --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] --results results/<paper-name>/results.json --out results/<paper-name>/stress.json
+   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" stress --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...] --results results/<paper-name>/results.json --out results/<paper-name>/stress.json
    ```
 
    The engine refuses to run if `strategy.json` changed since `results.json` was made.
    If that happens, tell the user; do not work around it.
 
-2. The engine runs a fixed, pre-decided set of variations (see DECISIONS.md #17) and logs
-   every one, including skipped ones with the reason:
+2. The engine runs a fixed, pre-decided set of variations (see `${CLAUDE_PROJECT_DIR}/DECISIONS.md`
+   #17) and logs every one, including skipped ones with the reason:
    - **costs:** ×2, ×5, +10 bps and +25 bps
    - **parameters:** each numeric parameter at about ±25% and ±50%; true/false flipped;
      simple ↔ exponential moving average

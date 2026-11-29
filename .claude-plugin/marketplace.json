@@ -1,0 +1,12 @@
+{
+  "name": "paper-checker-marketplace",
+  "description": "Marketplace for the paper-checker plugin.",
+  "owner": { "name": "paper-checker maintainers" },
+  "plugins": [
+    {
+      "name": "paper-checker",
+      "source": "./",
+      "description": "Test a trading-strategy paper and get a plain-English report card. Education only."
+    }
+  ]
+}

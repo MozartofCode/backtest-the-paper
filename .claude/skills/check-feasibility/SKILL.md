@@ -2,34 +2,38 @@
 name: check-feasibility
 description: Check whether a confirmed results/<paper-name>/strategy.json can be backtested and whether a retail investor could follow it; writes results/<paper-name>/feasibility.md. Use after extract-strategy and before run-backtest, or as step 2 of test-paper. Stops the pipeline if the data or engine cannot support the strategy.
 argument-hint: <paper-name> <data.csv> [more.csv ...]
-allowed-tools: Read Bash(python3 -m engine validate *) Bash(python3 -m engine check-data *)
+allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *paper_checker.py* check-data *)
 ---
+<!-- Generated from skill-src/check-feasibility.md by tools/build_skills.py. Edit the source, then rebuild. -->
 
 # check-feasibility
 
-**Input:** `$ARGUMENTS` — the paper name (folder under `results/`) and one or more price
-CSV files the user supplied (usually in `data/`). Never download or scrape data. If the
-user has not given a data file, ask which file to use, and point them to the
-"Data requirements" section of README.md.
+**Input:** `$ARGUMENTS`: the paper name (folder under `results/`) and one or more price
+CSV files the user supplied (usually in `data/`). Never download or scrape data. If the user has
+not given a data file, ask for one and explain the format in `${CLAUDE_PROJECT_DIR}/DATA.md` in plain
+words.
 
 **Reads:** `results/<paper-name>/strategy.json`
 **Writes:** `results/<paper-name>/feasibility.md`
 **Never modifies** `strategy.json`.
 
-Run from the repository root.
-
 ## Steps
 
-1. `python3 -m engine validate --strategy results/<paper-name>/strategy.json`
-2. `python3 -m engine check-data --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...]`
-3. Write `feasibility.md` with these sections, using only facts from the two command
+1. Run:
+
+   ```
+   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" validate --strategy results/<paper-name>/strategy.json
+   python3 "${CLAUDE_PROJECT_DIR}/paper_checker.py" check-data --strategy results/<paper-name>/strategy.json --data <csv> [--data <csv> ...]
+   ```
+
+2. Write `feasibility.md` with these sections, using only facts from the two command
    outputs and from `strategy.json` (quote paths and values; do not estimate numbers):
 
    - **Overall:** exactly one of
-     - `FEASIBLE` — engine supports it, data covers it, user confirmed it.
-     - `FEASIBLE WITH LIMITS` — runnable, but something differs from the paper
+     - `FEASIBLE`: engine supports it, data covers it, user confirmed it.
+     - `FEASIBLE WITH LIMITS`: runnable, but something differs from the paper
        (shorter data period, proxy symbols, assumed costs, ...). List every limit.
-     - `NOT TESTABLE` — say exactly why.
+     - `NOT TESTABLE`: say exactly why.
    - **Confirmed by user?** (`confirmed_by_user`). If false: NOT TESTABLE until confirmed.
    - **Does the engine support it?** Copy `runnable_errors` (empty = yes). Mention
      `unsupported_features`.
@@ -45,8 +49,8 @@ Run from the repository root.
        trades and costs; the real count comes from run-backtest, not from here)
    - **What happens next.**
 
-4. **Stop rule:** if the result is `NOT TESTABLE`, tell the user clearly and do not run
-   run-backtest. (test-paper then goes straight to report-card with "could not test".)
+3. **Stop rule:** if the result is `NOT TESTABLE`, tell the user clearly and do not run
+   run-backtest. (The pipeline then goes straight to report-card with "could not test".)
    Do not "fix" the strategy to make it testable; only the user can change rules, and only
    before any results exist.
 
