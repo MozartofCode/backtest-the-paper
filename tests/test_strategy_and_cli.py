@@ -82,7 +82,7 @@ class DataLoading(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = os.path.join(tmp, "a.csv")
             with open(p, "w") as f:
-                f.write("date,close\n2020-01-01,1\n")
+                f.write("when,close\n2020-01-01,1\n")   # no date column
             with self.assertRaises(DataError):
                 load_prices([p])
             with open(p, "w") as f:

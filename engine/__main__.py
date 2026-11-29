@@ -1,12 +1,20 @@
 """Command line for the paper-checker engine.
 
-    python3 -m engine validate   --strategy S.json
-    python3 -m engine check-data --strategy S.json --data prices.csv [--data more.csv]
+    python3 -m engine validate     --strategy S.json
+    python3 -m engine inspect-data --data prices.csv [--data SPY=spy.csv ...]
+    python3 -m engine check-data   --strategy S.json --data prices.csv [--data more.csv]
     python3 -m engine run        --strategy S.json --data prices.csv --out results.json
     python3 -m engine stress     --strategy S.json --data prices.csv --results results.json --out stress.json
     python3 -m engine tables     --strategy S.json --results results.json [--stress stress.json]
     python3 -m engine verdict    --results results.json [--stress stress.json]
     python3 -m engine synth      --out data/SYNTHETIC_prices.csv --symbols AAA,BBB --start 2005-01-01 --end 2020-12-31
+
+Data options (inspect-data, check-data, run, stress):
+    --data FILE or --data SYMBOL=FILE   repeat for several files (see DATA.md)
+    --dates mdy|dmy                     only needed if dates like 03/04/2020 are ambiguous
+    --cash-rate-file FILE               date + annual rate in percent (e.g. a FRED T-bill
+                                        download); needs cash_rate_annual = "from_file"
+    --cash-rate-decimal                 the cash-rate file is in decimals (0.05 = 5%)
 
 Exit code 0 = success, 1 = the request could not be completed (reason printed).
 """
@@ -20,7 +28,7 @@ import sys
 
 from . import __version__
 from .backtest import BacktestError, _parse, _parse_end, run_backtest
-from .data import DataError, load_prices
+from .data import DataError, load_prices, load_rates
 from .strategy import (StrategyError, check_runnable, file_sha256, find_unspecified,
                        load_strategy, runnable_errors, schema_errors)
 from .stress import run_stress
@@ -53,6 +61,40 @@ def _check_lock(strategy_path: str, results: dict) -> None:
             "results folder and disclose the change in the report.")
 
 
+def _load_inputs(a):
+    data = load_prices(a.data, date_order=a.dates)
+    rates = (load_rates(a.cash_rate_file, decimal=a.cash_rate_decimal, date_order=a.dates)
+             if a.cash_rate_file else None)
+    return data, rates
+
+
+def cmd_inspect_data(a) -> int:
+    data, rates = _load_inputs(a)
+    report = {
+        "data_label": "SYNTHETIC" if data.synthetic else "USER-SUPPLIED",
+        "files": data.files,
+        "symbols": [data.coverage(s) for s in data.symbols()],
+        "warnings": data.warnings,
+        "cash_rate_file": rates.info if rates else None,
+    }
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+def _check_same_inputs(results: dict, data, rates) -> None:
+    """Stress tests must use exactly the data the backtest used."""
+    before = sorted(f["sha256"] for f in results.get("data_files", []))
+    now = sorted(f["sha256"] for f in data.files)
+    if before != now:
+        raise DataError("the price files differ from the ones run-backtest used; pass exactly "
+                        "the same --data files (see data_files in results.json)")
+    old_cash = results.get("cash_rate", {}).get("sha256")
+    new_cash = rates.info["sha256"] if rates else None
+    if old_cash != new_cash:
+        raise DataError("the cash-rate file differs from the one run-backtest used; pass the "
+                        "same --cash-rate-file (or none)")
+
+
 def cmd_validate(a) -> int:
     s = load_strategy(a.strategy)
     report = {
@@ -71,7 +113,7 @@ def cmd_validate(a) -> int:
 
 def cmd_check_data(a) -> int:
     s = load_strategy(a.strategy)
-    data = load_prices(a.data)
+    data, rates = _load_inputs(a)
     syms = []
     uni = s.doc.get("universe", {}).get("value")
     if isinstance(uni, list):
@@ -83,6 +125,8 @@ def cmd_check_data(a) -> int:
     report = {
         "data_label": "SYNTHETIC" if data.synthetic else "USER-SUPPLIED",
         "files": data.files,
+        "warnings": data.warnings,
+        "cash_rate_file": rates.info if rates else None,
         "symbols_in_data": data.symbols(),
         "needed": [data.coverage(x) for x in dict.fromkeys(syms)],
         "paper_period": {"start": start, "end": end},
@@ -96,6 +140,14 @@ def cmd_check_data(a) -> int:
                     problems.append(f"{c['symbol']} data starts {c['first']}, after paper start {ps}")
                 if dt.date.fromisoformat(c["last"]) < pe:
                     problems.append(f"{c['symbol']} data ends {c['last']}, before paper end {pe}")
+    cash = s.doc.get("cash_rate_annual", {}).get("value")
+    if cash == "from_file" and not rates:
+        problems.append('cash_rate_annual is "from_file" but no --cash-rate-file was given')
+    if cash != "from_file" and rates:
+        problems.append('a cash-rate file was given but cash_rate_annual is a fixed number; '
+                        'set it to "from_file" (before any backtest) to use the file')
+    if rates and start != "unspecified" and dt.date.fromisoformat(rates.info["first"]) > _parse(start):
+        problems.append(f"cash-rate file starts {rates.info['first']}, after the paper start {start}")
     report["problems"] = problems
     print(json.dumps(report, indent=2))
     return 0
@@ -104,8 +156,9 @@ def cmd_check_data(a) -> int:
 def cmd_run(a) -> int:
     s = load_strategy(a.strategy)
     check_runnable(s, allow_unconfirmed=a.allow_unconfirmed)
-    data = load_prices(a.data)
-    res = run_backtest(s, data, start=a.start, end=a.end, include_curve=not a.no_curve)
+    data, rates = _load_inputs(a)
+    res = run_backtest(s, data, start=a.start, end=a.end, include_curve=not a.no_curve,
+                       cash_rates=rates)
     res = {
         "engine_version": __version__,
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -113,6 +166,8 @@ def cmd_run(a) -> int:
         "strategy_sha256": s.sha256,
         "confirmed_by_user": s.confirmed,
         "data_files": data.files,
+        "data_options": {"dates": a.dates, "cash_rate_file": a.cash_rate_file,
+                         "cash_rate_decimal": a.cash_rate_decimal},
         **res,
     }
     if not s.confirmed:
@@ -129,8 +184,9 @@ def cmd_stress(a) -> int:
     results = _read_json(a.results)
     _check_lock(a.strategy, results)
     check_runnable(s, allow_unconfirmed=not results.get("confirmed_by_user", False))
-    data = load_prices(a.data)
-    out = run_stress(s, data, results)
+    data, rates = _load_inputs(a)
+    _check_same_inputs(results, data, rates)
+    out = run_stress(s, data, results, cash_rates=rates)
     _write_json(a.out, out)
     ran = sum(1 for v in out["variations"] if v["status"] == "ran")
     print(f"[{out['data_label']}] wrote {a.out}: {len(out['variations'])} variations logged, {ran} ran")
@@ -177,14 +233,27 @@ def main(argv=None) -> int:
     v.add_argument("--strategy", required=True)
     v.set_defaults(fn=cmd_validate)
 
+    def data_args(parser):
+        parser.add_argument("--data", required=True, action="append",
+                            help="CSV file, or SYMBOL=file; repeat for several")
+        parser.add_argument("--dates", choices=("mdy", "dmy"),
+                            help="date order for ambiguous dates like 03/04/2020")
+        parser.add_argument("--cash-rate-file", help="CSV of date + annual cash rate")
+        parser.add_argument("--cash-rate-decimal", action="store_true",
+                            help="cash-rate file uses decimals (0.05) instead of percent (5)")
+
+    i = sub.add_parser("inspect-data", help="show how the price files were read")
+    data_args(i)
+    i.set_defaults(fn=cmd_inspect_data)
+
     c = sub.add_parser("check-data", help="report which needed symbols/dates the CSV covers")
     c.add_argument("--strategy", required=True)
-    c.add_argument("--data", required=True, action="append")
+    data_args(c)
     c.set_defaults(fn=cmd_check_data)
 
     r = sub.add_parser("run", help="run the backtest and write results.json")
     r.add_argument("--strategy", required=True)
-    r.add_argument("--data", required=True, action="append", help="CSV file; repeat for several")
+    data_args(r)
     r.add_argument("--out", required=True)
     r.add_argument("--start", help="override start date YYYY-MM-DD")
     r.add_argument("--end", help="override end date YYYY-MM-DD")
@@ -195,7 +264,7 @@ def main(argv=None) -> int:
 
     s = sub.add_parser("stress", help="rerun under varied costs, parameters and periods")
     s.add_argument("--strategy", required=True)
-    s.add_argument("--data", required=True, action="append")
+    data_args(s)
     s.add_argument("--results", required=True)
     s.add_argument("--out", required=True)
     s.set_defaults(fn=cmd_stress)

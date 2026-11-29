@@ -18,6 +18,9 @@ PARAMS_BY_TYPE = {
     "momentum": {"lookback_days": int, "skip_days": int, "top_n": int, "absolute_filter": bool},
 }
 UNSPECIFIED = "unspecified"
+WINDOW_PARAMS = ("fast_window", "slow_window", "lookback_days", "skip_days")
+WINDOW_UNITS = ("trading_days", "weeks", "months")
+FROM_FILE = "from_file"
 
 
 class StrategyError(ValueError):
@@ -99,8 +102,14 @@ class Strategy:
         return float(value(c["commission_bps"])) + float(value(c["slippage_bps"]))
 
     @property
-    def cash_rate(self) -> float:
-        return float(value(self.doc["cash_rate_annual"]))
+    def cash_rate(self):
+        """Annual cash rate as a float, or the string 'from_file'."""
+        v = value(self.doc["cash_rate_annual"])
+        return v if v == FROM_FILE else float(v)
+
+    @property
+    def window_unit(self) -> str:
+        return value(self.doc.get("window_unit", {"value": "trading_days"}))
 
     @property
     def period(self) -> tuple:
@@ -169,8 +178,9 @@ def runnable_errors(doc: dict) -> List[str]:
         if not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
             errs.append(f"costs.{key} must be a number >= 0")
     cr = value(doc["cash_rate_annual"])
-    if not isinstance(cr, (int, float)) or isinstance(cr, bool) or not -0.05 <= cr <= 0.25:
-        errs.append("cash_rate_annual must be a number like 0.02 (= 2% per year)")
+    if cr != FROM_FILE and (not isinstance(cr, (int, float)) or isinstance(cr, bool)
+                            or not -0.05 <= cr <= 0.25):
+        errs.append("cash_rate_annual must be a number like 0.02 (= 2% per year) or \"from_file\"")
     req = doc["requirements"]
     if value(req["shorting"]) is True:
         errs.append("the strategy needs shorting; the engine is long-only")

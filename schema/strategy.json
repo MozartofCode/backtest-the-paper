@@ -23,7 +23,9 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": "1.0" },
+    "schema_version": {
+      "const": "1.0"
+    },
     "name": {
       "description": "Short folder-safe name, used for results/<name>/.",
       "type": "string",
@@ -31,25 +33,50 @@
     },
     "paper": {
       "type": "object",
-      "required": ["title", "authors", "publication_date", "source_file"],
+      "required": [
+        "title",
+        "authors",
+        "publication_date",
+        "source_file"
+      ],
       "additionalProperties": false,
       "properties": {
-        "title": { "type": "string" },
-        "authors": { "type": "array", "items": { "type": "string" } },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "publication_date": {
           "description": "YYYY-MM-DD, YYYY-MM, YYYY, or 'unspecified'.",
           "type": "string",
           "pattern": "^(unspecified|[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)$"
         },
-        "publication_date_page": { "type": "string" },
-        "source_file": { "type": "string" },
-        "notes": { "type": "string" }
+        "publication_date_page": {
+          "type": "string"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "strategy_type": {
       "$ref": "#/$defs/param",
       "properties": {
-        "value": { "enum": ["ma_crossover", "momentum", "unsupported", "unspecified"] }
+        "value": {
+          "enum": [
+            "ma_crossover",
+            "momentum",
+            "unsupported",
+            "unspecified"
+          ]
+        }
       }
     },
     "universe": {
@@ -58,8 +85,16 @@
       "properties": {
         "value": {
           "anyOf": [
-            { "const": "unspecified" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+            {
+              "const": "unspecified"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
           ]
         }
       }
@@ -67,51 +102,107 @@
     "benchmark": {
       "description": "Symbol for the buy-and-hold comparison.",
       "$ref": "#/$defs/param",
-      "properties": { "value": { "type": "string" } }
+      "properties": {
+        "value": {
+          "type": "string"
+        }
+      }
     },
     "parameters": {
-      "description": "Strategy-specific parameters. ma_crossover: fast_window, slow_window, ma_type. momentum: lookback_days, skip_days, top_n, absolute_filter.",
+      "description": "Strategy-specific parameters. ma_crossover: fast_window, slow_window, ma_type. momentum: lookback_days, skip_days, top_n, absolute_filter. Window lengths are counted in window_unit (trading days unless window_unit says otherwise).",
       "type": "object",
-      "additionalProperties": { "$ref": "#/$defs/param" }
+      "additionalProperties": {
+        "$ref": "#/$defs/param"
+      }
+    },
+    "window_unit": {
+      "description": "Unit for the window parameters (fast_window, slow_window, lookback_days, skip_days). Optional; default trading_days. Use months or weeks when the paper states windows that way; the engine converts to bars of the price data and reports the conversion.",
+      "$ref": "#/$defs/param",
+      "properties": {
+        "value": {
+          "enum": [
+            "trading_days",
+            "weeks",
+            "months",
+            "unspecified"
+          ]
+        }
+      }
     },
     "rebalance": {
       "description": "How often signals are checked: daily, weekly (last trading day of the week) or monthly (last trading day of the month).",
       "$ref": "#/$defs/param",
-      "properties": { "value": { "enum": ["daily", "weekly", "monthly", "unspecified"] } }
+      "properties": {
+        "value": {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly",
+            "unspecified"
+          ]
+        }
+      }
     },
     "period": {
       "description": "Sample period the paper used.",
       "type": "object",
-      "required": ["start", "end"],
+      "required": [
+        "start",
+        "end"
+      ],
       "additionalProperties": false,
       "properties": {
-        "start": { "$ref": "#/$defs/param" },
-        "end": { "$ref": "#/$defs/param" }
+        "start": {
+          "$ref": "#/$defs/param"
+        },
+        "end": {
+          "$ref": "#/$defs/param"
+        }
       }
     },
     "costs": {
       "type": "object",
-      "required": ["commission_bps", "slippage_bps"],
+      "required": [
+        "commission_bps",
+        "slippage_bps"
+      ],
       "additionalProperties": false,
       "properties": {
-        "commission_bps": { "$ref": "#/$defs/param" },
-        "slippage_bps": { "$ref": "#/$defs/param" }
+        "commission_bps": {
+          "$ref": "#/$defs/param"
+        },
+        "slippage_bps": {
+          "$ref": "#/$defs/param"
+        }
       }
     },
     "cash_rate_annual": {
-      "description": "Annual return on uninvested cash, also the risk-free rate in the Sharpe ratio. 0.02 = 2%.",
+      "description": "Annual return on uninvested cash, also the risk-free rate in the Sharpe ratio. 0.02 = 2%. Or the text \"from_file\" to use a cash-rate file (e.g. T-bill rates) given with --cash-rate-file.",
       "$ref": "#/$defs/param"
     },
     "requirements": {
       "description": "What the paper's strategy needs from an investor. Used by check-feasibility.",
       "type": "object",
-      "required": ["shorting", "leverage", "min_capital", "trading_frequency"],
+      "required": [
+        "shorting",
+        "leverage",
+        "min_capital",
+        "trading_frequency"
+      ],
       "additionalProperties": false,
       "properties": {
-        "shorting": { "$ref": "#/$defs/param" },
-        "leverage": { "$ref": "#/$defs/param" },
-        "min_capital": { "$ref": "#/$defs/param" },
-        "trading_frequency": { "$ref": "#/$defs/param" }
+        "shorting": {
+          "$ref": "#/$defs/param"
+        },
+        "leverage": {
+          "$ref": "#/$defs/param"
+        },
+        "min_capital": {
+          "$ref": "#/$defs/param"
+        },
+        "trading_frequency": {
+          "$ref": "#/$defs/param"
+        }
       }
     },
     "rules": {
@@ -120,58 +211,134 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "plain_english", "page"],
+        "required": [
+          "id",
+          "plain_english",
+          "page"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "plain_english": { "type": "string" },
-          "page": { "type": "string" },
-          "quote": { "type": "string" },
-          "supported_by_engine": { "type": "boolean" }
+          "id": {
+            "type": "string"
+          },
+          "plain_english": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "supported_by_engine": {
+            "type": "boolean"
+          }
         }
       }
     },
     "unsupported_features": {
       "description": "Parts of the paper the engine cannot reproduce (shorting, intraday data, options, ...).",
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "confirmation": {
       "type": "object",
-      "required": ["confirmed_by_user"],
+      "required": [
+        "confirmed_by_user"
+      ],
       "additionalProperties": false,
       "properties": {
-        "confirmed_by_user": { "type": "boolean" },
-        "confirmed_at": { "type": ["string", "null"] },
-        "note": { "type": "string" }
+        "confirmed_by_user": {
+          "type": "boolean"
+        },
+        "confirmed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
-    "notes": { "type": "string" }
+    "notes": {
+      "type": "string"
+    }
   },
   "$defs": {
     "param": {
       "description": "A value plus where it came from. source=paper needs a page; source=paper_silent means the paper does not say (value must be 'unspecified'); source=assumption means it was chosen without the paper and needs a note saying who chose it and why.",
       "type": "object",
-      "required": ["value", "source"],
+      "required": [
+        "value",
+        "source"
+      ],
       "properties": {
         "value": {},
-        "source": { "enum": ["paper", "paper_silent", "assumption"] },
-        "page": { "type": "string" },
-        "quote": { "type": "string" },
-        "note": { "type": "string" }
+        "source": {
+          "enum": [
+            "paper",
+            "paper_silent",
+            "assumption"
+          ]
+        },
+        "page": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "source": { "const": "paper" } } },
-          "then": { "required": ["page"] }
+          "if": {
+            "properties": {
+              "source": {
+                "const": "paper"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "page"
+            ]
+          }
         },
         {
-          "if": { "properties": { "source": { "const": "paper_silent" } } },
-          "then": { "properties": { "value": { "const": "unspecified" } } }
+          "if": {
+            "properties": {
+              "source": {
+                "const": "paper_silent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": "unspecified"
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "source": { "const": "assumption" } } },
-          "then": { "required": ["note"] }
+          "if": {
+            "properties": {
+              "source": {
+                "const": "assumption"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "note"
+            ]
+          }
         }
       ]
     }

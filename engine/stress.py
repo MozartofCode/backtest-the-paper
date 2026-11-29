@@ -6,10 +6,10 @@ is written to the log with the reason.
 from __future__ import annotations
 
 import datetime as dt
-from typing import List
+from typing import List, Optional
 
 from .backtest import BacktestError, _parse, aligned_calendar, run_backtest
-from .data import PriceData
+from .data import PriceData, RateSeries, detect_frequency
 from .strategy import Strategy, runnable_errors
 
 KEYS = ("cagr", "volatility", "sharpe", "max_drawdown", "number_of_trades", "turnover_per_year",
@@ -44,13 +44,14 @@ def _param_neighbours(strategy: Strategy) -> List[tuple]:
     return valid
 
 
-def run_stress(strategy: Strategy, data: PriceData, base_results: dict) -> dict:
+def run_stress(strategy: Strategy, data: PriceData, base_results: dict,
+               cash_rates: Optional[RateSeries] = None) -> dict:
     variations = []
 
     def run(vid, category, description, changes, **kw):
         rec = {"id": vid, "category": category, "description": description, "changes": changes}
         try:
-            r = run_backtest(strategy, data, include_curve=False, **kw)
+            r = run_backtest(strategy, data, include_curve=False, cash_rates=cash_rates, **kw)
             s, b = r["strategy"], r["benchmark_buy_and_hold"]
             rec.update({
                 "status": "ran",
@@ -94,10 +95,12 @@ def run_stress(strategy: Strategy, data: PriceData, base_results: dict) -> dict:
     dates, _ = aligned_calendar(data, sorted(set(strategy.universe) | {strategy.benchmark}))
     window = [d for d in dates if _parse(start) <= d <= _parse(end)]
     n = len(window)
+    freq = detect_frequency(dates)
+    min_bars = {"daily": 60, "weekly": 26, "monthly": 24}[freq]
     for parts, label in ((2, "half"), (3, "third")):
-        if n < parts * 60:
+        if n < parts * min_bars:
             skip(f"period_{label}s", "periods", f"Split into {parts} parts",
-                 f"only {n} trading days; need at least {parts * 60}")
+                 f"only {n} {freq} bars; need at least {parts * min_bars}")
             continue
         for k in range(parts):
             a, z = window[k * n // parts], window[(k + 1) * n // parts - 1]
@@ -114,16 +117,16 @@ def run_stress(strategy: Strategy, data: PriceData, base_results: dict) -> dict:
         all_dates = [d for d in dates]
         before = [d for d in all_dates if d < pub]
         after = [d for d in all_dates if d >= pub]
-        if len(before) < 60:
+        if len(before) < min_bars:
             skip("pre_publication", "publication", f"Before publication ({pub})",
-                 f"only {len(before)} trading days of data before {pub}")
+                 f"only {len(before)} {freq} bars of data before {pub}")
         else:
             run("pre_publication", "publication", f"Data before publication: {before[0]} to {before[-1]}",
                 {"start": before[0].isoformat(), "end": before[-1].isoformat()},
                 start=before[0], end=before[-1])
-        if len(after) < 60:
+        if len(after) < min_bars:
             skip("post_publication", "publication", f"After publication ({pub})",
-                 f"only {len(after)} trading days of data after {pub}")
+                 f"only {len(after)} {freq} bars of data after {pub}")
         else:
             run("post_publication", "publication", f"Data after publication: {after[0]} to {after[-1]}",
                 {"start": after[0].isoformat(), "end": after[-1].isoformat()},

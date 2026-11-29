@@ -1,6 +1,6 @@
 {
   "engine_version": "0.1.0",
-  "generated_at": "2026-11-29T16:30:54",
+  "generated_at": "2026-11-29T16:56:18",
   "strategy_file": "examples/demo-momentum/strategy.json",
   "strategy_sha256": "1ca4d4eecc55fe1e1f98c9c33eb5f9987d724fd49b1c13a5182915adb1ed455c",
   "confirmed_by_user": false,
@@ -8,9 +8,26 @@
     {
       "path": "data/SYNTHETIC_demo.csv",
       "sha256": "b90438d78584d28b09634ad8b5a7bcd16f7e67d4584e786a075d08273382c12a",
-      "rows": 17744
+      "layout": "long",
+      "symbols": [
+        "AAA",
+        "BBB",
+        "CCC",
+        "DDD"
+      ],
+      "price_column": "close",
+      "adjusted": false,
+      "date_order": "iso/unambiguous",
+      "rows": 17744,
+      "skipped_empty_values": 0,
+      "frequency": "daily"
     }
   ],
+  "data_options": {
+    "dates": null,
+    "cash_rate_file": null,
+    "cash_rate_decimal": false
+  },
   "data_label": "SYNTHETIC",
   "strategy_name": "demo-momentum",
   "strategy_type": "momentum",
@@ -30,6 +47,17 @@
   "rebalance": "monthly",
   "cost_bps_per_unit_traded": 10.0,
   "cash_rate_annual_assumed": 0.0,
+  "cash_rate": {
+    "type": "constant",
+    "annual": 0.0
+  },
+  "data_frequency": "daily",
+  "periods_per_year": 252,
+  "window_unit": "trading_days",
+  "windows_in_bars": {
+    "lookback_days": 252,
+    "skip_days": 21
+  },
   "requested_period": {
     "start": "2005-06-01",
     "end": "2020-12-31"
@@ -38,18 +66,17 @@
     "start": "2005-06-01",
     "end": "2020-12-31"
   },
-  "execution": "signal at close of day t using data up to t; fill at close of day t+1",
+  "execution": "signal at the close of bar t using data up to t; fill at the close of the next bar (daily data)",
   "strategy": {
     "start": "2005-06-01",
     "end": "2020-12-31",
     "years": 15.58384668035592,
-    "trading_days": 4066,
+    "periods": 4066,
     "final_value_of_1": 2.630572171507746,
     "total_return": 1.6305721715077461,
     "cagr": 0.06403081724474569,
     "volatility": 0.10902257765429664,
     "sharpe": 0.6043970236876728,
-    "cash_rate_annual_assumed": 0.0,
     "max_drawdown": -0.16486045432200513,
     "peak_date": "2012-10-05",
     "trough_date": "2014-09-10",
@@ -63,13 +90,12 @@
     "start": "2005-06-01",
     "end": "2020-12-31",
     "years": 15.58384668035592,
-    "trading_days": 4066,
+    "periods": 4066,
     "final_value_of_1": 0.8829169110006553,
     "total_return": -0.11708308899934472,
     "cagr": -0.007958753401746677,
     "volatility": 0.1259804875386085,
     "sharpe": 0.0021947673356878033,
-    "cash_rate_annual_assumed": 0.0,
     "max_drawdown": -0.449431287928989,
     "peak_date": "2005-09-06",
     "trough_date": "2010-08-27",

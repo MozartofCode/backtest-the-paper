@@ -33,23 +33,32 @@ def _stdev(xs: Sequence[float]) -> float:
     return math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1))
 
 
-def volatility(returns: Sequence[float]) -> float:
-    """Annualised standard deviation of daily returns (sample stdev x sqrt(252))."""
-    return _stdev(returns) * math.sqrt(TRADING_DAYS)
+PERIODS_PER_YEAR = {"daily": 252, "weekly": 52, "monthly": 12}
 
 
-def daily_rate(annual_rate: float) -> float:
-    return (1.0 + annual_rate) ** (1.0 / TRADING_DAYS) - 1.0
+def volatility(returns: Sequence[float], periods_per_year: int = TRADING_DAYS) -> float:
+    """Annualised standard deviation of returns (sample stdev x sqrt(periods per year):
+    252 for daily data, 52 weekly, 12 monthly)."""
+    return _stdev(returns) * math.sqrt(periods_per_year)
 
 
-def sharpe(returns: Sequence[float], cash_rate_annual: float) -> float:
-    """(mean daily return - daily cash rate) / stdev of daily excess return, x sqrt(252)."""
-    rf = daily_rate(cash_rate_annual)
-    excess = [r - rf for r in returns]
+def daily_rate(annual_rate: float, periods_per_year: int = TRADING_DAYS) -> float:
+    """Annual rate -> rate per period (per day for daily data)."""
+    return (1.0 + annual_rate) ** (1.0 / periods_per_year) - 1.0
+
+
+def sharpe(returns: Sequence[float], cash_rate_annual, periods_per_year: int = TRADING_DAYS) -> float:
+    """(mean return - cash rate per period) / stdev of excess return, x sqrt(periods per year).
+    cash_rate_annual is one annual rate, or a list with the annual rate for each period."""
+    if isinstance(cash_rate_annual, (list, tuple)):
+        rfs = [daily_rate(r, periods_per_year) for r in cash_rate_annual]
+    else:
+        rfs = [daily_rate(cash_rate_annual, periods_per_year)] * len(returns)
+    excess = [r - rf for r, rf in zip(returns, rfs)]
     sd = _stdev(excess)
     if not sd or math.isnan(sd):
         return float("nan")
-    return (sum(excess) / len(excess)) / sd * math.sqrt(TRADING_DAYS)
+    return (sum(excess) / len(excess)) / sd * math.sqrt(periods_per_year)
 
 
 def max_drawdown(equity: Sequence[float], dates: Sequence[dt.date]) -> dict:
@@ -78,8 +87,10 @@ def max_drawdown(equity: Sequence[float], dates: Sequence[dt.date]) -> dict:
     }
 
 
-def summarize(equity: Sequence[float], dates: Sequence[dt.date], cash_rate_annual: float,
-              total_turnover: float, n_trades: int, avg_exposure: float) -> dict:
+def summarize(equity: Sequence[float], dates: Sequence[dt.date], cash_rate_annual,
+              total_turnover: float, n_trades: int, avg_exposure: float,
+              periods_per_year: int = TRADING_DAYS) -> dict:
+    """cash_rate_annual: one annual rate, or a list (one annual rate per period)."""
     rets = daily_returns(equity)
     years = years_between(dates[0], dates[-1])
     dd = max_drawdown(equity, dates)
@@ -87,13 +98,12 @@ def summarize(equity: Sequence[float], dates: Sequence[dt.date], cash_rate_annua
         "start": dates[0].isoformat(),
         "end": dates[-1].isoformat(),
         "years": years,
-        "trading_days": len(rets),
+        "periods": len(rets),
         "final_value_of_1": equity[-1] / equity[0],
         "total_return": equity[-1] / equity[0] - 1.0,
         "cagr": cagr(equity, dates[0], dates[-1]),
-        "volatility": volatility(rets),
-        "sharpe": sharpe(rets, cash_rate_annual),
-        "cash_rate_annual_assumed": cash_rate_annual,
+        "volatility": volatility(rets, periods_per_year),
+        "sharpe": sharpe(rets, cash_rate_annual, periods_per_year),
         **dd,
         "turnover_total": total_turnover,
         "turnover_per_year": total_turnover / years if years > 0 else float("nan"),

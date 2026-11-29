@@ -3,7 +3,7 @@
   "strategy_name": "demo-ma-crossover",
   "strategy_sha256": "65702660c1f9fe5dd41980237e4fe20eeca735c4e6c9ebdf89e6cd6c244885fb",
   "note": "All variations use the locked rules in strategy.json; only the listed setting changes. Publication split uses all available data on each side.",
-  "generated_at": "2026-11-29T16:30:53",
+  "generated_at": "2026-11-29T16:56:17",
   "variations": [
     {
       "id": "base",

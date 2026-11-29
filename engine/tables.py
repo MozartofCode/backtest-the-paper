@@ -14,6 +14,25 @@ def num(x, digits=2) -> str:
     return "n/a" if x is None else f"{x:.{digits}f}"
 
 
+def cash_line(results: dict) -> str:
+    c = results.get("cash_rate") or {"type": "constant", "annual": results.get("cash_rate_annual_assumed")}
+    if c["type"] == "file":
+        name = c["path"].replace("\\", "/").split("/")[-1]
+        return (f"time-varying, from `{name}` (column {c['column']}, {c['units']}); average "
+                f"{pct(c['average_annual_in_window'], 2)} per year over the test window.")
+    return f"{pct(c['annual'], 2)} per year (fixed)."
+
+
+def window_line(results: dict) -> list:
+    bars = results.get("windows_in_bars")
+    unit = results.get("window_unit", "trading_days")
+    if not bars or (unit == "trading_days" and results.get("data_frequency", "daily") == "daily"):
+        return []
+    params = results.get("parameters", {})
+    parts = [f"{k} {params.get(k)} {unit.replace('_', ' ')} = {v} bars" for k, v in bars.items()]
+    return ["**Windows:** " + "; ".join(parts) + "."]
+
+
 def render(results: dict, stress: Optional[dict]) -> str:
     s, b = results["strategy"], results["benchmark_buy_and_hold"]
     out = []
@@ -25,7 +44,10 @@ def render(results: dict, stress: Optional[dict]) -> str:
         f"{results['requested_period']['end']}.",
         f"**Trading cost assumed:** {num(results['cost_bps_per_unit_traded'], 1)} bps (hundredths of a percent) "
         "per unit traded.",
-        f"**Cash rate assumed (also used in Sharpe):** {pct(results['cash_rate_annual_assumed'], 2)} per year.",
+        f"**Cash rate assumed (also used in Sharpe):** {cash_line(results)}",
+        f"**Price data:** {results.get('data_frequency', 'daily')} closes "
+        f"({results.get('periods_per_year', 252)} periods per year used for volatility and Sharpe).",
+        *window_line(results),
         f"**Execution:** {results['execution']}.",
         "",
         f"| Measure | Strategy | Buy-and-hold {results['benchmark']} |",

@@ -1,17 +1,24 @@
-"""Load daily closing prices from CSV files you supply.
+"""Load daily, weekly or monthly closing prices from CSV files you supply.
 
-CSV format ("long" format, one row per symbol per day):
+Three layouts are recognised automatically (see DATA.md):
 
-    date,symbol,close[,source]
-    2020-01-02,SPY,324.87
-    2020-01-02,TLT,136.10
+1. Long:   date,symbol,close            one row per symbol per day (many symbols per file)
+2. Single: Date,Open,High,Low,Close,Adj Close,Volume (or just Date,Close)
+           one file per asset; the symbol is the file name (SPY.csv -> SPY), or give
+           it explicitly as SYMBOL=path
+3. Wide:   Date,SPY,TLT,...              one price column per asset
 
-* date   - YYYY-MM-DD, a trading day.
-* symbol - ticker or any label; must match the names used in strategy.json.
-* close  - closing price, ideally adjusted for splits and dividends. Must be > 0.
-* source - optional. If any row says SYNTHETIC, all outputs are labelled SYNTHETIC.
+Price column preference: adjusted close (adj close / adjusted close) over close
+(close, close/last, price, last). Using an unadjusted close is reported as a warning.
 
-Any other columns are ignored. Rows may be in any order. Several files may be given.
+Dates: YYYY-MM-DD (time part ignored), YYYYMMDD, D/M/Y or M/D/Y with / . or -,
+"Jan 2, 2020", "02-Jan-2020", "2 Jan 2020". If a file's slash dates could be read
+either way (no day above 12), loading stops unless `date_order` ("mdy" or "dmy") is given.
+
+Numbers may carry $ signs, thousands separators, or a decimal comma (with ; separator).
+Empty, "null", "nan", "-", "n/a" prices are skipped and counted.
+
+A source column saying SYNTHETIC, or SYNTHETIC in the file name, labels all outputs.
 This module never downloads anything.
 """
 from __future__ import annotations
@@ -19,11 +26,25 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import io
 import os
+import re
+import statistics
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 
-REQUIRED_COLUMNS = ("date", "symbol", "close")
+REQUIRED_COLUMNS = ("date", "symbol", "close")  # the long layout, kept for reference
+
+DATE_KEYS = ("date", "datetime", "time", "timestamp", "observationdate", "day")
+SYMBOL_KEYS = ("symbol", "ticker", "asset", "name", "code")
+ADJ_KEYS = ("adjclose", "adjustedclose", "adjclosingprice", "adjustedclosingprice", "adjprice")
+CLOSE_KEYS = ("close", "closelast", "closingprice", "price", "last", "value")
+OHLCV_KEYS = ("open", "high", "low", "volume", "change", "changepct", "vol", "dividends",
+              "stocksplits", "openint", "openinterest")
+OTHER_IGNORED = ("source", "currency", "unadjclose")
+MISSING = {"", "null", "nan", "na", "n/a", "-", "--", "none", "#n/a"}
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
 class DataError(ValueError):
@@ -36,6 +57,7 @@ class PriceData:
     closes: Dict[str, Dict[dt.date, float]]    # symbol -> date -> close
     synthetic: bool = False
     files: List[dict] = field(default_factory=list)
+    warnings: List[str] = field(default_factory=list)
 
     def symbols(self) -> List[str]:
         return sorted(self.closes)
@@ -45,14 +67,104 @@ class PriceData:
             return {"symbol": symbol, "available": False}
         ds = sorted(self.closes[symbol])
         return {"symbol": symbol, "available": True, "first": ds[0].isoformat(),
-                "last": ds[-1].isoformat(), "rows": len(ds)}
+                "last": ds[-1].isoformat(), "rows": len(ds), "frequency": detect_frequency(ds)}
 
 
-def parse_date(text: str) -> dt.date:
+# ---------------------------------------------------------------- helpers
+
+def norm_key(text: str) -> str:
+    """'Adj Close**' -> 'adjclose', 'Close/Last' -> 'closelast'."""
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def detect_frequency(dates: List[dt.date]) -> str:
+    """daily / weekly / monthly from the median gap between dates."""
+    if len(dates) < 3:
+        return "daily"
+    gaps = [(dates[i] - dates[i - 1]).days for i in range(1, len(dates))]
+    med = statistics.median(gaps)
+    if med <= 4:
+        return "daily"
+    if med <= 10:
+        return "weekly"
+    if med <= 45:
+        return "monthly"
+    raise DataError(f"prices are about {med:.0f} days apart; only daily, weekly or monthly "
+                    "data is supported")
+
+
+def parse_date(text: str, order: Optional[str] = None) -> dt.date:
+    """Parse one date. order: None (only unambiguous forms), 'mdy' or 'dmy'."""
+    s = text.strip().strip('"').strip()
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)            # ISO, time part ignored
+    if m:
+        return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.match(r"^(\d{4})[/.](\d{1,2})[/.](\d{1,2})$", s)     # 2020/01/02
+    if m:
+        return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    if re.match(r"^\d{8}$", s):                                 # 20200102
+        return dt.date(int(s[:4]), int(s[4:6]), int(s[6:]))
+    m = re.match(r"^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})$", s)
+    if m:
+        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if y < 100:
+            y += 2000 if y < 50 else 1900
+        if order is None:
+            if a > 12:
+                order = "dmy"
+            elif b > 12:
+                order = "mdy"
+            else:
+                raise DataError(f"ambiguous date {text!r}")
+        mo, d = (a, b) if order == "mdy" else (b, a)
+        return dt.date(y, mo, d)
+    m = re.match(r"^([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$", s)   # Jan 2, 2020
+    if m and m.group(1).lower() in MONTHS:
+        return dt.date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)))
+    m = re.match(r"^(\d{1,2})[ \-]([A-Za-z]{3})[a-z]*[ \-](\d{2,4})$", s)  # 02-Jan-2020
+    if m and m.group(2).lower() in MONTHS:
+        y = int(m.group(3))
+        if y < 100:
+            y += 2000 if y < 50 else 1900
+        return dt.date(y, MONTHS[m.group(2).lower()], int(m.group(1)))
+    raise DataError(f"cannot read date {text!r}")
+
+
+def detect_date_order(samples: List[str]) -> Optional[str]:
+    """For slash/dot/dash D-M-Y style dates: 'mdy', 'dmy', or None if not that style.
+    Raises if the file is ambiguous."""
+    pat = re.compile(r"^\s*\"?(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})\"?\s*$")
+    firsts, seconds, styled = [], [], False
+    for s in samples:
+        m = pat.match(s)
+        if m:
+            styled = True
+            firsts.append(int(m.group(1)))
+            seconds.append(int(m.group(2)))
+    if not styled:
+        return None
+    if any(x > 12 for x in firsts) and any(x > 12 for x in seconds):
+        raise DataError("dates mix day-first and month-first forms")
+    if any(x > 12 for x in firsts):
+        return "dmy"
+    if any(x > 12 for x in seconds):
+        return "mdy"
+    return "ambiguous"
+
+
+def parse_number(text: str, decimal_comma: bool) -> Optional[float]:
+    s = (text or "").strip().strip('"').strip()
+    if s.lower() in MISSING:
+        return None
+    s = re.sub(r"[$€£¥\s]", "", s)
+    if decimal_comma:
+        s = s.replace(".", "").replace(",", ".")
+    else:
+        s = s.replace(",", "")
     try:
-        return dt.date.fromisoformat(text.strip())
+        return float(s)
     except ValueError:
-        raise DataError(f"bad date {text!r}: use YYYY-MM-DD")
+        raise DataError(f"{text!r} is not a number")
 
 
 def _sha256(path: str) -> str:
@@ -63,39 +175,227 @@ def _sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def load_prices(paths: List[str]) -> PriceData:
+def split_spec(spec: str) -> Tuple[Optional[str], str]:
+    """'SPY=data/spy.csv' -> ('SPY', 'data/spy.csv'); 'data/spy.csv' -> (None, ...)."""
+    if "=" in spec and not os.path.exists(spec):
+        sym, path = spec.split("=", 1)
+        if sym and re.match(r"^[A-Za-z0-9.^_\-]+$", sym):
+            return sym, path
+    return None, spec
+
+
+def symbol_from_filename(path: str) -> str:
+    stem = os.path.splitext(os.path.basename(path))[0]
+    stem = re.sub(r"(?i)^synthetic[_\-]?", "", stem) or stem
+    stem = re.sub(r"(?i)([_.\-](us|uk|de|d|daily|weekly|monthly|prices?|history|historical|data))+$",
+                  "", stem) or stem
+    return stem.upper()
+
+
+# ---------------------------------------------------------------- reading one file
+
+def _read_rows(path: str):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        text = f.read()
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        raise DataError(f"{path}: file is empty")
+    head = lines[0]
+    delim = max([",", ";", "\t"], key=head.count)
+    if head.count(delim) == 0:
+        raise DataError(f"{path}: could not find columns (expected a comma-separated file)")
+    rows = list(csv.reader(io.StringIO("\n".join(lines)), delimiter=delim))
+    return rows[0], rows[1:], delim
+
+
+def load_file(spec: str, date_order: Optional[str] = None) -> Tuple[Dict[str, Dict[dt.date, float]], dict, bool]:
+    explicit_symbol, path = split_spec(spec)
+    header, body, delim = _read_rows(path)
+    keys = [norm_key(h) for h in header]
+
+    def find(cands):
+        for c in cands:
+            if c in keys:
+                return keys.index(c)
+        return None
+
+    di = find(DATE_KEYS)
+    if di is None:
+        raise DataError(f"{path}: no date column found (looked for: Date). Columns: {header}")
+    si = find(SYMBOL_KEYS)
+    ai = find(ADJ_KEYS)
+    ci = find(CLOSE_KEYS)
+    pi = ai if ai is not None else ci
+    synthetic = "SYNTHETIC" in os.path.basename(path).upper()
+    src_i = find(("source",))
+
+    if si is not None and pi is not None:
+        layout = "long"
+    elif pi is not None:
+        layout = "single"
+    else:
+        layout = "wide"
+    price_cols: Dict[int, str] = {}
+    if layout == "wide":
+        for i, k in enumerate(keys):
+            if i == di or k in OHLCV_KEYS or k in OTHER_IGNORED or not header[i].strip():
+                continue
+            price_cols[i] = header[i].strip()
+        if not price_cols:
+            raise DataError(f"{path}: no price column found (looked for Adj Close, Close, Price, "
+                            f"or one column per symbol). Columns: {header}")
+        if explicit_symbol:
+            raise DataError(f"{path}: SYMBOL=path only works for one-asset files")
+
+    samples = [r[di] for r in body if len(r) > di][:5000]
+    order = date_order
+    if order is None:
+        detected = detect_date_order(samples)
+        if detected == "ambiguous":
+            raise DataError(
+                f"{path}: dates like {samples[0]!r} could be month/day or day/month. "
+                "Say which: --dates mdy (US, month first) or --dates dmy (day first).")
+        order = detected
+
+    nums = [r[pi] for r in body[:200] if pi is not None and len(r) > pi]
+    decimal_comma = delim == ";" and any(x.rfind(",") > x.rfind(".") for x in nums)
+
+    out: Dict[str, Dict[dt.date, float]] = {}
+    skipped = 0
+    n = 0
+    for lineno, row in enumerate(body, start=2):
+        if len(row) <= di or not row[di].strip():
+            skipped += 1
+            continue
+        try:
+            d = parse_date(row[di], order)
+        except DataError as e:
+            raise DataError(f"{path}:{lineno}: {e}")
+        except ValueError:
+            raise DataError(f"{path}:{lineno}: impossible date {row[di]!r}")
+        if src_i is not None and len(row) > src_i and row[src_i].strip().upper() == "SYNTHETIC":
+            synthetic = True
+        if layout == "wide":
+            cells = [(price_cols[i], row[i] if len(row) > i else "") for i in price_cols]
+        else:
+            if layout == "long":
+                sym = row[si].strip()
+            else:
+                sym = explicit_symbol or symbol_from_filename(path)
+            cells = [(sym, row[pi] if len(row) > pi else "")]
+        for sym, cell in cells:
+            try:
+                px = parse_number(cell, decimal_comma)
+            except DataError as e:
+                raise DataError(f"{path}:{lineno}: {e}")
+            if px is None:
+                skipped += 1
+                continue
+            if not px > 0:
+                raise DataError(f"{path}:{lineno}: price must be above 0, got {px}")
+            series = out.setdefault(sym, {})
+            if d in series and series[d] != px:
+                raise DataError(f"{path}:{lineno}: two different prices for {sym} on {d}")
+            series[d] = px
+            n += 1
+    if not out:
+        raise DataError(f"{path}: no usable price rows")
+
+    price_column = header[pi].strip() if pi is not None else "one column per symbol"
+    info = {
+        "path": path,
+        "sha256": _sha256(path),
+        "layout": layout,
+        "symbols": sorted(out),
+        "price_column": price_column,
+        "adjusted": True if ai is not None else (False if pi is not None else None),
+        "date_order": order or "iso/unambiguous",
+        "rows": n,
+        "skipped_empty_values": skipped,
+        "frequency": detect_frequency(sorted({d for s in out.values() for d in s})),
+    }
+    return out, info, synthetic
+
+
+def load_prices(paths: List[str], date_order: Optional[str] = None) -> PriceData:
     closes: Dict[str, Dict[dt.date, float]] = {}
     synthetic = False
-    files = []
-    for path in paths:
-        if "SYNTHETIC" in os.path.basename(path).upper():
-            synthetic = True
-        with open(path, newline="") as f:
-            reader = csv.DictReader(f)
-            cols = [c.strip().lower() for c in (reader.fieldnames or [])]
-            missing = [c for c in REQUIRED_COLUMNS if c not in cols]
-            if missing:
-                raise DataError(f"{path}: missing column(s) {missing}; need {list(REQUIRED_COLUMNS)}")
-            reader.fieldnames = cols
-            n = 0
-            for lineno, row in enumerate(reader, start=2):
-                d = parse_date(row["date"])
-                sym = row["symbol"].strip()
-                try:
-                    px = float(row["close"])
-                except (TypeError, ValueError):
-                    raise DataError(f"{path}:{lineno}: close {row['close']!r} is not a number")
-                if not px > 0:
-                    raise DataError(f"{path}:{lineno}: close must be > 0, got {px}")
-                if (row.get("source") or "").strip().upper() == "SYNTHETIC":
-                    synthetic = True
-                series = closes.setdefault(sym, {})
-                if d in series and series[d] != px:
-                    raise DataError(f"{path}:{lineno}: duplicate {sym} {d} with different close")
-                series[d] = px
-                n += 1
-        files.append({"path": path, "sha256": _sha256(path), "rows": n})
+    files, warnings = [], []
+    for spec in paths:
+        series, info, syn = load_file(spec, date_order)
+        synthetic = synthetic or syn
+        for sym, s in series.items():
+            if sym in closes:
+                clash = [d for d in s if d in closes[sym] and closes[sym][d] != s[d]]
+                if clash:
+                    raise DataError(f"{info['path']}: {sym} on {clash[0]} differs from an earlier file")
+                closes[sym].update(s)
+            else:
+                closes[sym] = dict(s)
+        if syn:
+            pass  # generated data: adjustment does not apply
+        elif info["adjusted"] is False:
+            warnings.append(f"{info['path']}: used the '{info['price_column']}' column, which may not "
+                            "be adjusted for dividends and splits; returns can be understated or "
+                            "jump at splits")
+        elif info["adjusted"] is None:
+            warnings.append(f"{info['path']}: one column per symbol; cannot tell whether prices are "
+                            "adjusted for dividends and splits")
+        files.append(info)
     if not closes:
         raise DataError("no price rows found")
     dates = sorted({d for s in closes.values() for d in s})
-    return PriceData(dates=dates, closes=closes, synthetic=synthetic, files=files)
+    return PriceData(dates=dates, closes=closes, synthetic=synthetic, files=files, warnings=warnings)
+
+
+# ---------------------------------------------------------------- cash rates
+
+@dataclass
+class RateSeries:
+    """Annual cash rates (decimal, 0.05 = 5%) by date; looked up 'as of' a date."""
+    dates: List[dt.date]
+    rates: List[float]
+    info: dict
+
+    def as_of(self, d: dt.date) -> float:
+        import bisect
+        i = bisect.bisect_right(self.dates, d) - 1
+        if i < 0:
+            raise DataError(f"cash-rate file starts {self.dates[0]}, after {d}")
+        return self.rates[i]
+
+
+def load_rates(path: str, decimal: bool = False, date_order: Optional[str] = None) -> RateSeries:
+    """CSV with a date column and one rate column, e.g. a FRED download
+    (observation_date,TB3MS). Values are percent per year unless decimal=True."""
+    header, body, delim = _read_rows(path)
+    keys = [norm_key(h) for h in header]
+    di = next((keys.index(k) for k in DATE_KEYS if k in keys), None)
+    if di is None:
+        raise DataError(f"{path}: no date column found. Columns: {header}")
+    vcols = [i for i in range(len(keys)) if i != di]
+    if len(vcols) != 1:
+        raise DataError(f"{path}: expected exactly one rate column besides the date; found {header}")
+    vi = vcols[0]
+    order = date_order or detect_date_order([r[di] for r in body if len(r) > di])
+    if order == "ambiguous":
+        raise DataError(f"{path}: ambiguous dates; say --dates mdy or --dates dmy")
+    pts = {}
+    for lineno, row in enumerate(body, start=2):
+        if len(row) <= max(di, vi):
+            continue
+        v = parse_number(row[vi], delim == ";" and "," in row[vi] and "." not in row[vi])
+        if v is None:
+            continue
+        pts[parse_date(row[di], order)] = v if decimal else v / 100.0
+    if not pts:
+        raise DataError(f"{path}: no rates found")
+    ds = sorted(pts)
+    rs = [pts[d] for d in ds]
+    if any(abs(r) > 0.5 for r in rs):
+        raise DataError(f"{path}: a rate above 50% per year; if the file is already in decimals "
+                        "(0.05 = 5%) use --cash-rate-decimal")
+    info = {"path": path, "sha256": _sha256(path), "column": header[vi].strip(),
+            "units": "decimal" if decimal else "percent", "first": ds[0].isoformat(),
+            "last": ds[-1].isoformat(), "points": len(ds)}
+    return RateSeries(dates=ds, rates=rs, info=info)
