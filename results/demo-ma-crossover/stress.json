@@ -2,8 +2,8 @@
   "data_label": "SYNTHETIC",
   "strategy_name": "demo-ma-crossover",
   "strategy_sha256": "65702660c1f9fe5dd41980237e4fe20eeca735c4e6c9ebdf89e6cd6c244885fb",
-  "note": "All variations use the locked rules in strategy.json; only the listed setting changes. Publication split uses all available data on each side.",
-  "generated_at": "2026-11-29T16:57:52",
+  "note": "All variations use the locked rules in strategy.json; only the listed setting changes. Publication split uses all available data on each side. Retail variations are shown for information and not counted in the verdict.",
+  "generated_at": "2026-11-29T17:28:51",
   "variations": [
     {
       "id": "base",
@@ -15,25 +15,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.0024407161437396407,
         "volatility": 0.0887093823316512,
         "sharpe": 0.07087727576830342,
+        "t_stat_mean_excess_return": 0.28842369657138006,
         "max_drawdown": -0.30323767177269567,
         "number_of_trades": 24,
         "turnover_per_year": 1.5007704160246533,
-        "total_return": 0.03975369816257279
+        "total_return": 0.03975369816257279,
+        "average_gross_exposure": 0.503833253473886
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -48,25 +53,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.0016882174360026703,
         "volatility": 0.0887208984218172,
         "sharpe": 0.0627055986042128,
+        "t_stat_mean_excess_return": 0.25517036806367005,
         "max_drawdown": -0.30602123797168346,
         "number_of_trades": 24,
         "turnover_per_year": 1.5007704160246533,
-        "total_return": 0.02734196418149959
+        "total_return": 0.02734196418149959,
+        "average_gross_exposure": 0.503833253473886
       },
       "benchmark": {
         "cagr": -0.006657495070670372,
         "volatility": 0.12612838597332368,
         "sharpe": 0.012373012398077346,
+        "t_stat_mean_excess_return": 0.05034998784720372,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10131367078905174
+        "total_return": -0.10131367078905174,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -81,25 +91,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.0009359073077863655,
         "volatility": 0.08873646855075194,
         "sharpe": 0.05453355100516535,
+        "t_stat_mean_excess_return": 0.2219155321303651,
         "max_drawdown": -0.3087950690013155,
         "number_of_trades": 24,
         "turnover_per_year": 1.5007704160246533,
-        "total_return": 0.015072288733788186
+        "total_return": 0.015072288733788186,
+        "average_gross_exposure": 0.503833253473886
       },
       "benchmark": {
         "cagr": -0.0066885913522973794,
         "volatility": 0.1261283859733237,
-        "sharpe": 0.012373012398075114,
+        "sharpe": 0.012373012398075166,
+        "t_stat_mean_excess_return": 0.050349987847194855,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10176346374661482
+        "total_return": -0.10176346374661482,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -114,25 +129,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": -0.0005681470214993212,
         "volatility": 0.08877976183763461,
         "sharpe": 0.038192827312438754,
+        "t_stat_mean_excess_return": 0.1554195800636601,
         "max_drawdown": -0.3143136422722218,
         "number_of_trades": 24,
         "turnover_per_year": 1.5007704160246533,
-        "total_return": -0.009047094339662998
+        "total_return": -0.009047094339662998,
+        "average_gross_exposure": 0.503833253473886
       },
       "benchmark": {
         "cagr": -0.006750827733350118,
         "volatility": 0.1261283859733237,
-        "sharpe": 0.012373012398075645,
+        "sharpe": 0.012373012398075698,
+        "t_stat_mean_excess_return": 0.05034998784719701,
         "max_drawdown": -0.4494312879289889,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10266304966174078
+        "total_return": -0.10266304966174078,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -147,25 +167,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": -0.0013198911281880887,
         "volatility": 0.08880747907102782,
         "sharpe": 0.030026387755680544,
+        "t_stat_mean_excess_return": 0.12218756515825252,
         "max_drawdown": -0.3178666714377525,
         "number_of_trades": 24,
         "turnover_per_year": 1.5007704160246533,
-        "total_return": -0.020899865324368605
+        "total_return": -0.020899865324368605,
+        "average_gross_exposure": 0.503833253473886
       },
       "benchmark": {
         "cagr": -0.006781967861149263,
         "volatility": 0.1261283859733237,
-        "sharpe": 0.012373012398072243,
+        "sharpe": 0.012373012398072295,
+        "t_stat_mean_excess_return": 0.05034998784718316,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10311284261930387
+        "total_return": -0.10311284261930387,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -180,25 +205,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.004611402421419886,
         "volatility": 0.08793310536827767,
         "sharpe": 0.0944845947652504,
+        "t_stat_mean_excess_return": 0.38448989180012183,
         "max_drawdown": -0.31876756629553493,
         "number_of_trades": 28,
         "turnover_per_year": 1.7508988186954288,
-        "total_return": 0.07634931445906434
+        "total_return": 0.07634931445906434,
+        "average_gross_exposure": 0.4959271681839962
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -213,25 +243,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.0010407149941915605,
         "volatility": 0.08770671215933157,
         "sharpe": 0.05529723340850145,
+        "t_stat_mean_excess_return": 0.22502321508500847,
         "max_drawdown": -0.29217562157109,
         "number_of_trades": 28,
         "turnover_per_year": 1.7508988186954288,
-        "total_return": 0.016773356932411776
+        "total_return": 0.016773356932411776,
+        "average_gross_exposure": 0.4954480114997604
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -246,25 +281,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.007725155054916888,
         "volatility": 0.08940695900165363,
         "sharpe": 0.1278073143566828,
+        "t_stat_mean_excess_return": 0.5200913502392255,
         "max_drawdown": -0.254614003377722,
         "number_of_trades": 20,
         "turnover_per_year": 1.2506420133538778,
-        "total_return": 0.13095713259734088
+        "total_return": 0.13095713259734088,
+        "average_gross_exposure": 0.5074269286056541
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -279,25 +319,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.0015619360159189188,
         "volatility": 0.08865251634217237,
         "sharpe": 0.061316304684789914,
+        "t_stat_mean_excess_return": 0.249516859467008,
         "max_drawdown": -0.2436293244229114,
         "number_of_trades": 20,
         "turnover_per_year": 1.2506420133538778,
-        "total_return": 0.025272735249135758
+        "total_return": 0.025272735249135758,
+        "average_gross_exposure": 0.5062290368950647
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -312,25 +357,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": -0.010175590341639729,
         "volatility": 0.0898265574831326,
         "sharpe": -0.06506581350422598,
+        "t_stat_mean_excess_return": -0.2647748837393287,
         "max_drawdown": -0.3704590642796278,
         "number_of_trades": 45,
         "turnover_per_year": 2.813944530046225,
-        "total_return": -0.1508839766514738
+        "total_return": -0.1508839766514738,
+        "average_gross_exposure": 0.5122184954480115
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": false,
+      "beats_hurdle": false,
       "warnings": []
     },
     {
@@ -345,25 +395,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.008653250302669502,
         "volatility": 0.09015722878045752,
         "sharpe": 0.13734839612140648,
+        "t_stat_mean_excess_return": 0.5589172509534011,
         "max_drawdown": -0.31302811363838756,
         "number_of_trades": 28,
         "turnover_per_year": 1.7508988186954288,
-        "total_return": 0.14772949680366199
+        "total_return": 0.14772949680366199,
+        "average_gross_exposure": 0.5138955438428366
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -378,25 +433,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.01091867525765089,
         "volatility": 0.08781990947667033,
         "sharpe": 0.16331653130667673,
+        "t_stat_mean_excess_return": 0.664590408704061,
         "max_drawdown": -0.20990234770535166,
         "number_of_trades": 18,
         "turnover_per_year": 1.12557781201849,
-        "total_return": 0.18965429360885033
+        "total_return": 0.18965429360885033,
+        "average_gross_exposure": 0.49784379492093916
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -411,25 +471,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.010242994979544173,
         "volatility": 0.09048240564001041,
         "sharpe": 0.15399654566154844,
+        "t_stat_mean_excess_return": 0.6266642231583939,
         "max_drawdown": -0.2013693729149858,
         "number_of_trades": 28,
         "turnover_per_year": 1.7508988186954288,
-        "total_return": 0.17700202960121714
+        "total_return": 0.17700202960121714,
+        "average_gross_exposure": 0.5203641590800192
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": [
         "first position signal only on 2005-02-23 (not enough price history before the start to compute the indicators)"
       ]
@@ -446,25 +511,30 @@
         "start": "2005-01-03",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": -0.006554500862665846,
         "volatility": 0.09188621290588538,
         "sharpe": -0.02317559825821831,
+        "t_stat_mean_excess_return": -0.09430937698197828,
         "max_drawdown": -0.31085349701971177,
         "number_of_trades": 32,
         "turnover_per_year": 2.0010272213662046,
-        "total_return": -0.09982240014374655
+        "total_return": -0.09982240014374655,
+        "average_gross_exposure": 0.537613799712506
       },
       "benchmark": {
         "cagr": -0.006626413376095153,
         "volatility": 0.12612838597332365,
-        "sharpe": 0.012373012398079157,
+        "sharpe": 0.012373012398079105,
+        "t_stat_mean_excess_return": 0.05034998784721088,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.0625321006676939,
-        "total_return": -0.10086387783148865
+        "total_return": -0.10086387783148865,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": false,
+      "beats_hurdle": false,
       "warnings": []
     },
     {
@@ -480,25 +550,30 @@
         "start": "2005-01-03",
         "end": "2013-01-01"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": -0.024351121634996864,
         "volatility": 0.08237665444892517,
         "sharpe": -0.24785514897576455,
+        "t_stat_mean_excess_return": -0.713107209338741,
         "max_drawdown": -0.30323767177269567,
         "number_of_trades": 13,
         "turnover_per_year": 1.6261130136986301,
-        "total_return": -0.17887925915430314
+        "total_return": -0.17887925915430314,
+        "average_gross_exposure": 0.4183037853378055
       },
       "benchmark": {
         "cagr": -0.034891219018870934,
         "volatility": 0.1282861953030163,
-        "sharpe": -0.20279138263907345,
+        "sharpe": -0.20279138263907356,
+        "t_stat_mean_excess_return": -0.5834536726361687,
         "max_drawdown": -0.449431287928989,
         "number_of_trades": 1,
         "turnover_per_year": 0.12508561643835617,
-        "total_return": -0.2471740305458704
+        "total_return": -0.2471740305458704,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": false,
+      "beats_hurdle": false,
       "warnings": []
     },
     {
@@ -514,25 +589,30 @@
         "start": "2013-01-02",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.02863951986865887,
         "volatility": 0.09459970874656609,
         "sharpe": 0.33557140643099137,
+        "t_stat_mean_excess_return": 0.9654767720693164,
         "max_drawdown": -0.16471425748214852,
         "number_of_trades": 12,
         "turnover_per_year": 1.501027397260274,
-        "total_return": 0.2532522586436903
+        "total_return": 0.2532522586436903,
+        "average_gross_exposure": 0.5888835649257307
       },
       "benchmark": {
         "cagr": 0.02183660553032296,
         "volatility": 0.12396120007204596,
         "sharpe": 0.23074843682155527,
+        "t_stat_mean_excess_return": 0.6638892696846322,
         "max_drawdown": -0.3435860118527463,
         "number_of_trades": 1,
         "turnover_per_year": 0.12508561643835617,
-        "total_return": 0.18850299844660579
+        "total_return": 0.18850299844660579,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {
@@ -548,25 +628,30 @@
         "start": "2005-01-03",
         "end": "2010-05-03"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": -0.0538907687327389,
         "volatility": 0.07119957053052323,
         "sharpe": -0.7158614407968616,
+        "t_stat_mean_excess_return": -1.6812647206689757,
         "max_drawdown": -0.2828865248068434,
         "number_of_trades": 8,
         "turnover_per_year": 1.5015416238437822,
-        "total_return": -0.25557908781560545
+        "total_return": -0.25557908781560545,
+        "average_gross_exposure": 0.33141624730409774
       },
       "benchmark": {
         "cagr": -0.08176538000197608,
         "volatility": 0.1258382171846573,
-        "sharpe": -0.5910618404734566,
+        "sharpe": -0.5910618404734568,
+        "t_stat_mean_excess_return": -1.388161679745628,
         "max_drawdown": -0.4338745378327913,
         "number_of_trades": 1,
         "turnover_per_year": 0.18769270298047278,
-        "total_return": -0.36522123524841343
+        "total_return": -0.36522123524841343,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": false,
+      "beats_hurdle": false,
       "warnings": []
     },
     {
@@ -582,25 +667,30 @@
         "start": "2010-05-04",
         "end": "2015-09-01"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.052629897664518976,
         "volatility": 0.10158388521538972,
         "sharpe": 0.5384868769488107,
+        "t_stat_mean_excess_return": 1.2646846682361779,
         "max_drawdown": -0.1444180388240609,
         "number_of_trades": 11,
         "turnover_per_year": 2.0646197327852005,
-        "total_return": 0.31426143334484635
+        "total_return": 0.31426143334484635,
+        "average_gross_exposure": 0.6312005751258087
       },
       "benchmark": {
         "cagr": 0.08611101023995626,
         "volatility": 0.1282817947545364,
         "sharpe": 0.6868210724237004,
+        "t_stat_mean_excess_return": 1.6130608141047695,
         "max_drawdown": -0.13526906869409705,
         "number_of_trades": 1,
         "turnover_per_year": 0.18769270298047278,
-        "total_return": 0.5528614800256246
+        "total_return": 0.5528614800256246,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": false,
+      "beats_hurdle": false,
       "warnings": [
         "first position signal only on 2010-11-25 (not enough price history before the start to compute the indicators)"
       ]
@@ -618,25 +708,30 @@
         "start": "2015-09-02",
         "end": "2020-12-31"
       },
+      "hurdle": "benchmark",
       "strategy": {
         "cagr": 0.01043056897632022,
         "volatility": 0.09064676390296335,
         "sharpe": 0.155845289883462,
+        "t_stat_mean_excess_return": 0.36614826091653235,
         "max_drawdown": -0.16471425748214885,
         "number_of_trades": 6,
         "turnover_per_year": 1.12557781201849,
-        "total_return": 0.05687154209695877
+        "total_return": 0.05687154209695877,
+        "average_gross_exposure": 0.548132183908046
       },
       "benchmark": {
         "cagr": -0.017775613151769898,
         "volatility": 0.1242012013425443,
         "sharpe": -0.07665013096296486,
+        "t_stat_mean_excess_return": -0.18008444253978234,
         "max_drawdown": -0.3435860118527464,
         "number_of_trades": 1,
         "turnover_per_year": 0.18759630200308167,
-        "total_return": -0.09117877713980482
+        "total_return": -0.09117877713980482,
+        "average_gross_exposure": 1.0
       },
-      "beats_benchmark_sharpe": true,
+      "beats_hurdle": true,
       "warnings": []
     },
     {

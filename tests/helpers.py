@@ -20,17 +20,18 @@ def p(v):
 
 def make_doc(stype="ma_crossover", universe=("X",), benchmark="X", params=None,
              rebalance="daily", start="2020-01-01", end="2030-12-31", commission=0, slippage=0,
-             cash=0.0, publication_date="unspecified", confirmed=True) -> dict:
+             cash=0.0, publication_date="unspecified", confirmed=True, constraints=None,
+             window_unit=None) -> dict:
     if params is None:
         params = ({"fast_window": 1, "slow_window": 2, "ma_type": "simple"} if stype == "ma_crossover"
                   else {"lookback_days": 2, "skip_days": 0, "top_n": 1, "absolute_filter": False})
-    return {
+    doc = {
         "schema_version": "1.0",
         "name": "test-fixture",
         "paper": {"title": "TEST FIXTURE", "authors": [], "publication_date": publication_date,
                   "source_file": "none"},
         "strategy_type": p(stype),
-        "universe": p(list(universe)),
+        "universe": p(universe if isinstance(universe, str) else list(universe)),
         "benchmark": p(benchmark),
         "parameters": {k: p(v) for k, v in params.items()},
         "rebalance": p(rebalance),
@@ -44,6 +45,11 @@ def make_doc(stype="ma_crossover", universe=("X",), benchmark="X", params=None,
         "unsupported_features": [],
         "confirmation": {"confirmed_by_user": confirmed, "confirmed_at": None},
     }
+    if constraints:
+        doc["constraints"] = {k: p(v) for k, v in constraints.items()}
+    if window_unit:
+        doc["window_unit"] = p(window_unit)
+    return doc
 
 
 def strategy_from(doc) -> Strategy:

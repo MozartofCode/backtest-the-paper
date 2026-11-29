@@ -41,7 +41,8 @@ ADJ_KEYS = ("adjclose", "adjustedclose", "adjclosingprice", "adjustedclosingpric
 CLOSE_KEYS = ("close", "closelast", "closingprice", "price", "last", "value")
 OHLCV_KEYS = ("open", "high", "low", "volume", "change", "changepct", "vol", "dividends",
               "stocksplits", "openint", "openinterest")
-OTHER_IGNORED = ("source", "currency", "unadjclose")
+MCAP_KEYS = ("marketcap", "mktcap", "marketcapitalization", "marketvalue", "mcap", "me")
+OTHER_IGNORED = ("source", "currency", "unadjclose") + MCAP_KEYS
 MISSING = {"", "null", "nan", "na", "n/a", "-", "--", "none", "#n/a"}
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -58,6 +59,7 @@ class PriceData:
     synthetic: bool = False
     files: List[dict] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
+    caps: Dict[str, Dict[dt.date, float]] = field(default_factory=dict)  # optional market caps
 
     def symbols(self) -> List[str]:
         return sorted(self.closes)
@@ -208,7 +210,8 @@ def _read_rows(path: str):
     return rows[0], rows[1:], delim
 
 
-def load_file(spec: str, date_order: Optional[str] = None) -> Tuple[Dict[str, Dict[dt.date, float]], dict, bool]:
+def load_file(spec: str, date_order: Optional[str] = None):
+    """Returns (prices, info, synthetic, caps)."""
     explicit_symbol, path = split_spec(spec)
     header, body, delim = _read_rows(path)
     keys = [norm_key(h) for h in header]
@@ -228,6 +231,8 @@ def load_file(spec: str, date_order: Optional[str] = None) -> Tuple[Dict[str, Di
     pi = ai if ai is not None else ci
     synthetic = "SYNTHETIC" in os.path.basename(path).upper()
     src_i = find(("source",))
+    mi = find(MCAP_KEYS)
+    caps_out: Dict[str, Dict[dt.date, float]] = {}
 
     if si is not None and pi is not None:
         layout = "long"
@@ -293,6 +298,13 @@ def load_file(spec: str, date_order: Optional[str] = None) -> Tuple[Dict[str, Di
                 continue
             if not px > 0:
                 raise DataError(f"{path}:{lineno}: price must be above 0, got {px}")
+            if mi is not None and layout != "wide" and len(row) > mi:
+                try:
+                    cap = parse_number(row[mi], decimal_comma)
+                except DataError:
+                    cap = None
+                if cap is not None and cap > 0:
+                    caps_out.setdefault(sym, {})[d] = cap
             series = out.setdefault(sym, {})
             if d in series and series[d] != px:
                 raise DataError(f"{path}:{lineno}: two different prices for {sym} on {d}")
@@ -313,16 +325,20 @@ def load_file(spec: str, date_order: Optional[str] = None) -> Tuple[Dict[str, Di
         "rows": n,
         "skipped_empty_values": skipped,
         "frequency": detect_frequency(sorted({d for s in out.values() for d in s})),
+        "market_cap_column": header[mi].strip() if mi is not None and caps_out else None,
     }
-    return out, info, synthetic
+    return out, info, synthetic, caps_out
 
 
 def load_prices(paths: List[str], date_order: Optional[str] = None) -> PriceData:
     closes: Dict[str, Dict[dt.date, float]] = {}
     synthetic = False
     files, warnings = [], []
+    caps: Dict[str, Dict[dt.date, float]] = {}
     for spec in paths:
-        series, info, syn = load_file(spec, date_order)
+        series, info, syn, file_caps = load_file(spec, date_order)
+        for sym, c in file_caps.items():
+            caps.setdefault(sym, {}).update(c)
         synthetic = synthetic or syn
         for sym, s in series.items():
             if sym in closes:
@@ -345,7 +361,8 @@ def load_prices(paths: List[str], date_order: Optional[str] = None) -> PriceData
     if not closes:
         raise DataError("no price rows found")
     dates = sorted({d for s in closes.values() for d in s})
-    return PriceData(dates=dates, closes=closes, synthetic=synthetic, files=files, warnings=warnings)
+    return PriceData(dates=dates, closes=closes, synthetic=synthetic, files=files, warnings=warnings,
+                     caps=caps)
 
 
 # ---------------------------------------------------------------- cash rates

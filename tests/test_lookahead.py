@@ -98,3 +98,82 @@ class FutureCannotChangePast(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------
+# Every strategy family, on a many-stock panel where stocks list late and delist early.
+
+PANEL_SYMS = [f"S{k:02d}" for k in range(12)]
+
+
+def panel_data(seed=11):
+    series = generate(PANEL_SYMS + ["MKT"], dt.date(2010, 1, 1), dt.date(2013, 12, 31), seed=seed)
+    dates = [d for d, _ in series["MKT"]]
+    closes = {}
+    for k, (s, rows) in enumerate(series.items()):
+        lo, hi = (0, len(rows))
+        if s == "S03":
+            lo = 300            # lists late
+        if s == "S07":
+            hi = 600            # delists
+        closes[s] = {d: px for d, px in rows[lo:hi]}
+    return PriceData(dates=dates, closes=closes, synthetic=True)
+
+
+def _doc(stype, params, universe="all_in_data", benchmark="MKT", rebalance="monthly", cons=None):
+    return make_doc(stype, universe=universe, benchmark=benchmark, start="2010-09-01",
+                    end="2013-12-31", rebalance=rebalance, params=params, slippage=5,
+                    constraints=cons or {"max_gross_leverage": 2, "borrow_fee_bps_annual": 50})
+
+
+FAMILIES = {
+    "ma_band_long_short": _doc("ma_crossover", {"fast_window": 5, "slow_window": 30, "ma_type": "simple",
+                                                 "band": 0.01, "position_mode": "long_short"},
+                               universe=["S01", "S02"], rebalance="daily"),
+    "ma_fixed_hold": _doc("ma_crossover", {"fast_window": 5, "slow_window": 30, "ma_type": "simple",
+                                            "hold_period": 10}, universe=["S01"], rebalance="daily"),
+    "breakout": _doc("breakout", {"window": 20, "position_mode": "long_short"},
+                     universe=["S01", "S02"], rebalance="daily"),
+    "tsmom": _doc("time_series_momentum", {"lookback_days": 120, "vol_target_annual": 0.4, "vol_com": 30},
+                  universe=["S01", "S02", "S04"]),
+    "vol_managed": _doc("volatility_managed", {"vol_window": 21, "vol_target_annual": 0.15},
+                        universe=["S01"]),
+    "cs_momentum_overlap": _doc("cross_sectional", {"signal": "past_return", "lookback_days": 120,
+                                                    "skip_days": 5, "direction": "long_high",
+                                                    "select": "fraction", "select_value": 0.25,
+                                                    "holding_period": 63, "overlap": True}),
+    "cs_52week_high": _doc("cross_sectional", {"signal": "nearness_to_high", "lookback_days": 250,
+                                               "direction": "long_high", "select": "fraction",
+                                               "select_value": 0.3, "holding_period": 126,
+                                               "overlap": True}),
+    "cs_reversal_count": _doc("cross_sectional", {"signal": "past_return", "lookback_days": 21,
+                                                  "direction": "long_low", "select": "count",
+                                                  "select_value": 2, "holding_period": 21}),
+    "cs_residual_vol": _doc("cross_sectional", {"signal": "residual_volatility", "lookback_days": 21,
+                                                "direction": "long_low", "select": "fraction",
+                                                "select_value": 0.2, "holding_period": 21},
+                            benchmark="equal_weight_universe"),
+    "pairs_overlap": _doc("pairs", {"formation_period": 120, "trading_period": 60, "n_pairs": 3,
+                                    "entry_threshold_sd": 1.0, "overlap": True}),
+}
+
+
+class EveryFamilyIsFreeOfLookAhead(unittest.TestCase):
+    def test_scrambled_future(self):
+        data = panel_data()
+        window = [d for d in data.dates if d >= dt.date(2010, 9, 1)]
+        for name, doc in FAMILIES.items():
+            base = run_backtest(strategy_from(doc), data)
+            self.assertGreater(len(base["trades"]), 2, f"{name}: test needs some trades")
+            signal_days = sorted({dt.date.fromisoformat(t["signal_date"]) for t in base["trades"]})
+            cutoffs = [window[i] for i in (40, 300, 600)] + signal_days[::max(1, len(signal_days) // 4)]
+            for k, cutoff in enumerate(cutoffs):
+                with self.subTest(family=name, cutoff=cutoff):
+                    other = run_backtest(strategy_from(doc), scramble_after(data, cutoff, seed=k))
+                    c = cutoff.isoformat()
+                    self.assertEqual([decision_key(t) for t in base["trades"] if t["signal_date"] <= c],
+                                     [decision_key(t) for t in other["trades"] if t["signal_date"] <= c])
+                    self.assertEqual([full_key(t) for t in base["trades"] if t["fill_date"] <= c],
+                                     [full_key(t) for t in other["trades"] if t["fill_date"] <= c])
+                    self.assertEqual([r for r in base["equity_curve"]["rows"] if r[0] <= c],
+                                     [r for r in other["equity_curve"]["rows"] if r[0] <= c])

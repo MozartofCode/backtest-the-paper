@@ -72,21 +72,30 @@
         "value": {
           "enum": [
             "ma_crossover",
+            "breakout",
             "momentum",
+            "time_series_momentum",
+            "volatility_managed",
+            "cross_sectional",
+            "pairs",
             "unsupported",
             "unspecified"
           ]
         }
-      }
+      },
+      "description": "Strategy family; see STRATEGIES.md."
     },
     "universe": {
-      "description": "Symbols traded. value is a list of ticker strings, or 'unspecified'.",
+      "description": "Symbols traded: a list of tickers, 'all_in_data' (every symbol in the price files except the benchmark; for many-stock papers), or 'unspecified'.",
       "$ref": "#/$defs/param",
       "properties": {
         "value": {
           "anyOf": [
             {
               "const": "unspecified"
+            },
+            {
+              "const": "all_in_data"
             },
             {
               "type": "array",
@@ -100,7 +109,7 @@
       }
     },
     "benchmark": {
-      "description": "Symbol for the buy-and-hold comparison.",
+      "description": "Symbol for the buy-and-hold comparison, or 'equal_weight_universe' (the average of all universe stocks each day).",
       "$ref": "#/$defs/param",
       "properties": {
         "value": {
@@ -109,7 +118,7 @@
       }
     },
     "parameters": {
-      "description": "Strategy-specific parameters. ma_crossover: fast_window, slow_window, ma_type. momentum: lookback_days, skip_days, top_n, absolute_filter. Window lengths are counted in window_unit (trading days unless window_unit says otherwise).",
+      "description": "Strategy-specific parameters; the list for each strategy_type is in STRATEGIES.md. Window lengths are counted in window_unit (trading days unless window_unit says otherwise).",
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/param"
@@ -172,6 +181,19 @@
           "$ref": "#/$defs/param"
         },
         "slippage_bps": {
+          "$ref": "#/$defs/param"
+        }
+      }
+    },
+    "constraints": {
+      "description": "Portfolio limits. max_gross_leverage: most total exposure (longs + |shorts|) per $1 of capital (1 = no leverage). borrow_fee_bps_annual: yearly cost of borrowing shares sold short, in bps of the short value. Required by the engine when the strategy can lever or sells short.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_gross_leverage": {
+          "$ref": "#/$defs/param"
+        },
+        "borrow_fee_bps_annual": {
           "$ref": "#/$defs/param"
         }
       }

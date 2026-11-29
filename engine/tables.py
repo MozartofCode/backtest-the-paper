@@ -33,6 +33,22 @@ def window_line(results: dict) -> list:
     return ["**Windows:** " + "; ".join(parts) + "."]
 
 
+def portfolio_lines(results: dict) -> list:
+    out = []
+    if results.get("short_selling"):
+        out.append(f"**Short selling:** yes; borrow fee {num(results.get('borrow_fee_bps_annual'), 0)} bps "
+                   "a year on the short value.")
+    if results.get("max_gross_leverage", 1) != 1:
+        out.append(f"**Leverage cap:** total exposure (longs + shorts) at most "
+                   f"{num(results['max_gross_leverage'], 2)}x capital; borrowed money costs the cash rate.")
+    if results.get("universe_size", 0) > 10:
+        out.append(f"**Universe:** {results['universe_size']} symbols.")
+    if results.get("hurdle") == "zero":
+        out.append("**Hurdle:** market-neutral long-short strategy, so it is judged on whether its "
+                   "return is reliably above zero (Sharpe > 0, t-stat >= 2), not against buy-and-hold.")
+    return out
+
+
 def render(results: dict, stress: Optional[dict]) -> str:
     s, b = results["strategy"], results["benchmark_buy_and_hold"]
     out = []
@@ -48,6 +64,7 @@ def render(results: dict, stress: Optional[dict]) -> str:
         f"**Price data:** {results.get('data_frequency', 'daily')} closes "
         f"({results.get('periods_per_year', 252)} periods per year used for volatility and Sharpe).",
         *window_line(results),
+        *portfolio_lines(results),
         f"**Execution:** {results['execution']}.",
         "",
         f"| Measure | Strategy | Buy-and-hold {results['benchmark']} |",
@@ -56,6 +73,8 @@ def render(results: dict, stress: Optional[dict]) -> str:
         f"| CAGR (yearly growth) | {pct(s['cagr'])} | {pct(b['cagr'])} |",
         f"| Volatility (yearly) | {pct(s['volatility'])} | {pct(b['volatility'])} |",
         f"| Sharpe ratio | {num(s['sharpe'])} | {num(b['sharpe'])} |",
+        f"| t-statistic of average excess return | {num(s.get('t_stat_mean_excess_return'))} | "
+        f"{num(b.get('t_stat_mean_excess_return'))} |",
         f"| Worst fall (max drawdown) | {pct(s['max_drawdown'])} | {pct(b['max_drawdown'])} |",
         f"| Worst fall: peak to bottom | {s['peak_date']} to {s['trough_date']} | "
         f"{b['peak_date']} to {b['trough_date']} |",
@@ -63,7 +82,8 @@ def render(results: dict, stress: Optional[dict]) -> str:
         f"{b['recovery_date'] or 'not recovered in window'} |",
         f"| Turnover per year | {pct(s['turnover_per_year'], 0)} | {pct(b['turnover_per_year'], 0)} |",
         f"| Number of trades | {s['number_of_trades']} | {b['number_of_trades']} |",
-        f"| Average share invested | {pct(s['average_exposure'], 0)} | 100% |",
+        f"| Average net exposure (longs minus shorts) | {pct(s['average_exposure'], 0)} | 100% |",
+        f"| Average gross exposure (longs plus shorts) | {pct(s.get('average_gross_exposure', s['average_exposure']), 0)} | 100% |",
         "",
     ]
     if results.get("warnings"):
@@ -72,7 +92,7 @@ def render(results: dict, stress: Optional[dict]) -> str:
     if stress:
         out += [
             "| Variation | Status | Strategy CAGR | Strategy Sharpe | Benchmark Sharpe | "
-            "Worst fall | Beats benchmark? |",
+            "Worst fall | Clears hurdle? |",
             "|---|---|---|---|---|---|---|",
         ]
         for v in stress["variations"]:
@@ -80,7 +100,8 @@ def render(results: dict, stress: Optional[dict]) -> str:
                 vs, vb = v["strategy"], v["benchmark"]
                 out.append(f"| {v['description']} | ran | {pct(vs['cagr'])} | {num(vs['sharpe'])} | "
                            f"{num(vb['sharpe'])} | {pct(vs['max_drawdown'])} | "
-                           f"{'yes' if v['beats_benchmark_sharpe'] else 'no'} |")
+                           f"{'yes' if v.get('beats_hurdle', v.get('beats_benchmark_sharpe')) else 'no'}"
+                           f"{' (info only)' if v['category'] == 'retail' else ''} |")
             else:
                 out.append(f"| {v['description']} | {v['status']}: {v.get('reason', '')} | | | | | |")
         out.append("")

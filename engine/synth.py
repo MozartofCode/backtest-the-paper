@@ -27,13 +27,13 @@ def generate(symbols: Sequence[str], start: dt.date, end: dt.date, seed: int = 4
     out: Dict[str, List[tuple]] = {}
     for k, sym in enumerate(symbols):
         # give each symbol a slightly different character
-        mu = annual_drift + 0.02 * (k - (len(symbols) - 1) / 2)
+        mu = annual_drift + max(-0.05, min(0.05, 0.02 * (k - (len(symbols) - 1) / 2)))
         sigma = annual_vol * (0.7 + 0.3 * k / max(1, len(symbols) - 1))
         dmu, dsig = mu / 252 - 0.5 * (sigma ** 2) / 252, sigma / math.sqrt(252)
         px = 100.0
         rows = []
         for d in days:
-            rows.append((d, round(px, 4)))
+            rows.append((d, round(max(px, 0.0001), 4)))
             px *= math.exp(dmu + dsig * rng.gauss(0.0, 1.0))
         out[sym] = rows
     return out

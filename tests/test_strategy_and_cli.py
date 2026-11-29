@@ -55,10 +55,12 @@ class Schema(unittest.TestCase):
             check_runnable(s)
         check_runnable(s, allow_unconfirmed=True)
 
-    def test_shorting_and_unsupported_refused(self):
-        doc = make_doc()
-        doc["requirements"]["shorting"] = {"value": True, "source": "paper", "page": "3"}
-        self.assertTrue(any("shorting" in e for e in runnable_errors(doc)))
+    def test_shorts_need_fee_and_unsupported_refused(self):
+        doc = make_doc(params={"fast_window": 1, "slow_window": 2, "ma_type": "simple",
+                               "position_mode": "long_short"})
+        self.assertTrue(any("borrow_fee" in e for e in runnable_errors(doc)))
+        doc["constraints"] = {"borrow_fee_bps_annual": {"value": 50, "source": "assumption", "note": "t"}}
+        self.assertEqual(runnable_errors(doc), [])
         doc = make_doc()
         doc["strategy_type"] = {"value": "unsupported", "source": "paper", "page": "2"}
         self.assertTrue(any("not supported" in e for e in runnable_errors(doc)))

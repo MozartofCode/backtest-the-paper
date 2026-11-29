@@ -116,10 +116,12 @@ def cmd_check_data(a) -> int:
     data, rates = _load_inputs(a)
     syms = []
     uni = s.doc.get("universe", {}).get("value")
+    bench = s.doc.get("benchmark", {}).get("value")
     if isinstance(uni, list):
         syms += uni
-    bench = s.doc.get("benchmark", {}).get("value")
-    if isinstance(bench, str) and bench != "unspecified":
+    elif uni == "all_in_data":
+        syms += [x for x in data.symbols() if x != bench]
+    if isinstance(bench, str) and bench not in ("unspecified", "equal_weight_universe"):
         syms.append(bench)
     start, end = s.doc["period"]["start"]["value"], s.doc["period"]["end"]["value"]
     report = {
@@ -128,13 +130,28 @@ def cmd_check_data(a) -> int:
         "warnings": data.warnings,
         "cash_rate_file": rates.info if rates else None,
         "symbols_in_data": data.symbols(),
-        "needed": [data.coverage(x) for x in dict.fromkeys(syms)],
+        "needed": [data.coverage(x) for x in list(dict.fromkeys(syms))[:50]],
+        "needed_count": len(set(syms)),
         "paper_period": {"start": start, "end": end},
     }
-    problems = [f"no data for {c['symbol']}" for c in report["needed"] if not c["available"]]
+    problems = [f"no data for {x}" for x in dict.fromkeys(syms) if x not in data.closes]
+    if uni == "all_in_data":
+        covs = [data.coverage(x) for x in syms if x in data.closes]
+        last = max(c["last"] for c in covs) if covs else None
+        first = min(c["first"] for c in covs) if covs else None
+        report["universe_summary"] = {
+            "symbols": len(covs),
+            "start_after_first_date": sum(1 for c in covs if c["first"] > first) if covs else 0,
+            "stop_before_last_date": sum(1 for c in covs if c["last"] < last) if covs else 0,
+            "with_market_cap": sum(1 for x in syms if x in data.caps),
+        }
+        if covs and report["universe_summary"]["stop_before_last_date"] == 0 and len(covs) >= 20:
+            problems.append("no stock stops trading before the end of the data: if the list is "
+                            "today's stocks, results will have survivorship bias")
     if start != "unspecified" and end != "unspecified":
         ps, pe = _parse(start), _parse_end(end)
-        for c in report["needed"]:
+        for c in ([data.coverage(x) for x in syms if x in data.closes] if uni != "all_in_data"
+                  else [data.coverage(bench)] if bench in data.closes else []):
             if c["available"]:
                 if dt.date.fromisoformat(c["first"]) > ps:
                     problems.append(f"{c['symbol']} data starts {c['first']}, after paper start {ps}")
