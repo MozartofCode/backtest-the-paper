@@ -1,0 +1,25 @@
+# Market data and papers: never commit (copyright / licensing)
+data/
+papers/
+*.pdf
+
+# Secrets
+.env
+.env.*
+*.key
+*secret*
+*credentials*
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
