@@ -125,3 +125,5 @@ From this point the rules are frozen. No step may change `strategy.json` after r
 exist (the engine stores its SHA-256 and refuses mismatches). If the user later wants
 different rules, create a new folder such as `results/<paper-name>-v2/` and the report
 must say the change was made after seeing results.
+
+If `python3` is not found (common on Windows), use `python` or `py -3` in its place.

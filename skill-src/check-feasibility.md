@@ -64,3 +64,5 @@ words.
    before any results exist.
 
 Write in plain English for someone new to trading. Explain any term the first time.
+
+If `python3` is not found (common on Windows), use `python` or `py -3` in its place.

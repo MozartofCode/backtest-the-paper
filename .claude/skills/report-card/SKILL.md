@@ -81,3 +81,5 @@ Education only, not financial advice.
 Write for a beginner: short sentences, explain each term the first time (the
 explanations in `${CLAUDE_PROJECT_DIR}/LEARN.md` can help). Be honest about uncertainty; "we could not
 tell" is a valid finding.
+
+If `python3` is not found (common on Windows), use `python` or `py -3` in its place.

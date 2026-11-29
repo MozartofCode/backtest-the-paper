@@ -137,3 +137,10 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     set.
 38. **Stress tests must use the same inputs**: the engine compares the SHA-256 of every
     price file and of the cash-rate file with those recorded in results.json.
+
+## Publishing
+39. **No `version` in plugin.json.** Claude Code only updates an installed plugin when its
+    version string changes; without one, installs follow your latest commit. Add a version
+    later if you want tagged releases (and bump it every release).
+40. **Plugin skill names are namespaced** (`/paper-checker:extract-strategy`), so the
+    plugin build of test-paper refers to its steps by those names.

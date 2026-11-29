@@ -39,16 +39,16 @@ python3 "${CLAUDE_PLUGIN_ROOT}/paper_checker.py" tables --results results/demo-m
 
 and explain that the data is random (SYNTHETIC) and the demo strategy is not from a paper.
 
-1. **extract-strategy** `<paper> <paper-name>`
+1. **paper-checker:extract-strategy** `<paper> <paper-name>`
    - **Gate:** wait until the user has confirmed the rules and `confirmed_by_user` is
      `true`. Do not continue on your own. If the user does not confirm, stop.
    - If no data file was given, ask for one now (before any backtest). Never download data.
-2. **check-feasibility** `<paper-name> <csv...>`
+2. **paper-checker:check-feasibility** `<paper-name> <csv...>`
    - **Gate:** if the result is `NOT TESTABLE`, skip steps 3 and 4 and go to step 5.
-3. **run-backtest** `<paper-name> <csv...>`
+3. **paper-checker:run-backtest** `<paper-name> <csv...>`
    - If the engine errors, report it and go to step 5 (verdict: could not test).
-4. **stress-test** `<paper-name> <csv...>`
-5. **report-card** `<paper-name>`
+4. **paper-checker:stress-test** `<paper-name> <csv...>`
+5. **paper-checker:report-card** `<paper-name>`
 
 ## Rules for the whole run
 

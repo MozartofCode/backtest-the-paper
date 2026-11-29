@@ -40,6 +40,7 @@ VALUES: Dict[str, Dict[str, str]] = {
         "INPUT": "`$ARGUMENTS`",
         "PAPER_LOC": "usually in `papers/`",
         "DATA_LOC": "usually in `data/`",
+        "SKILL_PREFIX": "",
     },
     "plugin": {
         "PC": 'python3 "${CLAUDE_PLUGIN_ROOT}/paper_checker.py"',
@@ -48,6 +49,7 @@ VALUES: Dict[str, Dict[str, str]] = {
         "INPUT": "`$ARGUMENTS`",
         "PAPER_LOC": "a PDF or text file the user points to",
         "DATA_LOC": "CSV files the user points to",
+        "SKILL_PREFIX": "paper-checker:",
     },
     "claude_ai": {
         "PC": "python3 <SKILL_DIR>/paper_checker.py",
@@ -56,6 +58,7 @@ VALUES: Dict[str, Dict[str, str]] = {
         "INPUT": "the user's message and uploaded files",
         "PAPER_LOC": "uploaded by the user",
         "DATA_LOC": "uploaded by the user",
+        "SKILL_PREFIX": "",
     },
 }
 

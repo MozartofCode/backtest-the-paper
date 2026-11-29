@@ -38,16 +38,16 @@ If the user has no paper yet and just wants to see how it works, run the demo in
 
 and explain that the data is random (SYNTHETIC) and the demo strategy is not from a paper.
 
-1. **extract-strategy** `<paper> <paper-name>`
+1. **{{SKILL_PREFIX}}extract-strategy** `<paper> <paper-name>`
    - **Gate:** wait until the user has confirmed the rules and `confirmed_by_user` is
      `true`. Do not continue on your own. If the user does not confirm, stop.
    - If no data file was given, ask for one now (before any backtest). Never download data.
-2. **check-feasibility** `<paper-name> <csv...>`
+2. **{{SKILL_PREFIX}}check-feasibility** `<paper-name> <csv...>`
    - **Gate:** if the result is `NOT TESTABLE`, skip steps 3 and 4 and go to step 5.
-3. **run-backtest** `<paper-name> <csv...>`
+3. **{{SKILL_PREFIX}}run-backtest** `<paper-name> <csv...>`
    - If the engine errors, report it and go to step 5 (verdict: could not test).
-4. **stress-test** `<paper-name> <csv...>`
-5. **report-card** `<paper-name>`
+4. **{{SKILL_PREFIX}}stress-test** `<paper-name> <csv...>`
+5. **{{SKILL_PREFIX}}report-card** `<paper-name>`
 
 ## Rules for the whole run
 

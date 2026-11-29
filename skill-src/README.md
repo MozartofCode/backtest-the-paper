@@ -27,6 +27,7 @@ python3 tools/build_skills.py
 | `{{INPUT}}` | Where the inputs come from (`$ARGUMENTS` in Claude Code, the user's message on claude.ai) |
 | `{{PAPER_LOC}}` | Where the paper is (`papers/` folder, or uploaded to the chat) |
 | `{{DATA_LOC}}` | Where price CSVs are (`data/` folder, or uploaded to the chat) |
+| `{{SKILL_PREFIX}}` | `paper-checker:` for the plugin (its skills are namespaced), empty elsewhere |
 
 Frontmatter is kept for Claude Code targets and removed for claude.ai step files.
 `claude-ai-SKILL.md` is the claude.ai entry point; `test-paper.md` is Claude Code only.

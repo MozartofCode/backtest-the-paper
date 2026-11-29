@@ -48,3 +48,5 @@ A single backtest can be luck. This step asks: does the result survive small, fa
    - parameters: if 200 days works but 150 and 250 do not, the result is fragile
    - periods: a strategy that only worked in one stretch of time may not work again
    - publication: once a strategy is published, others may trade it away
+
+If `python3` is not found (common on Windows), use `python` or `py -3` in its place.

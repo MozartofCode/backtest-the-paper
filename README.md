@@ -20,32 +20,81 @@ It never trades, never connects to a broker, never downloads data and collects n
 
 New to trading? Read [LEARN.md](LEARN.md) first.
 
+## Which papers can it test?
+
+Any paper can go in. Every paper gets its rules extracted (with page numbers) and a report
+card. But the backtester only reproduces two families of strategy:
+
+| Strategy family | Example of a rule | Backtested? |
+|---|---|---|
+| Moving-average / trend timing on one or a few assets | "Hold the index when its price is above its 10-month average, otherwise cash" | Yes |
+| Momentum rotation among a small set of assets | "Each month, hold the 2 of these 5 funds with the best 12-month return" | Yes |
+| Anything needing short selling, leverage, options or futures | long-short portfolios, managed futures | No → *could not test* |
+| Picking from hundreds or thousands of stocks | stock momentum deciles, value/quality factors | No → *could not test* |
+| Accounting data, intraday data, pairs trading | | No → *could not test* |
+
+For a paper outside the first two rows, you still get the extracted rules and a report
+card that says *could not test* and explains why. It never forces a paper into a strategy
+it doesn't describe.
+
+## The five steps (skills)
+
+| # | Step | What it does | You get |
+|---|---|---|---|
+| 1 | **extract-strategy** | Reads the paper, lists every rule with its page number, marks what the paper leaves out, and **asks you to confirm** before anything runs | `strategy.json`, `extraction_notes.md` |
+| 2 | **check-feasibility** | Checks your price data covers the assets and dates, that the engine supports the strategy, and whether an ordinary investor would need shorting, leverage, lots of money or constant trading | `feasibility.md` |
+| 3 | **run-backtest** | Runs the confirmed rules on your prices against buy-and-hold | `results.json` |
+| 4 | **stress-test** | Re-runs with higher costs, nearby settings, other time periods, before/after publication | `stress.json` |
+| 5 | **report-card** | Writes a plain-English report with a verdict: *held up*, *mixed*, *did not hold up* or *could not test* | `report.md` |
+
+Once you confirm the rules in step 1 they are locked: no later step can change them after
+seeing results.
+
 ## Use it in the Claude app (no coding)
 
-1. Turn on code execution: in Claude, open **Settings > Capabilities** and switch on
-   "Code execution and file creation" (it may be called "Create and edit files").
-2. Download [`dist/paper-checker.zip`](dist/paper-checker.zip) from this repository
-   (on GitHub: open the file, then click "Download raw file"). Don't unzip it.
+Works on claude.ai (web), Claude Desktop and Claude Mobile. Anthropic's help centre lists
+skills and code execution as available on all plans, Free included.
+
+**Install (once):**
+
+1. In Claude, open **Settings > Capabilities** and switch on **"Code execution and file
+   creation"** (in newer layouts: "Create and edit files").
+2. Download [`dist/paper-checker.zip`](dist/paper-checker.zip) from this repository. On
+   GitHub, open the file and click **"Download raw file"**. Don't unzip it.
 3. In Claude, go to **Customize > Skills**, click **+**, then **Create skill > Upload a
    skill**, and choose the zip. Make sure the skill is switched on.
-4. Start a new chat, attach the paper (PDF) and your price file (CSV, see
-   [DATA.md](DATA.md)), and write something like:
-   *"Test this trading paper with paper-checker."*
-5. Claude shows you the rules it found, with page numbers, and asks you to fill in
-   anything the paper left out. Nothing is backtested until you say the rules are right.
-6. At the end you get `report.md` to download, plus the data files behind it.
 
-Want to see it first? Ask: *"Show me the paper-checker demo."* It runs on random
-(SYNTHETIC) prices and a demo strategy.
+The zip is a single skill named `paper-checker` that contains all five steps.
 
-Which plans include skills, and whether Free plans can upload custom skills, has been
-described differently on Anthropic's pages; check Anthropic's help centre for the
-current answer. paper-checker itself costs nothing and needs no extra packages or
-internet access.
+**Use it, all steps in one go:** start a new chat, attach the paper (PDF) and your price
+file(s) (CSV, as downloaded, see [DATA.md](DATA.md)), and write:
+
+> Test this trading paper with paper-checker.
+
+Claude shows you the rules it found, with page numbers, and waits for you to correct or
+confirm them. Then it runs the remaining steps and gives you `report.md` (and the files
+behind it) to download.
+
+**Use it one step at a time:** ask for the step you want, in the same chat:
+
+| To run | Say something like |
+|---|---|
+| Step 1 only | "Use paper-checker to extract the rules from this paper. Don't backtest yet." |
+| Step 2 | "Check whether this strategy can be tested with my price file." |
+| Step 3 | "Run the backtest." |
+| Step 4 | "Run the stress test." |
+| Step 5 | "Write the report card." |
+| A demo | "Show me the paper-checker demo." (random SYNTHETIC prices, demo strategy) |
+
+Limits in the Claude app: files up to 30 MB each (Anthropic's limit). Excel files need to
+be saved as CSV first. paper-checker needs no extra packages and no internet access.
 
 ## Use it in Claude Code (plugin)
 
-In Claude Code, add this repository as a plugin marketplace and install the plugin:
+You need Claude Code and Python 3.9 or newer (macOS and Linux usually have it; on Windows,
+install it from python.org). No Python packages are needed.
+
+**Install (once), inside Claude Code:**
 
 ```
 /plugin marketplace add MozartofCode/backtest-the-paper
@@ -55,16 +104,20 @@ In Claude Code, add this repository as a plugin marketplace and install the plug
 /plugin install paper-checker@paper-checker-marketplace
 ```
 
-Then, in any folder with your paper and data:
+**Use it**, in any folder that has your paper and price files:
 
-```
-/paper-checker:test-paper papers/my-paper.pdf data/my-prices.csv
-```
+| To run | Type |
+|---|---|
+| All five steps | `/paper-checker:test-paper papers/my-paper.pdf data/my-prices.csv` |
+| Step 1 | `/paper-checker:extract-strategy papers/my-paper.pdf my-paper` |
+| Step 2 | `/paper-checker:check-feasibility my-paper data/my-prices.csv` |
+| Step 3 | `/paper-checker:run-backtest my-paper data/my-prices.csv` |
+| Step 4 | `/paper-checker:stress-test my-paper data/my-prices.csv` |
+| Step 5 | `/paper-checker:report-card my-paper` |
 
-Each step is also its own skill: `extract-strategy`, `check-feasibility`,
-`run-backtest`, `stress-test`, `report-card`. Outputs go to `results/<paper-name>/` in
-your current folder. You need Python 3.9 or newer on your computer (on Windows, install
-it from python.org). No Python packages are needed.
+`my-paper` is a short name you choose; outputs go to `results/my-paper/` in your current
+folder. To get updates later, run `/plugin` and update the marketplace (or turn on
+auto-update there).
 
 ## For developers
 

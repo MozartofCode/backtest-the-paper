@@ -36,3 +36,5 @@ allowed-tools: Read Bash(python3 *paper_checker.py* run *)
    `warnings`.
 5. Do not interpret the result as good or bad yet; that is report-card's job after the
    stress test. Do not suggest changing parameters to improve the result.
+
+If `python3` is not found (common on Windows), use `python` or `py -3` in its place.
