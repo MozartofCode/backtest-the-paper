@@ -18,7 +18,7 @@ def render(results: dict, stress: Optional[dict]) -> str:
     s, b = results["strategy"], results["benchmark_buy_and_hold"]
     out = []
     if results.get("data_label") == "SYNTHETIC":
-        out += ["> **SYNTHETIC DATA.** " + results.get("warning", ""), ""]
+        out += ["> **" + results.get("warning", "SYNTHETIC DATA") + "**", ""]
     out += [
         f"**Test window:** {results['actual_period']['start']} to {results['actual_period']['end']} "
         f"({num(s['years'], 1)} years). Requested: {results['requested_period']['start']} to "

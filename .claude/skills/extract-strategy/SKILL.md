@@ -2,7 +2,7 @@
 name: extract-strategy
 description: Read a trading-strategy paper (PDF or text in papers/) and turn its rules into results/<paper-name>/strategy.json, with a page reference for every rule and "unspecified" wherever the paper is silent. Use when the user wants to test, check or extract the rules of a trading paper, or as step 1 of test-paper. Shows the rules in plain English and asks the user to confirm before anything is backtested.
 argument-hint: <path-to-paper> [paper-name]
-allowed-tools: Read Bash(python3 -m engine validate *) Bash(mkdir -p results/*)
+allowed-tools: Read Bash(python3 -m engine validate *) Bash(mkdir -p results/*) Bash(cp results/*)
 ---
 
 # extract-strategy
@@ -10,11 +10,12 @@ allowed-tools: Read Bash(python3 -m engine validate *) Bash(mkdir -p results/*)
 Turn a paper into a locked, checkable `strategy.json`. Education and research only.
 
 **Input:** `$ARGUMENTS` — path to the paper (usually in `papers/`) and optionally a short
-name. If no name is given, make one: lowercase, digits and hyphens, e.g. `faber-2007-tactical`.
+name. If no name is given, make one: lowercase, digits and hyphens, e.g. `smith-2015-trend-rule`.
 
 **Output (in `results/<paper-name>/`):**
 - `strategy.json` — must validate against `schema/strategy.json`
 - `extraction_notes.md` — page-by-page list of what was found, quotes, and open questions
+- `strategy.extracted.json` — the raw extraction before the user filled any gaps (for scoring)
 
 Run every command from the repository root.
 
@@ -72,7 +73,9 @@ Run every command from the repository root.
    `confirmation.confirmed_by_user` to `false`.
 
 4. **Validate:** `python3 -m engine validate --strategy results/<paper-name>/strategy.json`.
-   Fix schema errors (structure only, never by inventing values).
+   Fix schema errors (structure only, never by inventing values). Then save an untouched
+   copy as `results/<paper-name>/strategy.extracted.json` (`cp` is fine). Never edit that
+   copy: it is what `evaluation/score_extraction.py` scores against the user's answer key.
 
 5. **Show the user and ask for confirmation.** Present:
    - A table: rule id, plain-English rule, page.

@@ -1,0 +1,42 @@
+{
+  "_instructions": [
+    "Copy this file to evaluation/answer_keys/<paper-name>.json and fill it in BY HAND from the paper.",
+    "Do not let the AI fill it in: the point is an independent check of extract-strategy.",
+    "For each field, 'value' is what the paper says, or the string \"unspecified\" if the paper does not say.",
+    "'page' is the PDF page number (page 1 = first page of the file) where it is stated, or null if unspecified.",
+    "Numbers in trading days for windows (the engine's unit). If the paper says '10 months', put \"unspecified\" in value and write the wording in 'note'.",
+    "Delete fields that do not apply to the strategy type (e.g. fast_window for momentum).",
+    "Score with: python3 evaluation/score_extraction.py --key evaluation/answer_keys/<paper-name>.json --strategy results/<paper-name>/strategy.json"
+  ],
+  "paper_name": "FILL-ME",
+  "paper_title": "FILL ME",
+  "source_file": "papers/FILL-ME.pdf",
+  "written_by": "FILL ME",
+  "written_on": "YYYY-MM-DD",
+  "fields": {
+    "strategy_type": {"value": null, "page": null, "note": "ma_crossover | momentum | unsupported"},
+    "universe": {"value": null, "page": null, "note": "list of assets as the paper names them"},
+    "benchmark": {"value": null, "page": null, "note": ""},
+    "parameters.fast_window": {"value": null, "page": null, "note": "ma_crossover only"},
+    "parameters.slow_window": {"value": null, "page": null, "note": "ma_crossover only"},
+    "parameters.ma_type": {"value": null, "page": null, "note": "simple | exponential; ma_crossover only"},
+    "parameters.lookback_days": {"value": null, "page": null, "note": "momentum only"},
+    "parameters.skip_days": {"value": null, "page": null, "note": "momentum only"},
+    "parameters.top_n": {"value": null, "page": null, "note": "momentum only"},
+    "parameters.absolute_filter": {"value": null, "page": null, "note": "momentum only; true/false"},
+    "rebalance": {"value": null, "page": null, "note": "daily | weekly | monthly"},
+    "period.start": {"value": null, "page": null, "note": "YYYY-MM-DD / YYYY-MM / YYYY"},
+    "period.end": {"value": null, "page": null, "note": ""},
+    "costs.commission_bps": {"value": null, "page": null, "note": ""},
+    "costs.slippage_bps": {"value": null, "page": null, "note": ""},
+    "cash_rate_annual": {"value": null, "page": null, "note": "0.02 = 2%"},
+    "requirements.shorting": {"value": null, "page": null, "note": "true/false"},
+    "requirements.leverage": {"value": null, "page": null, "note": "1 = none"},
+    "requirements.min_capital": {"value": null, "page": null, "note": ""},
+    "requirements.trading_frequency": {"value": null, "page": null, "note": ""},
+    "paper.publication_date": {"value": null, "page": null, "note": "from the paper file itself"}
+  },
+  "rules": [
+    {"id": "K1", "plain_english": "FILL ME: one trading rule per entry", "page": null}
+  ]
+}
