@@ -1,0 +1,73 @@
+# Decisions made on your behalf
+
+Each entry: what I chose, and why. Change any of them if you disagree.
+
+## Tooling
+1. **Standard-library Python only (no pandas/numpy).** Your machine has Python 3.9.6
+   with no pandas, numpy or pytest installed. Zero dependencies means `git clone` and
+   run, and every calculation is visible in plain Python. Cost: slower on huge data
+   (fine for daily prices of a few assets).
+2. **Tests use `unittest`** (built in). Run with `python3 -m unittest discover -s tests`.
+   pytest also works if you install it.
+3. **Python 3.9 compatible** (the version on your machine).
+
+## Data
+4. **One "long" CSV format**: columns `date,symbol,close` (plus optional `source`).
+   One file can hold many symbols; several files can be passed. Use
+   dividend-and-split-adjusted closes if you have them; the engine cannot tell.
+5. **SYNTHETIC detection**: if any row has `source` = `SYNTHETIC`, or a data file
+   name contains `SYNTHETIC`, every output is labelled SYNTHETIC.
+
+## Backtest mechanics
+6. **Fill price = close of the next bar.** We only have closing prices, so a signal
+   computed at the close of day t is filled at the close of day t+1. This is slightly
+   pessimistic versus "next open", but never uses future information.
+7. **Trades only happen when the target weights change.** Between changes,
+   holdings drift with prices (no daily re-balancing back to equal weight). For a
+   single asset this makes no difference. For momentum, if the same assets are
+   picked again at a rebalance date, nothing is traded.
+8. **MA crossover on several assets** = one equal-sized slot per asset (1/N of the
+   portfolio). A slot is in the asset when its fast MA is above its slow MA,
+   otherwise in cash. `fast_window: 1` means "price vs moving average".
+9. **Momentum** = total return over `lookback_days` trading days, optionally
+   skipping the most recent `skip_days`. Hold the `top_n` best, equal weight. With
+   `absolute_filter: true`, an asset is held only if its lookback return is above 0
+   (otherwise its slot sits in cash). Ties are broken alphabetically by symbol.
+10. **Costs** = `commission_bps + slippage_bps`, charged on every unit traded
+    (one-way). The benchmark pays the same cost once, when it buys on day one.
+11. **Cash earns `cash_rate_annual`** (default 0.0 in the demo). The same rate is used
+    as the risk-free rate in the Sharpe ratio, and the rate is printed in every output.
+12. **Data before the backtest start may be used to warm up indicators** (that
+    information was available at the time). The equity curve starts in cash on the
+    first day of the test window.
+13. **Calendar-day CAGR**: years = (last date − first date) / 365.25.
+    Volatility and Sharpe use daily returns × √252, sample standard deviation.
+14. **Turnover** = sum of one-way traded weight, reported both in total and per year.
+    **Number of trades** = number of (day, asset) pairs where the weight changed.
+
+## Safety against hindsight
+15. **Locking**: `strategy.json` must have `confirmation.confirmed_by_user: true`
+    before the engine runs (tests and demos use `--allow-unconfirmed`, and say so in
+    the output). results.json stores the SHA-256 of strategy.json; `stress` and
+    `tables` refuse to run if the file changed since. To change rules after seeing
+    results you must start a new folder, and the report must disclose it.
+16. **The verdict is computed by code** (`engine/verdict.py`) from fixed rules written
+    before any paper was tested, so the model cannot talk a result up or down:
+    - *could not test*: no backtest ran, or the strategy is unsupported.
+    - *held up*: base-case Sharpe beats the benchmark, AND at least 75% of stress
+      variations also beat their benchmark's Sharpe.
+    - *did not hold up*: base-case Sharpe does not beat the benchmark, OR 25% or fewer
+      of variations beat it.
+    - *mixed*: everything else.
+    "Beats" uses Sharpe ratio (risk-adjusted) rather than raw return because many
+    papers claim lower risk, not higher return.
+17. **Stress variations** (all logged): costs ×2 and ×5 (and +25 bps flat), each
+    numeric parameter at roughly ±25% and ±50% (rounded to valid integers),
+    first/second half and thirds of the period, and before/after the paper's
+    publication date when the date is known and data covers both sides.
+
+## Skills
+18. **Page numbers** are PDF page numbers (page 1 = first page of the file). If the
+    printed page number differs, extract-strategy records both, e.g. `"pdf 5 (printed 112)"`.
+19. **Numbers in report.md** are pasted from `python3 -m engine tables` output, never
+    typed by the model.
