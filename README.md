@@ -35,7 +35,8 @@ Three things keep it honest:
 
 ## Use it in the Claude app (no coding)
 
-Works on claude.ai and in the Claude desktop app.
+Works on claude.ai and in the Claude desktop app. There's nothing to install on your
+computer: Claude runs paper-checker's Python engine for you.
 
 **Install (once):**
 
@@ -68,8 +69,9 @@ Files can be up to 30 MB each. Save Excel files as CSV first.
 
 ## Use it in Claude Code
 
-Requires Claude Code and Python 3.9 or newer (on Windows, install Python from
-python.org). No Python packages are needed.
+Requires Claude Code and Python 3.9 or newer on your computer (on Windows, install Python
+from python.org). No Python packages are needed, and you never run Python yourself: the
+skills do.
 
 ```
 /plugin marketplace add MozartofCode/backtest-the-paper
