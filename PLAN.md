@@ -1,3 +1,7 @@
+> **Historical document:** the original build plan from 29 November 2026. The project has
+> grown since (seven strategy families, short selling, the Claude-app plugin, the optional
+> Yahoo download). See [README.md](README.md) and [STATUS.md](STATUS.md) for the current state.
+
 # paper-checker — plan
 
 Goal: a free, open-source set of Claude Code skills that reads a trading-strategy

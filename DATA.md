@@ -1,6 +1,6 @@
 # Price data for paper-checker
 
-You supply the prices; paper-checker never downloads anything. In most cases you can use
+You supply the prices (or use the optional Yahoo download below). In most cases you can use
 files **exactly as you downloaded them**: no editing needed.
 
 ## What files work

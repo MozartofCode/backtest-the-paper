@@ -12,7 +12,7 @@ Each entry: what I chose, and why. Change any of them if you disagree.
 3. **Python 3.9 compatible** (the version on your machine).
 
 ## Data
-4. **One "long" CSV format**: columns `date,symbol,close` (plus optional `source`).
+4. *(Superseded by #32: three layouts are now read as downloaded.)* **One "long" CSV format**: columns `date,symbol,close` (plus optional `source`).
    One file can hold many symbols; several files can be passed. Use
    dividend-and-split-adjusted closes if you have them; the engine cannot tell.
 5. **SYNTHETIC detection**: if any row has `source` = `SYNTHETIC`, or a data file
@@ -58,7 +58,7 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     the output). results.json stores the SHA-256 of strategy.json; `stress` and
     `tables` refuse to run if the file changed since. To change rules after seeing
     results you must start a new folder, and the report must disclose it.
-16. **The verdict is computed by code** (`engine/verdict.py`) from fixed rules written
+16. *(Extended by #41: market-neutral strategies are judged against zero.)* **The verdict is computed by code** (`engine/verdict.py`) from fixed rules written
     before any paper was tested, so the model cannot talk a result up or down:
     - *could not test*: no backtest ran, or the strategy is unsupported.
     - *held up*: base-case Sharpe beats the benchmark, AND at least 75% of stress
@@ -84,7 +84,7 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     count as "unspecified".
 23. **Demo results are committed** (`results/demo-*`, SYNTHETIC) so you can see the output
     format without running anything. Delete them if you prefer a clean `results/`.
-24. **Skill tool permissions**: each skill pre-approves only the engine commands it needs
+24. *(Still true; see also #31.)* **Skill tool permissions**: each skill pre-approves only the engine commands it needs
     (`allowed-tools`). File writes still ask for your permission as usual.
 
 ## Packaging (claude.ai first, then Claude Code plugin)
