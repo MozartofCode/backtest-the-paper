@@ -1,7 +1,7 @@
 ---
 name: report-card
-description: Write results/<paper-name>/report.md, a plain-English report card on whether a paper's strategy held up - what was tested, how it differs from the paper, results against the benchmark, worst fall, limits, and a verdict of "held up", "mixed", "did not hold up" or "could not test". Use after stress-test (or after check-feasibility says NOT TESTABLE), or as step 5 of test-paper.
-argument-hint: <paper-name>
+description: Write results/PAPER-NAME/report.md, a plain-English report card on whether a paper's strategy held up - what was tested, how it differs from the paper, results against the benchmark, worst fall, limits, and a verdict of "held up", "mixed", "did not hold up" or "could not test". Use after stress-test (or after check-feasibility says NOT TESTABLE), or as step 5 of test-paper.
+argument-hint: [paper-name]
 allowed-tools: Read Bash(python3 *paper_checker.py* tables *) Bash(python3 *paper_checker.py* verdict *)
 ---
 <!-- Generated from skill-src/report-card.md by tools/build_skills.py. Edit the source, then rebuild. -->

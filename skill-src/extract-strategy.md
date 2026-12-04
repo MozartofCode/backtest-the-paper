@@ -1,7 +1,7 @@
 ---
 name: extract-strategy
-description: Read a trading-strategy paper (PDF or text) and turn its rules into {{RESULTS}}/<paper-name>/strategy.json, with a page reference for every rule and "unspecified" wherever the paper is silent. Use when the user wants to test, check or extract the rules of a trading paper, or as step 1 of test-paper. Shows the rules in plain English and asks the user to confirm before anything is backtested.
-argument-hint: <path-to-paper> [paper-name]
+description: Read a trading-strategy paper (PDF or text) and turn its rules into {{RESULTS}}/PAPER-NAME/strategy.json, with a page reference for every rule and "unspecified" wherever the paper is silent. Use when the user wants to test, check or extract the rules of a trading paper, or as step 1 of test-paper. Shows the rules in plain English and asks the user to confirm before anything is backtested.
+argument-hint: [path-to-paper] [paper-name]
 allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *paper_checker.py* inspect-data *)
 ---
 

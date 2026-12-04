@@ -1,7 +1,7 @@
 ---
 name: run-backtest
-description: Run the Python backtest engine on a confirmed results/<paper-name>/strategy.json and the user's price CSVs, writing results/<paper-name>/results.json. Use after check-feasibility says the strategy is testable, or as step 3 of test-paper. All numbers come from the engine, never from the model.
-argument-hint: <paper-name> <data.csv> [more.csv ...]
+description: Run the Python backtest engine on a confirmed results/PAPER-NAME/strategy.json and the user's price CSVs, writing results/PAPER-NAME/results.json. Use after check-feasibility says the strategy is testable, or as step 3 of test-paper. All numbers come from the engine, never from the model.
+argument-hint: [paper-name] [data.csv] [more.csv ...]
 allowed-tools: Read Bash(python3 *paper_checker.py* run *)
 ---
 <!-- Generated from skill-src/run-backtest.md by tools/build_skills.py. Edit the source, then rebuild. -->

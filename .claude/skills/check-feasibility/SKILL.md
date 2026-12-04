@@ -1,7 +1,7 @@
 ---
 name: check-feasibility
-description: Check whether a confirmed results/<paper-name>/strategy.json can be backtested and whether a retail investor could follow it; writes results/<paper-name>/feasibility.md. Use after extract-strategy and before run-backtest, or as step 2 of test-paper. Stops the pipeline if the data or engine cannot support the strategy.
-argument-hint: <paper-name> <data.csv> [more.csv ...]
+description: Check whether a confirmed results/PAPER-NAME/strategy.json can be backtested and whether a retail investor could follow it; writes results/PAPER-NAME/feasibility.md. Use after extract-strategy and before run-backtest, or as step 2 of test-paper. Stops the pipeline if the data or engine cannot support the strategy.
+argument-hint: [paper-name] [data.csv] [more.csv ...]
 allowed-tools: Read Bash(python3 *paper_checker.py* validate *) Bash(python3 *paper_checker.py* check-data *) Bash(python3 *paper_checker.py* inspect-data *)
 ---
 <!-- Generated from skill-src/check-feasibility.md by tools/build_skills.py. Edit the source, then rebuild. -->

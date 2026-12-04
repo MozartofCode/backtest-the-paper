@@ -1,7 +1,7 @@
 ---
 name: stress-test
-description: Re-run the locked strategy under higher costs, nearby parameter values, sub-periods, and before/after the paper's publication date, logging every variation to {{RESULTS}}/<paper-name>/stress.json. Use after run-backtest, or as step 4 of test-paper.
-argument-hint: <paper-name> <data.csv> [more.csv ...]
+description: Re-run the locked strategy under higher costs, nearby parameter values, sub-periods, and before/after the paper's publication date, logging every variation to {{RESULTS}}/PAPER-NAME/stress.json. Use after run-backtest, or as step 4 of test-paper.
+argument-hint: [paper-name] [data.csv] [more.csv ...]
 allowed-tools: Read Bash(python3 *paper_checker.py* stress *)
 ---
 

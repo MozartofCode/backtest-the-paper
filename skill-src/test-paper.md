@@ -1,7 +1,7 @@
 ---
 name: test-paper
-description: Test a trading-strategy paper end to end - extract its rules, check feasibility, backtest, stress-test and write a plain-English report card in {{RESULTS}}/<paper-name>/. Use when the user asks to test, check, verify or backtest a trading paper. Runs extract-strategy, check-feasibility, run-backtest, stress-test and report-card in that order, stopping for user confirmation of the rules.
-argument-hint: <path-to-paper> <data.csv> [more.csv ...] [--name paper-name]
+description: Test a trading-strategy paper end to end - extract its rules, check feasibility, backtest, stress-test and write a plain-English report card in {{RESULTS}}/PAPER-NAME/. Use when the user asks to test, check, verify or backtest a trading paper. Runs extract-strategy, check-feasibility, run-backtest, stress-test and report-card in that order, stopping for user confirmation of the rules.
+argument-hint: [path-to-paper] [data.csv] [more.csv ...] [--name paper-name]
 ---
 
 # test-paper

@@ -59,6 +59,9 @@ class ClaudeCodeSkills(unittest.TestCase):
                     desc = fields.get("description", "")
                     self.assertIn("Use ", desc)  # says when to use it
                     self.assertLess(len(desc), 1536)
+                    # claude.ai rejects angle brackets ("XML tags") in skill descriptions
+                    self.assertNotRegex(desc, r"[<>]")
+                    self.assertNotRegex(fields.get("argument-hint", ""), r"[<>]")
                     self.assertIn(output, text)
                     self.assertIn("results/<paper-name>/", text)
                     self.assertLess(len(text.splitlines()), 500)
