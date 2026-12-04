@@ -187,3 +187,12 @@ Each entry: what I chose, and why. Change any of them if you disagree.
 54. **Claude app install**: skills now live under Plugins. The README recommends adding the
     repository as a marketplace (updates follow the repo); the zip remains as a fallback via
     "Upload plugin". Incognito chats can't run code, so the skill can't load there.
+
+## Live test (3 December 2026)
+55. **Recorded in the Claude app, not as a screen video**: macOS blocks screen recording from
+    the app session, so the GIFs are built from screenshots of the chat area only (no
+    sidebar, no history). Frames are in `docs/demo/frames/`; walkthrough in
+    `docs/WALKTHROUGH.md`.
+56. **Leverage cap applies at trade time** (unchanged behaviour, now documented): positions
+    drift between trades, so exposure can exceed the cap until the next trade. Modelling
+    margin calls was left out to keep the engine simple and transparent.

@@ -20,6 +20,19 @@ It never trades, never connects to a broker, never downloads data and collects n
 
 New to trading? Read [LEARN.md](LEARN.md) first.
 
+## See it in action
+
+![paper-checker in the Claude app](docs/demo/full-run.gif)
+
+A real test in the Claude app: Brock, Lakonishok & LeBaron (1992) on real Dow Jones
+prices from 1993 to 2024. Verdict: **did not hold up** ($1 → $3.26 for the 200-day rule
+vs $12.84 for buy-and-hold). Every number was re-checked independently.
+
+**[Frame-by-frame walkthrough](docs/WALKTHROUGH.md)** covers every command on its own
+(extract-strategy, check-feasibility, run-backtest, stress-test, report-card, test-paper),
+the demo, the Yahoo download and the engine commands behind them, with the outcome of
+each step. The second recording is [here](docs/demo/step-by-step.gif).
+
 ## Quick start (no coding, no Claude Code)
 
 In Claude (web or desktop app):
@@ -30,7 +43,9 @@ In Claude (web or desktop app):
 3. Open **Paper Checker**, click **Add**, then **Continue**.
 
 Then start a **normal** chat (not incognito, which can't run code), attach a paper (PDF)
-and your price file (CSV), and say *"Test this trading paper with paper-checker."* No
+and your price file (CSV), and say *"Test this trading paper with paper-checker."* Or type
+`/` to pick one step at a time: `/extract-strategy`, `/check-feasibility`,
+`/run-backtest`, `/stress-test`, `/report-card`. No
 price file? Ask it to download prices from Yahoo Finance (see [DATA.md](DATA.md)).
 
 "Code execution and file creation" must be on (Settings > Capabilities). It's on by
@@ -264,6 +279,7 @@ paper_checker.py                 runs the engine from any folder
 engine/                          Python backtester (standard library only)
 schema/strategy.json             JSON Schema for a strategy
 STRATEGIES.md                    the strategy families and their parameters
+docs/WALKTHROUGH.md              a real run, frame by frame (GIFs in docs/demo/)
 examples/                        demo strategies (not from any paper)
 tests/                           unit tests (synthetic data only)
 evaluation/                      answer-key template + scorer for extraction accuracy

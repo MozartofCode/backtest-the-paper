@@ -49,35 +49,39 @@
 - Many-stock papers are only as good as your data. Without stocks that later failed,
   results look better than they were.
 
-## Tested in the Claude app (so far)
+## Tested in the Claude app (3 December 2026)
 
-- Installing from GitHub works: Plugins > Add marketplace > `MozartofCode/backtest-the-paper`
-  > Paper Checker > Add.
-- In an **incognito** chat the skills can't load ("This skill cannot run in this
-  conversation"), because incognito has no code execution. The Claude in that chat said
-  so honestly and did not invent results.
-- A full run in a **normal** chat has not been done yet; it was stopped by usage limits.
+See [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
+- **Install:** Plugins > Add marketplace > `MozartofCode/backtest-the-paper` > Paper
+  Checker > Add. "Check for updates" pulls new commits.
+- **Every command works in a normal chat:** test-paper end to end, then the demo and each
+  step on its own (extract-strategy, check-feasibility, run-backtest, stress-test,
+  report-card), all from the `/` menu.
+- **Numbers verified:** both live runs were re-run locally, and every figure matched.
+- **Known behaviour:**
+  - incognito can't run code;
+  - the Yahoo download is blocked inside the Claude app's sandbox (error 403); the skill
+    holds and asks for a file;
+  - index data has no dividends (now flagged).
+- **Fixed during the test:** angle brackets in skill descriptions (the Claude app rejected
+  them); a missing dividend warning for index symbols.
 
-## Not verified (I can't from here; you'll see these on your first run)
+## Not verified
 
-- **The claude.ai upload and a real chat run.** The paths for uploads and downloads in
-  Claude's sandbox aren't documented, so the skill finds them when it runs. It also isn't
-  documented whether the sandbox keeps files between turns; the skill shows the confirmed
-  rules in chat so they can be restored.
-- **The plugin install** (`/plugin marketplace add` → `/plugin install`). The layout
-  follows the docs (repo root as plugin, `"source": "./"`), but `claude plugin validate`
-  could not be run on this machine.
-- **The skills on a real paper and on real downloaded price files.** That's your test
-  plan.
+- **The Claude Code plugin install** (`/plugin marketplace add` → `/plugin install`). It
+  uses the same repository and skills that installed and ran in the Claude app, but the
+  Claude Code side hasn't been run, and `claude plugin validate` isn't available on this
+  machine.
+- **The zip route in the Claude app** (Plugins > Add > Upload plugin). The marketplace
+  route above is the one that was tested.
+- **Papers other than Brock et al.**, and the many-stock families on real stock data. The
+  engine is tested on synthetic panels, but real many-stock data hasn't been run through
+  the Claude app.
 
-## Before you publish
+## Done
 
-1. Put your name in [LICENSE](LICENSE) (replace `[YOUR NAME HERE]`), and optionally
-   `owner.name` in `.claude-plugin/marketplace.json`.
-2. Run `python3 tools/build_skills.py`, because LICENSE is bundled into the zip. Then run
-   the tests.
-3. Push to GitHub. That's your step; nothing has been pushed.
-4. Try both installs once, using the README steps exactly as a stranger would. If you have
-   the `claude` CLI, run `claude plugin validate .`.
+- Name in LICENSE and plugin files (Bertan Berker).
+- Published on GitHub: `MozartofCode/backtest-the-paper`.
+- Demo GIFs and the frame-by-frame walkthrough in `docs/`.
 
 Education only, not financial advice.

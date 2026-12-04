@@ -40,6 +40,10 @@ Assumptions the engine makes for every strategy:
   Real brokers charge more and pay less.
 - If losses use up all the capital, the strategy stops; there are no margin calls before
   that.
+- Positions drift between trades. The leverage cap applies when a trade is placed, so a
+  losing short (or a winning leveraged long) can grow beyond the cap until the next trade.
+  `max_gross_exposure` in results.json shows how far it went. In the walkthrough, a
+  1x-capped short reached 1.41x in November 2008.
 - A stock that stops trading (delisted) is sold at its last known price. Real delisting
   returns are often much worse, so results for many-stock strategies can be too
   optimistic.
