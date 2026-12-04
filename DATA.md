@@ -124,7 +124,10 @@ python3 paper_checker.py fetch-data --symbols ^DJI,SPY --start 1990-01-01 --end 
   break when Yahoo changes its site.
 - **Personal use only.** Yahoo's terms don't allow sharing the downloaded data, so keep
   the files to yourself (`data/` is git-ignored).
-- Prices are adjusted for splits and dividends. Weekly and monthly bars are dated at the
+- Stock and fund prices are adjusted for splits and dividends. **Index symbols** (those
+  starting with `^`, such as `^DJI`) are price indexes with **no dividends**, which makes
+  timing rules look better against buy-and-hold; reports say so.
+- Prices are otherwise adjusted for splits. Weekly and monthly bars are dated at the
   end of their period. A `prices.csv.source.json` file records what was downloaded and
   when, and every report says the data came from Yahoo.
 - **Check the history length.** For example, Yahoo's Dow Jones index (`^DJI`) starts in

@@ -32,7 +32,8 @@ SOURCE_TAG = "YAHOO_FINANCE"
 NOTICE = (
     "Downloading from Yahoo Finance with yfinance (unofficial, not endorsed by Yahoo). "
     "For personal research only; don't share the downloaded files. History may be shorter "
-    "than the paper's sample, and Yahoo has no delisted stocks (survivorship bias)."
+    "than the paper's sample, and Yahoo has no delisted stocks (survivorship bias). Index "
+    "symbols such as ^DJI are price indexes: they include no dividends."
 )
 INTERVALS = {"daily": "1d", "weekly": "1wk", "monthly": "1mo"}
 
@@ -103,7 +104,8 @@ def write(path: str, series: Dict[str, list], meta: dict) -> dict:
         "adjusted_for_splits_and_dividends": True,
         "dates": "weekly bars dated Friday, monthly bars dated the last day of the month",
         "symbols": {
-            sym: ({"rows": len(rows), "first": rows[0][0].isoformat(), "last": rows[-1][0].isoformat()}
+            sym: ({"rows": len(rows), "first": rows[0][0].isoformat(), "last": rows[-1][0].isoformat(),
+                   **({"note": "price index: no dividends included"} if sym.startswith("^") else {})}
                   if rows else {"rows": 0, "note": "no data returned (check the ticker)"})
             for sym, rows in series.items()
         },

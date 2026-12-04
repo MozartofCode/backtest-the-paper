@@ -357,7 +357,10 @@ def load_prices(paths: List[str], date_order: Optional[str] = None) -> PriceData
         if "YAHOO_FINANCE" in info.get("source_tags", []):
             warnings.append(f"{info['path']}: downloaded from Yahoo Finance with yfinance (unofficial; "
                             "personal use only). Yahoo history can be shorter than a paper's sample, "
-                            "and Yahoo has no delisted stocks (survivorship bias)")
+                            "and Yahoo has no delisted stocks (survivorship bias)"
+                            + ("; index symbols (" + ", ".join(s for s in info["symbols"] if s.startswith("^"))
+                               + ") are price indexes with no dividends, which flatters timing rules "
+                               "against buy-and-hold" if any(s.startswith("^") for s in info["symbols"]) else ""))
         if syn:
             pass  # generated data: adjustment does not apply
         elif info["adjusted"] is False:

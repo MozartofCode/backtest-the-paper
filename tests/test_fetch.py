@@ -87,6 +87,8 @@ class FetchData(unittest.TestCase):
         self.assertFalse(data.synthetic)
         self.assertTrue(any("Yahoo Finance" in w for w in data.warnings))
         self.assertTrue(data.files[0]["adjusted"])                     # read as adjusted close
+        self.assertTrue(any("no dividends" in w for w in data.warnings))  # ^DJI is a price index
+        self.assertIn("no dividends", meta_note := json.load(open(out + ".source.json"))["symbols"]["^DJI"]["note"])
         self.assertFalse(any("may not be adjusted" in w for w in data.warnings))
         with open(out + ".source.json") as f:
             meta = json.load(f)
