@@ -119,12 +119,26 @@ class EndToEnd(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_pipeline(self):
-        code, _, err = quiet(["run", "--strategy", self.strategy, "--data", self.data,
-                              "--out", self.results])
+        code, out, err = quiet(["run", "--strategy", self.strategy, "--data", self.data,
+                                "--out", self.results])
         self.assertEqual(code, 0, err)
-        code, _, err = quiet(["stress", "--strategy", self.strategy, "--data", self.data,
-                              "--results", self.results, "--out", self.stress])
+        self.run_out = out
+        code, out, err = quiet(["stress", "--strategy", self.strategy, "--data", self.data,
+                                "--results", self.results, "--out", self.stress])
         self.assertEqual(code, 0, err)
+        self.stress_out = out
+
+    def test_printed_summaries_are_short_and_plain(self):
+        """Skills never open results.json/stress.json, so the printed lines must carry the gist."""
+        self.run_pipeline()
+        self.assertIn("$1 became $", self.run_out)
+        self.assertIn("worst fall", self.run_out)
+        self.assertNotRegex(self.run_out, r"\d\.\d{5,}")  # no raw floats
+        self.assertLess(len(self.run_out), 600)
+        self.assertRegex(self.stress_out, r"\d+ of \d+ counted variations cleared the hurdle")
+        code, out, _ = quiet(["tables", "--strategy", self.strategy, "--results", self.results,
+                              "--stress", self.stress])
+        self.assertIn("**In short:** Over ", out)
 
     def test_pipeline_labels_and_logs(self):
         self.run_pipeline()

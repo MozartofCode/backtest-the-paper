@@ -8,84 +8,70 @@ allowed-tools: Read Bash(python3 *paper_checker.py* tables *) Bash(python3 *pape
 # report-card
 
 **Input:** {{INPUT}}: the paper name.
-**Reads (whichever exist):** `{{RESULTS}}/<paper-name>/strategy.json`, `extraction_notes.md`,
-`feasibility.md`, `results.json`, `stress.json`
-**Writes:** `{{RESULTS}}/<paper-name>/report.md`
-**Never modifies** any other file.
+**Reads:** `strategy.json`, `feasibility.md` and the `tables` output. Don't open
+`results.json` or `stress.json`; they are large and `tables` has every number needed.
+**Writes:** `{{RESULTS}}/<paper-name>/report.md`. **Never modifies** any other file.
 
 {{LOCATE}}
 ## Hard rules
 
-- **Numbers only from the engine.** Get them with:
+- **Numbers only from the engine:**
 
   ```
   {{PC}} tables --strategy {{RESULTS}}/<paper-name>/strategy.json --results {{RESULTS}}/<paper-name>/results.json --stress {{RESULTS}}/<paper-name>/stress.json
   ```
 
-  Paste the output into the report unchanged. Any number in your prose must appear,
-  character for character, in that output or in the JSON files. Do not compute,
-  convert or round numbers yourself.
-- **The verdict comes from the engine** (last lines of the tables output, or
-  `{{PC}} verdict --results ... --stress ...`). Do not override it. You may explain it
-  and add context.
-- If `results.json` does not exist (NOT TESTABLE), run `{{PC}} verdict` (no arguments).
-  The verdict is **could not test**; explain why from `feasibility.md`.
-- **No buy or sell suggestions.** Do not say anyone should or should not use the
-  strategy, or recommend any asset. Describe what the test found.
-- If the data is SYNTHETIC, say so at the very top and in the verdict: the result says
-  nothing about real markets.
-- Include the line **"Education only, not financial advice."** near the top and at the end.
+  Paste its tables unchanged. Every number in your own sentences must appear exactly in
+  that output. No computing, converting or rounding.
+- **The verdict is the engine's** (end of the `tables` output). Explain it; never change
+  it. No `results.json` (NOT TESTABLE)? Run `{{PC}} verdict`; the verdict is **could not
+  test**, explained from `feasibility.md`.
+- **No buy or sell suggestions.** Describe what the test found, nothing more.
+- SYNTHETIC data: say so at the very top and in the verdict.
 
-## Report structure (`report.md`)
+## `report.md`
+
+Write for someone who has never traded: short sentences, everyday words, each term
+explained in a few words the first time (`{{ROOT}}/LEARN.md` has wording, if needed). The
+whole report should take about two minutes to read.
 
 ```
-# Report card: <paper title>
+# Did it hold up? <paper title>
 
 Education only, not financial advice.
 [SYNTHETIC banner if applicable]
 
 ## Verdict: <held up | mixed | did not hold up | could not test>
-<2-4 sentences in plain English: what the verdict means here, and the engine's reason.>
+<The engine's "In short" sentence.> <One or two sentences: what the verdict means here.>
 
 ## What was tested
-<The confirmed rules in plain English, each with its page reference from strategy.json.
-Test window, assets/symbols, benchmark, costs, cash rate.>
+<3-6 bullets: the rules in plain words with page numbers, the period, the assets, the
+benchmark, costs.>
 
-## How this test differs from the paper
-<Every value with source "assumption" (who chose it and why), every proxy symbol, any
-period difference (requested vs actual), unsupported parts, and engine simplifications:
-fills at the next day's close, closing prices only, no taxes, no dividends unless the
-CSV prices are adjusted, holdings drift between trades. For short or leveraged
-strategies: borrow fee and leverage cap used, borrowing at the cash rate. For many-stock
-strategies: delisted stocks sold at their last price, and possible survivorship bias.>
-
-## Results against buy-and-hold
-<pasted main table, then 3-5 plain sentences explaining what each row shows here. If the
-hurdle is "zero" (market-neutral long-short), explain that the question is whether the
-long-minus-short return is reliably above zero, and what the t-statistic means.>
-
-## Worst fall
-<Explain the max drawdown row in words: how far it fell, from when to when, whether and
-when it recovered, compared with the benchmark. Use only numbers and dates from the table.>
+## Results
+<Main table, then 2-3 sentences: who ended with more money, which was bumpier, how bad
+the worst fall was and whether it recovered. If the hurdle is "zero", say in one
+sentence that the question is whether the long-minus-short return was reliably above
+zero.>
 
 ## Stress test
-<pasted stress table, then plain-English summary per category. Explain the "retail"
-rows (long-only, no leverage) separately: they show what an ordinary investor could do,
-and they are not counted in the verdict.>
+<Stress table, then 2-3 sentences: which kinds of change it survived and which broke it.
+One sentence on the "retail" rows if present (what an ordinary investor could do; not
+counted).>
 
-## Limits of this test
-<Data source and quality, survivorship bias if the universe was chosen with hindsight,
-look-ahead protections, short samples, one historical path, overfitting risk, anything
-skipped.>
+## Things to keep in mind
+<4-7 short bullets, most important first: every choice that came from the user rather
+than the paper, proxy symbols, a shorter period than the paper's, data limits (no
+dividends, missing failed companies), and that the engine trades at the next day's close
+with no taxes. Short or leveraged strategies: the borrow fee and leverage cap used.>
 
 ## How the verdict was decided
-<Paste the engine's rules line.>
+<The engine's rules line, pasted.>
 
 Education only, not financial advice.
 ```
 
-Write for a beginner: short sentences, explain each term the first time (the
-explanations in `{{ROOT}}/LEARN.md` can help). Be honest about uncertainty; "we could not
-tell" is a valid finding.
+Say "we could not tell" when that's the honest answer. Then tell the user the verdict
+and the "In short" sentence, and where the report is.
 
-If `python3` is not found (common on Windows), use `python` or `py -3` in its place.
+If `python3` is not found, use `python` or `py -3`.

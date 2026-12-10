@@ -269,7 +269,7 @@ needed: [{'symbol': '^DJI', 'available': True, 'first': '1992-01-02', 'last': '2
 problems: []
 ```
 
-**`run`**: the backtest (writes `results.json`).
+**`run`**: the backtest (writes `results.json`). Recorded with an earlier version; `run` and `stress` now print a short plain-English summary instead ("$1 became ... worst fall ..."), and the report uses a shorter layout.
 ```
 [USER-SUPPLIED] wrote trb_r.json: strategy CAGR -0.0191, Sharpe -0.1411; benchmark CAGR 0.0831, Sharpe 0.5420
 ```

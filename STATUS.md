@@ -29,7 +29,7 @@
 - **README** explains which papers can be tested, the five steps, and how to install and
   use them in the Claude app and in Claude Code. It covers running all steps at once or
   one at a time.
-- **82 tests pass**, also from a fresh clone, with no data or papers present:
+- **86 tests pass**, also from a fresh clone, with no data or papers present:
   `python3 -m unittest discover -s tests -t .`
 - No personal information in the repository or the zip. Data, papers and secrets are
   git-ignored.

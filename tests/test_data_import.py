@@ -269,6 +269,20 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("differ", err)
 
+    def test_long_symbol_lists_are_cut(self):
+        """A 500-stock file must not flood the chat: printed lists stop at 30."""
+        with tempfile.TemporaryDirectory() as t:
+            syms = ",".join(f"S{i:03d}" for i in range(45))
+            data = os.path.join(t, "SYNTHETIC_many.csv")
+            quiet(["synth", "--out", data, "--symbols", syms, "--start", "2019-01-01",
+                   "--end", "2019-03-31"])
+            code, out, _ = quiet(["inspect-data", "--data", data])
+            rep = json.loads(out)
+            self.assertEqual(rep["symbol_count"], 45)
+            self.assertEqual(len(rep["symbols"]), 30)
+            self.assertEqual(rep["symbols_not_shown"], 15)
+            self.assertEqual(rep["files"][0]["symbols"][-1], "... and 15 more")
+
 
 if __name__ == "__main__":
     unittest.main()

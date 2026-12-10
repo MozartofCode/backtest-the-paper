@@ -8,33 +8,26 @@ allowed-tools: Read Bash(python3 *paper_checker.py* run *)
 # run-backtest
 
 **Input:** {{INPUT}}: the paper name and the CSV file(s) used in check-feasibility.
-**Reads:** `{{RESULTS}}/<paper-name>/strategy.json`, `{{RESULTS}}/<paper-name>/feasibility.md`
-**Writes:** `{{RESULTS}}/<paper-name>/results.json`
-**Never modifies** `strategy.json`.
+**Writes:** `{{RESULTS}}/<paper-name>/results.json`. **Never modifies** `strategy.json`.
 
 {{LOCATE}}
 ## Steps
 
-1. Read `feasibility.md`. If it says `NOT TESTABLE`, stop and say so.
-2. Run:
+1. If `feasibility.md` says `NOT TESTABLE`, stop and say so.
+2. Run, with exactly the "Data options" from `feasibility.md`:
 
    ```
    {{PC}} run --strategy {{RESULTS}}/<paper-name>/strategy.json --data <csv> [--data <csv> ...] [--dates mdy|dmy] [--cash-rate-file <rates.csv> [--cash-rate-decimal]] --out {{RESULTS}}/<paper-name>/results.json
    ```
 
-   - Use exactly the data options listed under "Data options" in `feasibility.md`.
-   - Do not pass `--allow-unconfirmed` for a real paper. It exists only for the demo files
-     in `{{ROOT}}/examples/` and the tests.
-   - Do not pass `--start`/`--end` unless the user chose a different test window *before*
-     this run, and record that choice in your summary.
-3. If the engine prints `ERROR`, show the message to the user word for word and stop. Do
-   not edit the strategy to get around it.
-4. Summarise for the user in two or three sentences, copying numbers exactly from the
-   engine's printed line or from `results.json` (`strategy` and
-   `benchmark_buy_and_hold` blocks). Never compute, round differently, or estimate numbers
-   yourself. If `data_label` is `SYNTHETIC`, say so first. Mention every entry in
-   `warnings`.
-5. Do not interpret the result as good or bad yet; that is report-card's job after the
-   stress test. Do not suggest changing parameters to improve the result.
+   Never pass `--allow-unconfirmed` for a real paper (demo and tests only). Pass
+   `--start`/`--end` only if the user chose a different window before this run.
+3. On `ERROR`, show the message word for word and stop. Don't edit the strategy to get
+   around it.
+4. The command prints a plain summary. Pass it on in one or two sentences, numbers
+   copied exactly, plus any warning. Say SYNTHETIC first if the data is synthetic.
+   **Don't open `results.json`**: it is large and holds every daily value; the summary
+   and `tables` have everything you need.
+5. Don't judge the result yet, and don't suggest other settings.
 
-If `python3` is not found (common on Windows), use `python` or `py -3` in its place.
+If `python3` is not found, use `python` or `py -3`.

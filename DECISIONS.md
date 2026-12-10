@@ -196,3 +196,11 @@ Each entry: what I chose, and why. Change any of them if you disagree.
 56. **Leverage cap applies at trade time** (unchanged behaviour, now documented): positions
     drift between trades, so exposure can exceed the cap until the next trade. Modelling
     margin calls was left out to keep the engine simple and transparent.
+
+## Leaner skills (9 December 2026)
+57. **Skills never open `results.json` or `stress.json`** (a daily equity curve makes them
+    hundreds of KB). `run` and `stress` print a short plain summary, `tables` starts with an
+    "In short" sentence, and printed symbol lists stop at 30. Skill text was cut by about a
+    third, extraction reads only the relevant part of STRATEGIES.md, and the report is
+    shorter, written for someone who has never traded.
+

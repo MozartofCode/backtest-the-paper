@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from .verdict import decide
+from .verdict import COUNTED, decide
 
 
 def pct(x, digits=1) -> str:
@@ -57,12 +57,50 @@ def source_lines(results: dict) -> list:
     return []
 
 
+def bench_name(results: dict) -> str:
+    b = results.get("benchmark")
+    return "an equal-weight mix of all the stocks" if b == "equal_weight_universe" else f"buy-and-hold {b}"
+
+
+def in_short(results: dict) -> str:
+    """One plain-English sentence pair for beginners; numbers formatted like the tables."""
+    s, b = results["strategy"], results["benchmark_buy_and_hold"]
+    return (f"Over {num(s['years'], 1)} years, $1 became ${num(s['final_value_of_1'])} with the "
+            f"strategy and ${num(b['final_value_of_1'])} with {bench_name(results)}. The strategy's "
+            f"worst fall was {pct(s['max_drawdown'])} (benchmark: {pct(b['max_drawdown'])}).")
+
+
+def run_summary(results: dict) -> str:
+    """What `run` prints, so nobody has to open the (large) results.json."""
+    s, b = results["strategy"], results["benchmark_buy_and_hold"]
+    lines = [in_short(results),
+             f"Sharpe ratio {num(s['sharpe'])} vs {num(b['sharpe'])}; "
+             f"{s['number_of_trades']} trades."]
+    lines += [f"Warning: {w}" for w in results.get("warnings", [])]
+    return "\n".join(lines)
+
+
+def stress_summary(stress: dict) -> str:
+    """What `stress` prints: counts and skips, without the full log."""
+    vs = stress["variations"]
+    ran = [v for v in vs if v["status"] == "ran"]
+    counted = [v for v in ran if v["category"] in COUNTED]
+    wins = sum(1 for v in counted if v.get("beats_hurdle", v.get("beats_benchmark_sharpe")))
+    lines = [f"{len(vs)} variations logged, {len(ran)} ran. "
+             f"{wins} of {len(counted)} counted variations cleared the hurdle."]
+    lines += [f"Skipped: {v['description']} ({v.get('reason', v['status'])})"
+              for v in vs if v["status"] != "ran"]
+    return "\n".join(lines)
+
+
 def render(results: dict, stress: Optional[dict]) -> str:
     s, b = results["strategy"], results["benchmark_buy_and_hold"]
     out = []
     if results.get("data_label") == "SYNTHETIC":
         out += ["> **" + results.get("warning", "SYNTHETIC DATA") + "**", ""]
     out += [
+        f"**In short:** {in_short(results)}",
+        "",
         f"**Test window:** {results['actual_period']['start']} to {results['actual_period']['end']} "
         f"({num(s['years'], 1)} years). Requested: {results['requested_period']['start']} to "
         f"{results['requested_period']['end']}.",

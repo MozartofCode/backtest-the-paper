@@ -35,7 +35,7 @@ from .strategy import (StrategyError, check_runnable, file_sha256, find_unspecif
                        load_strategy, runnable_errors, schema_errors)
 from .stress import run_stress
 from .synth import generate, write_csv
-from .tables import render
+from .tables import render, run_summary, stress_summary
 from .verdict import decide
 
 
@@ -70,16 +70,37 @@ def _load_inputs(a):
     return data, rates
 
 
+LIST_LIMIT = 30  # longer symbol lists are cut in printed output, to keep it short
+
+
+def _short(xs: list) -> list:
+    xs = list(xs)
+    return xs if len(xs) <= LIST_LIMIT else xs[:LIST_LIMIT] + [f"... and {len(xs) - LIST_LIMIT} more"]
+
+
+def _brief_files(files: list) -> list:
+    return [{k: (_short(v) if k == "symbols" else v) for k, v in f.items() if k != "sha256"}
+            for f in files]
+
+
+def _print_report(report: dict) -> None:
+    print(json.dumps(report, indent=1))
+
+
 def cmd_inspect_data(a) -> int:
     data, rates = _load_inputs(a)
+    syms = data.symbols()
     report = {
         "data_label": "SYNTHETIC" if data.synthetic else "USER-SUPPLIED",
-        "files": data.files,
-        "symbols": [data.coverage(s) for s in data.symbols()],
+        "files": _brief_files(data.files),
+        "symbol_count": len(syms),
+        "symbols": [data.coverage(s) for s in syms[:LIST_LIMIT]],
         "warnings": data.warnings,
         "cash_rate_file": rates.info if rates else None,
     }
-    print(json.dumps(report, indent=2))
+    if len(syms) > LIST_LIMIT:
+        report["symbols_not_shown"] = len(syms) - LIST_LIMIT
+    _print_report(report)
     return 0
 
 
@@ -128,11 +149,11 @@ def cmd_check_data(a) -> int:
     start, end = s.doc["period"]["start"]["value"], s.doc["period"]["end"]["value"]
     report = {
         "data_label": "SYNTHETIC" if data.synthetic else "USER-SUPPLIED",
-        "files": data.files,
+        "files": _brief_files(data.files),
         "warnings": data.warnings,
         "cash_rate_file": rates.info if rates else None,
-        "symbols_in_data": data.symbols(),
-        "needed": [data.coverage(x) for x in list(dict.fromkeys(syms))[:50]],
+        "symbols_in_data": _short(data.symbols()),
+        "needed": [data.coverage(x) for x in list(dict.fromkeys(syms))[:LIST_LIMIT]],
         "needed_count": len(set(syms)),
         "paper_period": {"start": start, "end": end},
     }
@@ -168,7 +189,7 @@ def cmd_check_data(a) -> int:
     if rates and start != "unspecified" and dt.date.fromisoformat(rates.info["first"]) > _parse(start):
         problems.append(f"cash-rate file starts {rates.info['first']}, after the paper start {start}")
     report["problems"] = problems
-    print(json.dumps(report, indent=2))
+    _print_report(report)
     return 0
 
 
@@ -192,9 +213,8 @@ def cmd_run(a) -> int:
     if not s.confirmed:
         res["warnings"].insert(0, "run with --allow-unconfirmed: rules were NOT confirmed by a user")
     _write_json(a.out, res)
-    m, b = res["strategy"], res["benchmark_buy_and_hold"]
-    print(f"[{res['data_label']}] wrote {a.out}: strategy CAGR {m['cagr']}, Sharpe {m['sharpe']}; "
-          f"benchmark CAGR {b['cagr']}, Sharpe {b['sharpe']}")
+    print(f"[{res['data_label']}] wrote {a.out}")
+    print(run_summary(res))
     return 0
 
 
@@ -207,8 +227,8 @@ def cmd_stress(a) -> int:
     _check_same_inputs(results, data, rates)
     out = run_stress(s, data, results, cash_rates=rates)
     _write_json(a.out, out)
-    ran = sum(1 for v in out["variations"] if v["status"] == "ran")
-    print(f"[{out['data_label']}] wrote {a.out}: {len(out['variations'])} variations logged, {ran} ran")
+    print(f"[{out['data_label']}] wrote {a.out}")
+    print(stress_summary(out))
     return 0
 
 
