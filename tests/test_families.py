@@ -254,6 +254,47 @@ class Pairs(unittest.TestCase):
         self.assertAlmostEqual(equity(r)[7], expected, places=7)
 
 
+class PortfolioSpread(unittest.TestCase):
+    """Long one ready-made portfolio, short another, re-set to fixed weights each month."""
+    SPREAD = {"long": ["HI"], "short": ["LO"]}
+    CONS = {"max_gross_leverage": 2, "borrow_fee_bps_annual": 0}
+
+    def test_long_short_rebalances_the_drift(self):
+        # bar 1 fill: +1 HI, -1 LO. bar 2: HI +10%, LO -10% -> +20%.
+        # the drift (HI 1.1/1.2, LO -0.9/1.2) is traded back to +1/-1 at the bar-2 close (bar-1 order),
+        # so bar 3 (HI 0%, LO +10%) earns -1 * 10% = -10%
+        data = monthly({"HI": [100, 100, 110, 110, 110], "LO": [100, 100, 90, 99, 99]})
+        doc = make_doc("portfolio_spread", universe=["HI", "LO"], benchmark="HI", rebalance="monthly",
+                       params=self.SPREAD, constraints=self.CONS)
+        r = run_backtest(strategy_from(doc), data)
+        self.assertAlmostEqual(equity(r)[2], 1.2, places=9)
+        self.assertAlmostEqual(equity(r)[3], 1.2 * 0.9, places=9)
+        self.assertEqual(r["hurdle"], "zero")
+        # traded back even though the target did not change
+        day2 = r["equity_curve"]["rows"][2][0]
+        refill = [(t["symbol"], t["to_weight"]) for t in r["trades"] if t["fill_date"] == day2]
+        self.assertEqual(sorted(refill), [("HI", 1.0), ("LO", -1.0)])
+
+    def test_long_only_leg_uses_benchmark_hurdle(self):
+        data = monthly({"HI": [100, 100, 110, 121], "LO": [100, 100, 90, 81]})
+        doc = make_doc("portfolio_spread", universe=["HI", "LO"], benchmark="LO", rebalance="monthly",
+                       params={"long": ["HI"]})
+        r = run_backtest(strategy_from(doc), data)
+        self.assertAlmostEqual(equity(r)[-1], 1.21, places=9)
+        self.assertEqual(r["hurdle"], "benchmark")
+
+    def test_validation(self):
+        def errs(params, cons=None, universe=("HI", "LO")):
+            return runnable_errors(make_doc("portfolio_spread", universe=universe, benchmark="HI",
+                                            rebalance="monthly", params=params, constraints=cons))
+        self.assertEqual(errs(self.SPREAD, self.CONS), [])
+        self.assertTrue(any("must be in the universe" in e for e in errs({"long": ["ZZ"]})))
+        self.assertTrue(any("both legs" in e for e in errs({"long": ["HI"], "short": ["HI"]}, self.CONS)))
+        self.assertTrue(any("borrow_fee" in e for e in errs(self.SPREAD, {"max_gross_leverage": 2})))
+        self.assertTrue(any("max_gross_leverage" in e for e in errs(self.SPREAD, {"borrow_fee_bps_annual": 0})))
+        self.assertTrue(any("list of symbols" in e for e in errs({"long": "HI"})))
+
+
 class Verdicts(unittest.TestCase):
     def test_zero_hurdle(self):
         base = {"hurdle": "zero", "strategy": {"sharpe": 0.6, "t_stat_mean_excess_return": 2.5},

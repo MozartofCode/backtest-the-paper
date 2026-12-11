@@ -204,3 +204,14 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     third, extraction reads only the relevant part of STRATEGIES.md, and the report is
     shorter, written for someone who has never traded.
 
+## Ready-made portfolios (10 December 2026)
+58. **New type `portfolio_spread`** for papers that rank individual stocks when only
+    portfolios already sorted on the same signal are available (French deciles). Each leg is
+    $1 per $1 of capital, split equally; the target is re-set on every rebalance bar, so the
+    drift is traded back (unlike other families, which trade only when the target changes).
+    With a short leg it is market neutral: zero hurdle, borrow fee and leverage cap required.
+    Covered by hand-computed tests and the scrambled-future look-ahead test.
+59. **`tools/french_to_prices.py` can pick a table by title and write each column as its own
+    symbol**, so a deciles file becomes ten price indexes. A missing value (-99.99) stops it
+    rather than being filled in.
+

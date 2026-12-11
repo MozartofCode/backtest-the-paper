@@ -38,8 +38,24 @@ a university. If you have such access, papers 5–10 can be tested on it instead
 ## Engine note
 
 Papers 5, 7, 8 and 9 on portfolio data are not "rank individual stocks" strategies any
-more. They become "long the top portfolio, short the bottom one", which the current
-`cross_sectional` family doesn't express. That needs one new engine type (fixed
-long-short portfolio weights, rebalanced monthly), added with its own tests when those
-papers are reached. French files give returns, which the loader would turn into price
-indexes (cumulative growth of $1); that is a change of format, not new data.
+more. They become "long the top portfolio, short the bottom one": engine type
+`portfolio_spread` (DECISIONS.md #58). French files give returns, which
+`tools/french_to_prices.py` turns into price indexes (cumulative growth of $1); that is a
+change of format, not new data.
+
+## Derived files (format change only, made 2026-12-10)
+
+All value-weighted, monthly, from the files in `data/french/`; not committed.
+
+| File | From | Symbols | Period |
+|---|---|---|---|
+| `data/french/derived/mom_12_2_vw_monthly.csv` | 10_Portfolios_Prior_12_2 | `MOM_Lo_PRIOR` … `MOM_Hi_PRIOR` | 1927-01 to 2026-10 |
+| `data/french/derived/rev_1_0_vw_monthly.csv` | 10_Portfolios_Prior_1_0 | `REV_Lo_PRIOR` … `REV_Hi_PRIOR` | 1926-02 to 2026-10 |
+| `data/french/derived/ltr_60_13_vw_monthly.csv` | 10_Portfolios_Prior_60_13 | `LTR_Lo_PRIOR` … `LTR_Hi_PRIOR` | 1931-01 to 2026-10 |
+| `data/french/derived/resvar_vw_monthly.csv` | Portfolios_Formed_on_RESVAR (deciles) | `RESVAR_Lo_10` … `RESVAR_Hi_10` | 1963-07 to 2026-10 |
+| `data/french/derived/ff_mkt_monthly.csv`, `ff_rf_monthly.csv` | F-F_Research_Data_Factors (monthly) | `FF_MKT`; cash rate | 1926-07 to 2026-10 |
+| `data/french/derived/ff_mkt_daily.csv`, `ff_rf_daily.csv` | F-F_Research_Data_Factors_daily | `FF_MKT`; cash rate | 1926-07-01 to 2026-10-30 |
+
+Only the value-weighted tables were converted so far. The same files also hold
+equal-weighted tables, which some papers used. PREREGISTRATION.md does not fix which one to
+use: that is chosen and confirmed at each paper's extraction, before any backtest.

@@ -78,6 +78,7 @@
             "volatility_managed",
             "cross_sectional",
             "pairs",
+            "portfolio_spread",
             "unsupported",
             "unspecified"
           ]

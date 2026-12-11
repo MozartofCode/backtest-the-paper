@@ -37,5 +37,26 @@ class FrenchTool(unittest.TestCase):
             self.assertAlmostEqual((1 + rate) ** (1 / 252) - 1, 0.0001)  # engine recovers the daily rate
 
 
+    def test_named_table_each_column_and_missing_values(self):
+        sample = ("Made-up numbers.\n\n  Value Weight Returns -- Monthly\n,Lo PRIOR,Hi PRIOR\n"
+                  "192701,   1.00,   2.00\n192702,  -1.00,   3.00\n\n"
+                  "  Equal Weighted Returns -- Monthly\n,Lo PRIOR,Hi PRIOR\n"
+                  "192701,  50.00,  50.00\n192702, -99.99,  50.00\n")
+        with tempfile.TemporaryDirectory() as t:
+            src, out = os.path.join(t, "d.csv"), os.path.join(t, "p.csv")
+            with open(src, "w") as f:
+                f.write(sample)
+            self.assertEqual(french_to_prices.main([src, "--table", "Value Weight Returns", "--each",
+                                                    "Lo PRIOR,Hi PRIOR", "--symbol", "MOM_", "--out", out]), 0)
+            rows = [(r["date"], r["symbol"], float(r["adj_close"])) for r in csv.DictReader(open(out))]
+            self.assertEqual([r[:2] for r in rows], [("1927-01-31", "MOM_Lo_PRIOR"), ("1927-02-28", "MOM_Lo_PRIOR"),
+                                                     ("1927-01-31", "MOM_Hi_PRIOR"), ("1927-02-28", "MOM_Hi_PRIOR")])
+            self.assertAlmostEqual(rows[1][2], 1.01 * 0.99)
+            self.assertAlmostEqual(rows[3][2], 1.02 * 1.03)
+            with self.assertRaisesRegex(SystemExit, "missing value"):
+                french_to_prices.main([src, "--table", "Equal Weighted", "--each", "Lo PRIOR",
+                                       "--symbol", "X_", "--out", out])
+
+
 if __name__ == "__main__":
     unittest.main()

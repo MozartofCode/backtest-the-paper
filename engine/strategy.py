@@ -28,7 +28,7 @@ WINDOW_PARAMS = ("fast_window", "slow_window", "lookback_days", "skip_days", "wi
                  "hold_period", "vol_window", "vol_com", "holding_period",
                  "formation_period", "trading_period")
 
-INT, NUM, BOOL = "int", "number", "bool"
+INT, NUM, BOOL, SYMBOLS = "int", "number", "bool", "symbols"
 
 # type -> {"required": {name: kind}, "optional": {name: (kind, default)}}
 # kind: INT, NUM, BOOL or a tuple of allowed text values.
@@ -62,6 +62,10 @@ PARAM_SPECS: Dict[str, dict] = {
                      "select": ("fraction", "count"), "select_value": NUM, "holding_period": INT},
         "optional": {"skip_days": (INT, 0), "position_mode": (POSITION_MODES, "long_short"),
                      "weighting": (("equal", "value"), "equal"), "overlap": (BOOL, False)},
+    },
+    "portfolio_spread": {
+        "required": {"long": SYMBOLS},
+        "optional": {"short": (SYMBOLS, None)},
     },
     "pairs": {
         "required": {"formation_period": INT, "trading_period": INT, "n_pairs": INT,
@@ -117,6 +121,8 @@ def find_unspecified(doc: dict) -> List[str]:
 def uses_shorts(stype: str, params: dict) -> bool:
     if stype == "pairs":
         return True
+    if stype == "portfolio_spread":
+        return bool(params.get("short"))
     if stype in ("ma_crossover", "breakout", "time_series_momentum", "cross_sectional"):
         default = PARAM_SPECS[stype]["optional"]["position_mode"][1]
         return params.get("position_mode", default) == "long_short"
@@ -129,12 +135,12 @@ def may_lever(stype: str, params: dict) -> bool:
         return True
     if stype == "time_series_momentum" and params.get("vol_target_annual") is not None:
         return True
-    return stype == "cross_sectional" and uses_shorts(stype, params)
+    return stype in ("cross_sectional", "portfolio_spread") and uses_shorts(stype, params)
 
 
 def default_max_gross(stype: str, params: dict) -> float:
     """$1 long + $1 short per $1 of capital for market-neutral long-short books."""
-    if stype == "pairs" or (stype == "cross_sectional" and uses_shorts(stype, params)):
+    if stype == "pairs" or (stype in ("cross_sectional", "portfolio_spread") and uses_shorts(stype, params)):
         return 2.0
     return 1.0
 
@@ -194,7 +200,7 @@ class Strategy:
     @property
     def market_neutral(self) -> bool:
         """Long-short books judged against zero rather than buy-and-hold."""
-        return self.type == "pairs" or (self.type == "cross_sectional" and self.shorts)
+        return self.type == "pairs" or (self.type in ("cross_sectional", "portfolio_spread") and self.shorts)
 
     def constraint(self, key: str):
         c = self.doc.get("constraints", {})
@@ -250,6 +256,8 @@ def _check_kind(key: str, v, kind) -> Optional[str]:
         return f"parameters.{key} must be a number, got {v!r}"
     if kind == BOOL and not isinstance(v, bool):
         return f"parameters.{key} must be true or false, got {v!r}"
+    if kind == SYMBOLS and not (isinstance(v, list) and v and all(isinstance(x, str) and x for x in v)):
+        return f"parameters.{key} must be a non-empty list of symbols, got {v!r}"
     if isinstance(kind, tuple) and v not in kind:
         return f"parameters.{key} must be one of {list(kind)}, got {v!r}"
     return None
@@ -327,6 +335,12 @@ def runnable_errors(doc: dict) -> List[str]:
         else:
             need(float(p["select_value"]).is_integer() and p["select_value"] >= 1,
                  "select_value as a count must be a whole number >= 1")
+    if stype == "portfolio_spread":
+        need(n_universe is not None, "portfolio_spread needs an explicit list of symbols")
+        legs = list(p["long"]) + list(p["short"] or [])
+        if n_universe is not None:
+            need(all(s in universe for s in legs), "every long and short symbol must be in the universe")
+        need(len(set(legs)) == len(legs), "a symbol cannot be in both legs, or twice in one leg")
     if stype == "pairs":
         need(p["formation_period"] >= 5 and p["trading_period"] >= 1, "formation_period >= 5 and trading_period >= 1")
         need(p["n_pairs"] >= 1, "n_pairs must be >= 1")

@@ -153,6 +153,8 @@ FAMILIES = {
                                                 "direction": "long_low", "select": "fraction",
                                                 "select_value": 0.2, "holding_period": 21},
                             benchmark="equal_weight_universe"),
+    "portfolio_spread": _doc("portfolio_spread", {"long": ["S01", "S04"], "short": ["S02"]},
+                             universe=["S01", "S02", "S04"]),
     "pairs_overlap": _doc("pairs", {"formation_period": 120, "trading_period": 60, "n_pairs": 3,
                                     "entry_threshold_sd": 1.0, "overlap": True}),
 }

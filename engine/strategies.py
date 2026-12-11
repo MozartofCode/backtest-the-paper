@@ -439,6 +439,23 @@ def pairs(ctx: Context) -> list:
     return targets
 
 
+# ------------------------------------------------------------- fixed portfolio spread
+
+def portfolio_spread(ctx: Context) -> list:
+    """Fixed weights in ready-made portfolios (e.g. top decile long, bottom decile short):
+    each leg is $1 per $1 of capital, split equally. Re-set to these weights on every
+    rebalance bar (the backtester trades the drift back). Skips a bar if any leg symbol has
+    no price on it."""
+    long, short = ctx.params["long"], ctx.params.get("short") or []
+    target = {s: 1.0 / len(long) for s in long}
+    target.update({s: -1.0 / len(short) for s in short})
+    out = []
+    for i in range(len(ctx.dates)):
+        ok = ctx.is_signal[i] and all(not isnan(ctx.raw[s][i]) for s in target)
+        out.append(dict(target) if ok else None)
+    return out
+
+
 GENERATORS = {
     "ma_crossover": ma_crossover,
     "breakout": breakout,
@@ -447,4 +464,5 @@ GENERATORS = {
     "volatility_managed": volatility_managed,
     "cross_sectional": cross_sectional,
     "pairs": pairs,
+    "portfolio_spread": portfolio_spread,
 }

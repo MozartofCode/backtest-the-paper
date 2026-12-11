@@ -41,7 +41,7 @@ If a command below still shows `${CLAUDE_PLUGIN_ROOT}` literally instead of a fo
 2. **Pick the family.** Read only the "Which family fits which idea" table and
    "Shared settings" in `${CLAUDE_PLUGIN_ROOT}/STRATEGIES.md`, then only the section for the family you
    pick: `ma_crossover`, `breakout`, `momentum`, `time_series_momentum`,
-   `volatility_managed`, `cross_sectional` or `pairs`. If none fits (options, intraday,
+   `volatility_managed`, `cross_sectional`, `pairs` or `portfolio_spread`. If none fits (options, intraday,
    accounting data, forecasting models as the rule...), use `unsupported`, still record
    the rules, and list why in `unsupported_features`. If it fits only roughly, list each
    difference there.

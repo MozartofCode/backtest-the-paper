@@ -301,7 +301,9 @@ def run_backtest(strategy: Strategy, data: PriceData, start=None, end=None,
             target = cap_gross(targets[i], max_gross)
             if target and first_signal_date is None:
                 first_signal_date = dates[i]
-            if not _same(target, last_target):
+            # fixed-weight spreads are re-set to target each rebalance (trading the drift);
+            # other families trade only when their target changes (DECISIONS.md #7)
+            if not _same(target, last_target) or strategy.type == "portfolio_spread":
                 pending = (dates[i], target)
         eq_series.append(equity)
         net_exp.append(sum(weights.values()))

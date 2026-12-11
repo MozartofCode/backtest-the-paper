@@ -25,6 +25,7 @@ bar's close.
 | Hold more when recent volatility is low and less when it is high | `volatility_managed` |
 | Rank many stocks by past return, 52-week-high nearness or volatility; buy one end, sell the other | `cross_sectional` |
 | Find pairs of stocks that move together and bet on gaps closing | `pairs` |
+| Buy one ready-made portfolio and sell another (e.g. the top and bottom deciles from a data library) when you don't have the individual stocks | `portfolio_spread` |
 
 ## Shared settings
 
@@ -150,3 +151,20 @@ shorts the richer stock and buys the cheaper one ($1 / n_pairs each). It closes 
 prices cross, and closes everything at the end of the trading period. Checked every bar.
 Searching pairs takes time that grows with the square of the number of stocks: about 200
 stocks is quick, 1,000 is slow in pure Python.
+
+## `portfolio_spread` (ready-made portfolios)
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `long` | yes | List of portfolio symbols to buy, $1 in total per $1 of capital, split equally |
+| `short` | no (none) | List of portfolio symbols to sell short, $1 in total, split equally. Without it the strategy is long only |
+
+Use it when a paper ranks individual stocks but you only have portfolios already sorted on
+the same signal (for example the Kenneth French deciles on past returns). The portfolios do
+the ranking; the engine only holds them. The weights are reset on every rebalance bar, so
+the book trades the drift back each month. With a short leg it needs
+`constraints.max_gross_leverage` and `constraints.borrow_fee_bps_annual`, and it is judged
+against zero rather than buy-and-hold. A report on such a test must say it is an
+**approximation, not a replication**: the portfolios' rules (breakpoints, weighting,
+holding period) are the data library's, not the paper's.
+
