@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "name": "moreira-muir-2017-market",
+  "paper": {
+    "title": "Volatility-Managed Portfolios",
+    "authors": ["Alan Moreira", "Tyler Muir"],
+    "publication_date": "2017",
+    "publication_date_page": "pdf 1: header 'THE JOURNAL OF FINANCE • VOL. , NO. 0 • XXXX 2017' (author-hosted copy; volume and month not printed)",
+    "source_file": "papers/04-moreira-muir-2017.pdf",
+    "notes": "Author-hosted published version (34 pages, text layer). PDF page = printed page (page 1 = first page of the file)."
+  },
+  "strategy_type": {"value": "volatility_managed", "source": "paper", "page": "1", "quote": "WE CONSTRUCT PORTFOLIOS THAT SCALE monthly returns by the inverse of their previous month’s realized variance, decreasing risk exposure when variance was recently high"},
+  "universe": {"value": "unspecified", "source": "paper_silent", "note": "Paper's main tradable case is the excess market return (Mkt) from Kenneth French's website (pdf 5); the symbol in the user's data must be chosen."},
+  "benchmark": {"value": "unspecified", "source": "paper_silent", "note": "Paper compares with the buy-and-hold factor: 'an overall 25% increase in the buy-and-hold Sharpe ratio' (pdf 2); symbol to be chosen."},
+  "parameters": {
+    "vol_window": {"value": 22, "source": "paper", "page": "6", "quote": "using the previous month’s realized variance as a proxy for the conditional variance", "note": "Equation (2) on the same page sums squared deviations of daily returns over d = 1/22 ... 1, i.e. 22 trading days."},
+    "vol_target_annual": {"value": "unspecified", "source": "paper_silent", "note": "Paper scales by a constant c chosen on the full sample so the managed portfolio has the buy-and-hold's standard deviation (pdf 6); footnote 6 says c does not affect the Sharpe ratio. The engine needs a fixed target instead."},
+    "scaling": {"value": "variance", "source": "paper", "page": "6", "quote": "We construct our volatility-managed portfolios by scaling an excess return by the inverse of its conditional variance."}
+  },
+  "window_unit": {"value": "trading_days", "source": "paper", "page": "5", "quote": "We use both daily and monthly data from Kenneth French’s website on the excess market return (Mkt)"},
+  "rebalance": {"value": "monthly", "source": "paper", "page": "6", "quote": "Each month our strategy increases or decreases risk exposure to the portfolio according to variation in our measure of conditional variance."},
+  "period": {
+    "start": {"value": "1926-01-01", "source": "paper", "page": "9", "quote": "The data are monthly and the sample period is 1926 to 2015 for Mkt, SMB, HML, and Mom"},
+    "end": {"value": "2015-12-31", "source": "paper", "page": "9", "quote": "The data are monthly and the sample period is 1926 to 2015 for Mkt, SMB, HML, and Mom"}
+  },
+  "costs": {
+    "commission_bps": {"value": "unspecified", "source": "paper_silent", "note": "Main results are before costs. Table IV (pdf 15) shows alphas after 1, 10 and 14 bps; no single assumption."},
+    "slippage_bps": {"value": "unspecified", "source": "paper_silent"}
+  },
+  "constraints": {
+    "max_gross_leverage": {"value": "unspecified", "source": "paper_silent", "note": "Baseline is uncapped: weight percentiles P50 0.93, P75 1.59, P90 2.64, P99 6.39 (Table V, pdf 16). Capped versions at 1 ('No leverage') and 1.5 ('50% leverage') in Tables IV-V (pdf 15-16)."}
+  },
+  "cash_rate_annual": {"value": "unspecified", "source": "paper_silent", "note": "Paper works with excess returns over the risk-free rate in French's data (pdf 5), so cash implicitly earns that rate; no number is stated."},
+  "requirements": {
+    "shorting": {"value": false, "source": "paper", "page": "8", "quote": "The managed market portfolio on its own deserves special attention because this strategy would have been easily available to the average investor in real time"},
+    "leverage": {"value": "unspecified", "source": "paper_silent", "note": "Uncapped baseline reaches about 6.4x at the 99th percentile (pdf 15)."},
+    "min_capital": {"value": "unspecified", "source": "paper_silent"},
+    "trading_frequency": {"value": "monthly", "source": "paper", "page": "6", "quote": "Each month our strategy increases or decreases risk exposure to the portfolio according to variation in our measure of conditional variance."}
+  },
+  "rules": [
+    {"id": "R1", "plain_english": "At the end of each month, measure the stock market's realized variance from the last 22 daily returns.", "page": "6"},
+    {"id": "R2", "plain_english": "For the next month, hold the market in proportion to the inverse of that variance: less when it was volatile, more when it was calm; the rest earns the risk-free rate.", "page": "1, 6"},
+    {"id": "R3", "plain_english": "A constant scales the position so the strategy's long-run volatility matches buy-and-hold (chosen on the full sample in the paper).", "page": "6, footnote 6"},
+    {"id": "R4", "plain_english": "The paper also reports versions capped at 1x (no leverage) and 1.5x, and after costs of 1, 10 and 14 bps.", "page": "15-16"}
+  ],
+  "unsupported_features": [
+    "The paper's main evidence is regression alphas against the original factor; paper-checker compares Sharpe ratios with buy-and-hold instead.",
+    "Only the market factor is tested. SMB, HML, Mom, RMW, CMA, ROE, IA, BAB and currency carry are not.",
+    "Full-sample scaling constant c is replaced by a fixed volatility target, so no hindsight is used.",
+    "The engine trades at the next day's close after month end; the paper applies the new weight to the next month's return directly (about a one-day lag)."
+  ],
+  "confirmation": {"confirmed_by_user": false, "confirmed_at": null}
+}
