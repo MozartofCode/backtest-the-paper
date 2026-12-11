@@ -1,5 +1,6 @@
 # Market data and papers: never commit (copyright / licensing)
-data/
+data/*
+!data/SOURCES.md
 papers/*
 !papers/INDEX.md
 *.pdf
