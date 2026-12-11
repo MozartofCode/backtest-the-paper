@@ -139,6 +139,23 @@ python3 paper_checker.py fetch-data --symbols ^DJI,SPY --start 1990-01-01 --end 
   download, add `*.yahoo.com` under **Settings > Capabilities > Domain allowlist**, or
   just upload a file you downloaded yourself.
 
+**Kenneth R. French Data Library (free, long US history).** The library publishes
+*returns* in percent, from 1926, for the US market and for portfolios sorted on past
+returns, size, value and more. It has no individual stocks. `tools/french_to_prices.py`
+turns a returns file into a price index (growth of $1) the engine reads. That is a change
+of format only: every output row comes from one input row, and a missing value stops the
+script rather than being filled in.
+
+- One series, e.g. the total market return (market minus risk-free, plus risk-free), with
+  the risk-free rate written as a cash-rate file:
+  `python3 tools/french_to_prices.py F-F_Research_Data_Factors_daily.csv --columns Mkt-RF,RF --symbol FF_MKT --out ff_mkt_daily.csv --rf-out ff_rf_daily.csv`
+- Every portfolio of a sorted file as its own symbol, picking the table by its title:
+  `python3 tools/french_to_prices.py 10_Portfolios_Prior_12_2.csv --table "Value Weight Returns -- Monthly" --each "Lo PRIOR,Hi PRIOR" --symbol MOM_ --out mom_deciles.csv`
+
+The library asks to be cited, and its data is built from CRSP: keep it for personal
+research and don't redistribute the files. A paper that ranks individual stocks, tested on
+these portfolios with `portfolio_spread`, is an **approximation, not a replication**.
+
 ## Checking your files
 
 Claude does this for you. By hand:

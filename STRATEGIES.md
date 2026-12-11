@@ -1,6 +1,6 @@
 # Strategy families
 
-paper-checker backtests seven families of rules. Step 1 (extract-strategy) maps a paper
+paper-checker backtests eight families of rules. Step 1 (extract-strategy) maps a paper
 onto one of them. If none fits, the paper is marked `unsupported` and gets a
 "could not test" report.
 

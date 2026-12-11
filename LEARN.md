@@ -169,7 +169,7 @@ the groups. Papers report this "long minus short" return.
 *Example:* winners rise 3% in a month, losers rise 1%: long $1 and short $1 earns 2%,
 whatever the market did.
 
-Code: `cross_sectional` and `pairs` in [engine/strategies.py](engine/strategies.py).
+Code: `cross_sectional`, `pairs` and `portfolio_spread` in [engine/strategies.py](engine/strategies.py).
 
 ### t-statistic
 

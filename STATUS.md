@@ -95,7 +95,7 @@ are up to date (`python3 tools/build_skills.py --check`).
    synthetic).
 6. **Optional:** run papers 2, 3 and 9 when their PDFs arrive. `summarize.py` picks up
    new folders automatically.
-7. Then push `main` (the user's decision; it publishes 14 local commits).
+7. Then push `main` (the user's decision; it publishes 15 local commits).
 
 ## Still not verified
 
