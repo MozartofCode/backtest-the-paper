@@ -113,6 +113,22 @@ class Summarize(unittest.TestCase):
         self.assertEqual(text.count(summarize.START), 1)
         self.assertLess(text.index(summarize.END), text.index("## Use it in the Claude app"))
 
+    def test_could_not_test_needs_no_result_files(self):
+        d = os.path.join(self.results, "missing-paper-1985")
+        os.makedirs(d)
+        write_json(os.path.join(d, "strategy.json"),
+                   {"name": "x", "paper": {"title": "T", "authors": ["Werner F. M. De Bondt", "Richard Thaler"],
+                                           "publication_date": "1985"}, "unsupported_features": ["not read"]})
+        with open(os.path.join(d, "report.md"), "w") as f:
+            f.write(REPORT.format(verdict="could not test"))
+        rows = {r["name"]: r for r in summarize.collect(self.results)}
+        r = rows["missing-paper-1985"]
+        self.assertEqual(r["paper"], "De Bondt & Thaler (1985)")
+        self.assertIsNone(r["results"])
+        md = summarize.readme_section(list(rows.values()), "c", "s.xlsx", None)
+        self.assertIn("could not test", md)
+        self.assertIn("| n/a | n/a |", md)
+
     @unittest.skipUnless(__import__("importlib").util.find_spec("openpyxl"), "openpyxl not installed")
     def test_xlsx_has_both_sheets(self):
         from openpyxl import load_workbook

@@ -75,9 +75,21 @@ def _caveats(report: str) -> List[str]:
     return out
 
 
+PARTICLES = {"de", "van", "von", "der", "den", "le", "la", "di", "da", "du"}
+
+
+def _surname(full: str) -> str:
+    """Last name, keeping particles: 'Werner F. M. De Bondt' -> 'De Bondt'."""
+    words = full.split()
+    k = len(words) - 1
+    while k > 0 and words[k - 1].lower() in PARTICLES:
+        k -= 1
+    return " ".join(words[k:])
+
+
 def _citation(strategy: dict) -> str:
     paper = strategy["paper"]
-    names = [a.split()[-1] for a in paper.get("authors", [])]
+    names = [_surname(a) for a in paper.get("authors", [])]
     who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " & " + names[-1] if names else paper["title"]
     year = str(paper.get("publication_date", ""))[:4]
     return f"{who} ({year})" if year.isdigit() else who

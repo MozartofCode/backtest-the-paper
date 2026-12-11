@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "name": "jegadeesh-titman-1993",
+  "status": "NOT EXTRACTED",
+  "paper": {
+    "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+    "authors": [
+      "Narasimhan Jegadeesh",
+      "Sheridan Titman"
+    ],
+    "publication_date": "1993",
+    "journal": "Journal of Finance 48(1), 65–91",
+    "source_file": "not available",
+    "notes": "Bibliographic details from the journal listing (EconPapers/RePEc). The paper was never read, so no rule was extracted."
+  },
+  "strategy_type": "unspecified",
+  "rules": [],
+  "unsupported_features": [
+    "The paper itself was not available: it is only published behind the Journal of Finance paywall (JSTOR, Wiley) and no copy posted by the authors, a university repository or SSRN was found. Copies uploaded by third parties were not used. No rule was extracted and nothing was backtested."
+  ],
+  "confirmation": {
+    "confirmed_by_user": false,
+    "confirmed_at": null,
+    "note": "User chose 'could not test' on 2026-12-10 rather than supply the PDF."
+  }
+}

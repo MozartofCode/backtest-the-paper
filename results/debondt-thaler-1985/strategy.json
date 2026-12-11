@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "name": "debondt-thaler-1985",
+  "status": "NOT EXTRACTED",
+  "paper": {
+    "title": "Does the Stock Market Overreact?",
+    "authors": [
+      "Werner F. M. De Bondt",
+      "Richard Thaler"
+    ],
+    "publication_date": "1985",
+    "journal": "Journal of Finance 40(3), 793–805",
+    "source_file": "not available",
+    "notes": "Bibliographic details from the journal listing (EconPapers/RePEc). The paper was never read, so no rule was extracted."
+  },
+  "strategy_type": "unspecified",
+  "rules": [],
+  "unsupported_features": [
+    "The paper itself was not available: it is only published behind the Journal of Finance paywall (JSTOR, Wiley) and no copy posted by the authors, a university repository or SSRN was found. Copies uploaded by third parties were not used. No rule was extracted and nothing was backtested."
+  ],
+  "confirmation": {
+    "confirmed_by_user": false,
+    "confirmed_at": null,
+    "note": "User chose 'could not test' on 2026-12-10 rather than supply the PDF."
+  }
+}
