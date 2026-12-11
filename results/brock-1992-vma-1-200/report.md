@@ -3,6 +3,8 @@
 Brock, Lakonishok & LeBaron (1992), *Journal of Finance*. Tested rule: the Dow above or
 below its 200-day average.
 
+**Paper's claim:** on the Dow from 1897 to 1986, days after buy signals had higher returns than days after sell signals, which had negative returns (pdf 2, abstract; pdf 10, Table II).
+
 Education only, not financial advice.
 
 ## Verdict: did not hold up

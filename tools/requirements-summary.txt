@@ -1,0 +1,3 @@
+# Only for tools/summarize.py (spreadsheet and charts). The engine needs no packages.
+openpyxl>=3.1
+matplotlib>=3.7

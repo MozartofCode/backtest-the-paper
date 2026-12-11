@@ -3,6 +3,8 @@
 Moreira & Muir (2017), *Journal of Finance*. Tested rule: hold more of the US stock market
 after calm months and less after volatile ones.
 
+**Paper's claim:** scaling the market by the inverse of last month's variance gives "an overall 25% increase in the buy-and-hold Sharpe ratio" (p. 2).
+
 Education only, not financial advice.
 
 ## Verdict: held up
