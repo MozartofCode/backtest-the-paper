@@ -1,0 +1,812 @@
+{
+  "data_label": "USER-SUPPLIED",
+  "strategy_name": "moreira-muir-2017-market",
+  "strategy_sha256": "84745157ba106f46ded5acdd6f0b6be41288eb2a904ac6e8fb7641f9b90de6cf",
+  "note": "All variations use the locked rules in strategy.json; only the listed setting changes. Publication split uses all available data on each side. Retail variations are shown for information and not counted in the verdict.",
+  "generated_at": "2026-12-10T20:48:39",
+  "variations": [
+    {
+      "id": "base",
+      "category": "base",
+      "description": "Same settings as run-backtest",
+      "changes": {},
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10500441338626842,
+        "volatility": 0.15445596444360085,
+        "sharpe": 0.4942338972578666,
+        "t_stat_mean_excess_return": 4.783981026866912,
+        "max_drawdown": -0.6725740251194546,
+        "number_of_trades": 579,
+        "turnover_per_year": 2.410225611443125,
+        "total_return": 7537.671055775618,
+        "average_gross_exposure": 1.1567152781908632
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "cost_20bps",
+      "category": "costs",
+      "description": "Trading cost 20 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 20.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.1023418573106274,
+        "volatility": 0.1544473455368327,
+        "sharpe": 0.4793447780064921,
+        "t_stat_mean_excess_return": 4.639860470991379,
+        "max_drawdown": -0.6796428543494256,
+        "number_of_trades": 579,
+        "turnover_per_year": 2.410225611443125,
+        "total_return": 6074.972635169332,
+        "average_gross_exposure": 1.1567152781908632
+      },
+      "benchmark": {
+        "cagr": 0.09678257766798026,
+        "volatility": 0.16954835775663488,
+        "sharpe": 0.42241282304893774,
+        "t_stat_mean_excess_return": 4.0887825424022815,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3865.2268030041337,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "cost_35bps",
+      "category": "costs",
+      "description": "Trading cost 35 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 35.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.09835698543652716,
+        "volatility": 0.1544513829308615,
+        "sharpe": 0.45695780500913463,
+        "t_stat_mean_excess_return": 4.4231637719940995,
+        "max_drawdown": -0.6899717649740895,
+        "number_of_trades": 579,
+        "turnover_per_year": 2.410225611443125,
+        "total_return": 4394.3055942912515,
+        "average_gross_exposure": 1.1567152781908632
+      },
+      "benchmark": {
+        "cagr": 0.09676412730876338,
+        "volatility": 0.16954835775663482,
+        "sharpe": 0.4224128230489404,
+        "t_stat_mean_excess_return": 4.088782542402307,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3859.41584087537,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "cost_50bps",
+      "category": "costs",
+      "description": "Trading cost 50 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 50.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.09438284959507248,
+        "volatility": 0.1544757772147096,
+        "sharpe": 0.4345147585922305,
+        "t_stat_mean_excess_return": 4.205924305338206,
+        "max_drawdown": -0.6999802036269203,
+        "number_of_trades": 579,
+        "turnover_per_year": 2.410225611443125,
+        "total_return": 3177.5727764114827,
+        "average_gross_exposure": 1.1567152781908632
+      },
+      "benchmark": {
+        "cagr": 0.09674564946695252,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489404,
+        "t_stat_mean_excess_return": 4.088782542402307,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3853.604878746606,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_window_11",
+      "category": "parameters",
+      "description": "vol_window = 11 (base 22)",
+      "changes": {
+        "vol_window": 11
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10125954445099183,
+        "volatility": 0.15914375900378527,
+        "sharpe": 0.4640428455746753,
+        "t_stat_mean_excess_return": 4.491744053169036,
+        "max_drawdown": -0.7478626605376999,
+        "number_of_trades": 555,
+        "turnover_per_year": 2.8230684971541775,
+        "total_return": 5564.0769358736525,
+        "average_gross_exposure": 1.176265908532394
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_window_16",
+      "category": "parameters",
+      "description": "vol_window = 16 (base 22)",
+      "changes": {
+        "vol_window": 16
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10361523509363302,
+        "volatility": 0.1582938012841784,
+        "sharpe": 0.47854940732099305,
+        "t_stat_mean_excess_return": 4.632161609602338,
+        "max_drawdown": -0.7114823080799229,
+        "number_of_trades": 570,
+        "turnover_per_year": 2.536771814819163,
+        "total_return": 6735.686607806586,
+        "average_gross_exposure": 1.1704460505797343
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_window_28",
+      "category": "parameters",
+      "description": "vol_window = 28 (base 22)",
+      "changes": {
+        "vol_window": 28
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10432383701672743,
+        "volatility": 0.1550346519158112,
+        "sharpe": 0.4892355632763542,
+        "t_stat_mean_excess_return": 4.735599207922139,
+        "max_drawdown": -0.6082893574289303,
+        "number_of_trades": 582,
+        "turnover_per_year": 2.1030051990111462,
+        "total_return": 7133.6222852776855,
+        "average_gross_exposure": 1.1554609125447783
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_window_33",
+      "category": "parameters",
+      "description": "vol_window = 33 (base 22)",
+      "changes": {
+        "vol_window": 33
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10395233805253623,
+        "volatility": 0.15489615483892166,
+        "sharpe": 0.487454439349139,
+        "t_stat_mean_excess_return": 4.718358660234956,
+        "max_drawdown": -0.6123411763199031,
+        "number_of_trades": 560,
+        "turnover_per_year": 1.85207531657945,
+        "total_return": 6922.181717771533,
+        "average_gross_exposure": 1.1533142733247714
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_target_annual_0.075",
+      "category": "parameters",
+      "description": "vol_target_annual = 0.075 (base 0.15)",
+      "changes": {
+        "vol_target_annual": 0.075
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.06991237742802103,
+        "volatility": 0.07102438413108704,
+        "sharpe": 0.5077809637234488,
+        "t_stat_mean_excess_return": 4.915111063274018,
+        "max_drawdown": -0.38286613743307374,
+        "number_of_trades": 1045,
+        "turnover_per_year": 3.0998784664621377,
+        "total_return": 419.8271608733188,
+        "average_gross_exposure": 0.5598186193174616
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_target_annual_0.1125",
+      "category": "parameters",
+      "description": "vol_target_annual = 0.1125 (base 0.15)",
+      "changes": {
+        "vol_target_annual": 0.1125
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.0956434602831504,
+        "volatility": 0.12168922061470572,
+        "sharpe": 0.5230978569638158,
+        "t_stat_mean_excess_return": 5.06337229557519,
+        "max_drawdown": -0.607319344363542,
+        "number_of_trades": 848,
+        "turnover_per_year": 3.313982744577034,
+        "total_return": 3522.1899203896824,
+        "average_gross_exposure": 0.9509259660506382
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_target_annual_0.1875",
+      "category": "parameters",
+      "description": "vol_target_annual = 0.1875 (base 0.15)",
+      "changes": {
+        "vol_target_annual": 0.1875
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.1080418771653604,
+        "volatility": 0.17972842048728246,
+        "sharpe": 0.4633302697179396,
+        "t_stat_mean_excess_return": 4.484846611699035,
+        "max_drawdown": -0.7820718449565894,
+        "number_of_trades": 384,
+        "turnover_per_year": 1.6732803172180388,
+        "total_return": 9634.832296859322,
+        "average_gross_exposure": 1.2575581745084035
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_vol_target_annual_0.225",
+      "category": "parameters",
+      "description": "vol_target_annual = 0.225 (base 0.15)",
+      "changes": {
+        "vol_target_annual": 0.225
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10653828560006295,
+        "volatility": 0.19006701679359508,
+        "sharpe": 0.4414093550169517,
+        "t_stat_mean_excess_return": 4.2726611654903985,
+        "max_drawdown": -0.853334853436527,
+        "number_of_trades": 253,
+        "turnover_per_year": 1.2038310992683658,
+        "total_return": 8533.142852326648,
+        "average_gross_exposure": 1.27358090872132
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "param_scaling_volatility",
+      "category": "parameters",
+      "description": "scaling = volatility (base variance)",
+      "changes": {
+        "scaling": "volatility"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10818587781104272,
+        "volatility": 0.15851143786392805,
+        "sharpe": 0.5028825988963258,
+        "t_stat_mean_excess_return": 4.867696904662792,
+        "max_drawdown": -0.6790952720944603,
+        "number_of_trades": 766,
+        "turnover_per_year": 2.180403529965733,
+        "total_return": 9747.446761854724,
+        "average_gross_exposure": 1.1788131753237527
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "retail_no_leverage",
+      "category": "retail",
+      "description": "No leverage: total exposure capped at 100% (base cap 1.5x)",
+      "changes": {
+        "max_gross_leverage": 1.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.08933973430150322,
+        "volatility": 0.11946347888323136,
+        "sharpe": 0.4845143488798075,
+        "t_stat_mean_excess_return": 4.68989979268137,
+        "max_drawdown": -0.5945029749295307,
+        "number_of_trades": 405,
+        "turnover_per_year": 1.1480760956005664,
+        "total_return": 2102.178704166469,
+        "average_gross_exposure": 0.8637426817431586
+      },
+      "benchmark": {
+        "cagr": 0.096794862679904,
+        "volatility": 0.1695483577566349,
+        "sharpe": 0.4224128230489376,
+        "t_stat_mean_excess_return": 4.088782542402281,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011184089656439465,
+        "total_return": 3869.100777756643,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "period_half_1",
+      "category": "periods",
+      "description": "half 1 of 2: 1926-08-02 to 1969-03-17",
+      "changes": {
+        "start": "1926-08-02",
+        "end": "1969-03-17"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "1969-03-17"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.11580499888148732,
+        "volatility": 0.14774311718759015,
+        "sharpe": 0.6553927936516963,
+        "t_stat_mean_excess_return": 4.485742989997538,
+        "max_drawdown": -0.6725740251194546,
+        "number_of_trades": 240,
+        "turnover_per_year": 2.1878738247257936,
+        "total_return": 105.74550982627515,
+        "average_gross_exposure": 1.1538879280524368
+      },
+      "benchmark": {
+        "cagr": 0.09410933167002167,
+        "volatility": 0.17511747913952808,
+        "sharpe": 0.4756431207746894,
+        "t_stat_mean_excess_return": 3.255471856606205,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.023461587872559097,
+        "total_return": 45.22529941908846,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "period_half_2",
+      "category": "periods",
+      "description": "half 2 of 2: 1969-03-18 to 2015-12-31",
+      "changes": {
+        "start": "1969-03-18",
+        "end": "2015-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1969-03-18",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.09414136507850146,
+        "volatility": 0.1608896771149231,
+        "sharpe": 0.3408588388971026,
+        "t_stat_mean_excess_return": 2.3329599622878323,
+        "max_drawdown": -0.49694042756948364,
+        "number_of_trades": 340,
+        "turnover_per_year": 2.645407297020626,
+        "total_return": 66.31844431534135,
+        "average_gross_exposure": 1.1585215315147652
+      },
+      "benchmark": {
+        "cagr": 0.09915682607192777,
+        "volatility": 0.1638036831675334,
+        "sharpe": 0.36562921925772246,
+        "t_stat_mean_excess_return": 2.5024973162814947,
+        "max_drawdown": -0.5456553592960458,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.021373398092340103,
+        "total_return": 82.38036638052334,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": []
+    },
+    {
+      "id": "period_third_1",
+      "category": "periods",
+      "description": "third 1 of 3: 1926-08-02 to 1953-06-18",
+      "changes": {
+        "start": "1926-08-02",
+        "end": "1953-06-18"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "1953-06-18"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.08342827956765775,
+        "volatility": 0.154263883494697,
+        "sharpe": 0.4828040046900294,
+        "t_stat_mean_excess_return": 2.697928065942514,
+        "max_drawdown": -0.6725740251194546,
+        "number_of_trades": 194,
+        "turnover_per_year": 2.7056703847257904,
+        "total_return": 7.616697409188216,
+        "average_gross_exposure": 1.0470830537128892
+      },
+      "benchmark": {
+        "cagr": 0.07043917209191375,
+        "volatility": 0.20253584958021806,
+        "sharpe": 0.35841427719398056,
+        "t_stat_mean_excess_return": 2.0028332993984996,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.037205867372924514,
+        "total_return": 5.23091637930318,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "period_third_2",
+      "category": "periods",
+      "description": "third 2 of 3: 1953-06-19 to 1984-10-11",
+      "changes": {
+        "start": "1953-06-19",
+        "end": "1984-10-11"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1953-06-19",
+        "end": "1984-10-11"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.11315870738101097,
+        "volatility": 0.14709896275747134,
+        "sharpe": 0.4528948291459476,
+        "t_stat_mean_excess_return": 2.5309552009186214,
+        "max_drawdown": -0.5172756675605683,
+        "number_of_trades": 143,
+        "turnover_per_year": 1.7849323745177803,
+        "total_return": 27.696752601369777,
+        "average_gross_exposure": 1.3104485135178585
+      },
+      "benchmark": {
+        "cagr": 0.10756732723513784,
+        "volatility": 0.11835597435319499,
+        "sharpe": 0.4881637444477728,
+        "t_stat_mean_excess_return": 2.7280518310175856,
+        "max_drawdown": -0.48159643064869684,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.031935822331030865,
+        "total_return": 23.510555988014403,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": []
+    },
+    {
+      "id": "period_third_3",
+      "category": "periods",
+      "description": "third 3 of 3: 1984-10-12 to 2015-12-31",
+      "changes": {
+        "start": "1984-10-12",
+        "end": "2015-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1984-10-12",
+        "end": "2015-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.11369881521197578,
+        "volatility": 0.1615756535939407,
+        "sharpe": 0.5331427203751194,
+        "t_stat_mean_excess_return": 2.979412115412942,
+        "max_drawdown": -0.40239203362851783,
+        "number_of_trades": 244,
+        "turnover_per_year": 2.88319092470723,
+        "total_return": 27.836855817994405,
+        "average_gross_exposure": 1.1095601222340314
+      },
+      "benchmark": {
+        "cagr": 0.10872911219514303,
+        "volatility": 0.1766968309444774,
+        "sharpe": 0.4767253403851798,
+        "t_stat_mean_excess_return": 2.664129510890811,
+        "max_drawdown": -0.5456553592960457,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.03203385370987546,
+        "total_return": 24.079274598395507,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "pre_publication",
+      "category": "publication",
+      "description": "Data before publication: 1926-08-02 to 2016-12-30",
+      "changes": {
+        "start": "1926-08-02",
+        "end": "2016-12-30"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1926-08-02",
+        "end": "2016-12-30"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.10528209085897333,
+        "volatility": 0.154449876423088,
+        "sharpe": 0.49822291027936677,
+        "t_stat_mean_excess_return": 4.848260475353699,
+        "max_drawdown": -0.6725740251194546,
+        "number_of_trades": 587,
+        "turnover_per_year": 2.4369639546689803,
+        "total_return": 8520.085710680358,
+        "average_gross_exposure": 1.1566698665590258
+      },
+      "benchmark": {
+        "cagr": 0.09719706427159958,
+        "volatility": 0.16923042763676502,
+        "sharpe": 0.4271474499589418,
+        "t_stat_mean_excess_return": 4.1566175622530865,
+        "max_drawdown": -0.8407399476636452,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.011060473003664114,
+        "total_return": 4386.493309207053,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": true,
+      "warnings": []
+    },
+    {
+      "id": "post_publication",
+      "category": "publication",
+      "description": "Data after publication: 2017-01-03 to 2026-10-30",
+      "changes": {
+        "start": "2017-01-03",
+        "end": "2026-10-30"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2017-01-03",
+        "end": "2026-10-30"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.13062820172940603,
+        "volatility": 0.1614270727456364,
+        "sharpe": 0.6860277396554835,
+        "t_stat_mean_excess_return": 2.1477804408371357,
+        "max_drawdown": -0.22798767845249857,
+        "number_of_trades": 89,
+        "turnover_per_year": 3.4832283413920337,
+        "total_return": 2.3391531581775413,
+        "average_gross_exposure": 1.0585562349807032
+      },
+      "benchmark": {
+        "cagr": 0.1476987684420079,
+        "volatility": 0.18710667485994578,
+        "sharpe": 0.6965994491302097,
+        "t_stat_mean_excess_return": 2.18087780632768,
+        "max_drawdown": -0.34195756137013433,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.10182603847226095,
+        "total_return": 2.868568242353635,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": []
+    }
+  ]
+}
