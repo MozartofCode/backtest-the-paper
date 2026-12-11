@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "name": "george-hwang-2004",
+  "status": "NOT EXTRACTED",
+  "paper": {
+    "title": "The 52-Week High and Momentum Investing",
+    "authors": [
+      "Thomas J. George",
+      "Chuan-Yang Hwang"
+    ],
+    "publication_date": "2004",
+    "journal": "Journal of Finance 59(5), 2145–2176",
+    "source_file": "not available",
+    "notes": "Bibliographic details from the journal listing. The paper was never read, so no rule was extracted."
+  },
+  "strategy_type": "unspecified",
+  "rules": [],
+  "unsupported_features": [
+    "Needs individual-stock prices including delisted companies (licensed data such as CRSP); no permitted substitute exists. The paper itself was also not available. No rule was extracted and nothing was backtested."
+  ],
+  "confirmation": {
+    "confirmed_by_user": false,
+    "confirmed_at": null,
+    "note": "User chose 'could not test' on 2026-12-10."
+  }
+}
