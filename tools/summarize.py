@@ -268,13 +268,15 @@ def readme_section(rows: List[dict], charts_rel: str, xlsx_rel: str, index_path:
     if any(r["synthetic"] for r in rows):
         out += ["> **Rows marked SYNTHETIC use random prices and say nothing about real markets.**", ""]
     # 1. short table everyone can read
-    out += ["| Paper | Verdict | What was tested | Period | Yearly growth (buy-and-hold) | "
+    out += ["| Paper | Verdict | What was tested | Years | Yearly growth (buy-and-hold) | "
             "Sharpe ratio (buy-and-hold) | Worst fall (buy-and-hold) |",
             "|---|---|---|---|---|---|---|"]
     for r in rows:
         m = metrics(r)
         label = " **SYNTHETIC**" if r["synthetic"] else ""
-        cells = [f"[{r['paper']}]({r['report']}){label}", f"**{r['verdict']}**", r["tested"], period_text(r)]
+        per = r["results"]["actual_period"] if r["results"] else None
+        years = f"{per['start'][:4]}–{per['end'][:4]}" if per else "n/a"
+        cells = [f"[{r['paper']}]({r['report']}){label}", f"**{r['verdict']}**", r["tested"], years]
         if m:
             cells += [f"{pct(m['cagr'])} ({pct(m['bench_cagr'])})", f"{num(m['sharpe'])} ({num(m['bench_sharpe'])})",
                       f"{pct(m['max_drawdown'])} ({pct(m['bench_max_drawdown'])})"]
