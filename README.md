@@ -89,6 +89,12 @@ CAGR = yearly growth after costs. Sharpe = return per unit of risk, above the ca
 - **Brock, Lakonishok & LeBaron (1992)**: `data/yahoo/DJI_daily.csv` (YAHOO_FINANCE, downloaded 2026-12-10); test window 1993-01-04 to 2025-12-31.
 - **Moreira & Muir (2017)**: `data/french/derived/ff_mkt_daily.csv` (KEN_FRENCH_DATA_LIBRARY); test window 1926-08-02 to 2015-12-31.
 
+**Data credits:**
+
+- Yahoo Finance (downloaded with `yfinance`); the prices belong to their providers and appear here only as charts, the data itself is not redistributed.
+- [FRED](https://fred.stlouisfed.org/), Federal Reserve Bank of St. Louis (3-month Treasury bill rate).
+- [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), returns built from CRSP data; cited as the library asks.
+
 Education only, not financial advice.
 
 <!-- results:end -->

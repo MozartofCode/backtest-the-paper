@@ -32,6 +32,42 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 LOW_COST_SUFFIX = "-cost5bps"
 NOTICE = "Education only, not financial advice."
 
+# How each data source is credited (terms checked in data/SOURCES.md): short form for
+# charts, long form for the README.
+CITATIONS = {
+    "KEN_FRENCH_DATA_LIBRARY": ("Kenneth R. French Data Library",
+                                "[Kenneth R. French Data Library]"
+                                "(https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), "
+                                "returns built from CRSP data; cited as the library asks"),
+    "YAHOO_FINANCE": ("Yahoo Finance",
+                      "Yahoo Finance (downloaded with `yfinance`); the prices belong to their providers "
+                      "and appear here only as charts, the data itself is not redistributed"),
+    "FRED": ("FRED",
+             "[FRED](https://fred.stlouisfed.org/), Federal Reserve Bank of St. Louis "
+             "(3-month Treasury bill rate)"),
+}
+
+
+def _source_tags(row: dict) -> List[str]:
+    """Source tags of every file a result used: price files, plus the cash-rate file
+    (tagged by the folder it came from)."""
+    r = row["results"] or {}
+    tags = [t for f in r.get("data_files", []) for t in f.get("source_tags", [])]
+    cash = (r.get("cash_rate") or {}).get("path", "") if isinstance(r.get("cash_rate"), dict) else ""
+    if "/fred/" in "/" + cash:
+        tags.append("FRED")
+    elif "/french/" in "/" + cash:
+        tags.append("KEN_FRENCH_DATA_LIBRARY")
+    return list(dict.fromkeys(tags))
+
+
+def chart_credit(rows: List[dict]) -> str:
+    if any(r["synthetic"] for r in rows):
+        return "SYNTHETIC data (random prices)"
+    names = [CITATIONS[t][0] if t in CITATIONS else "user-supplied data"
+             for r in rows for t in _source_tags(r)]
+    return "Data: " + "; ".join(dict.fromkeys(names)) if names else ""
+
 
 class SummaryError(Exception):
     pass
@@ -256,6 +292,10 @@ def readme_section(rows: List[dict], charts_rel: str, xlsx_rel: str, index_path:
     for r in tested:
         files = ", ".join(_file_text(f) for f in r["results"].get("data_files", []))
         out.append(f"- **{r['paper']}**: {files}; test window {period_text(r)}.")
+    used = list(dict.fromkeys(t for r in tested for t in _source_tags(r)))
+    if used:
+        out += ["", "**Data credits:**", ""]
+        out += [f"- {CITATIONS[t][1]}." if t in CITATIONS else f"- {t}: user-supplied data." for t in used]
     out += ["", NOTICE, "", END]
     return "\n".join(out) + "\n"
 
@@ -420,7 +460,7 @@ def write_charts(rows: List[dict], outdir: str) -> List[str]:
         ax.set_ylabel("Value of $1 (log scale)")
         ax.legend(frameon=False, fontsize=9)
         ax.grid(alpha=0.25)
-        written.append(_save(fig, plt, os.path.join(outdir, f"equity_{r['name']}.png")))
+        written.append(_save(fig, plt, os.path.join(outdir, f"equity_{r['name']}.png"), chart_credit([r])))
 
         fig, ax = plt.subplots(figsize=(8, 3))
         for series, label, color in ((strat, "Strategy", "#1f5fa8"), (bench, bname, "#9a9a9a")):
@@ -433,7 +473,7 @@ def write_charts(rows: List[dict], outdir: str) -> List[str]:
         ax.set_ylabel("Drawdown (%)")
         ax.legend(frameon=False, fontsize=9, loc="lower left")
         ax.grid(alpha=0.25)
-        written.append(_save(fig, plt, os.path.join(outdir, f"drawdown_{r['name']}.png")))
+        written.append(_save(fig, plt, os.path.join(outdir, f"drawdown_{r['name']}.png"), chart_credit([r])))
 
     if tested:
         fig, ax = plt.subplots(figsize=(8, 0.6 * len(tested) + 1.5))
@@ -449,12 +489,14 @@ def write_charts(rows: List[dict], outdir: str) -> List[str]:
         lo, hi = min(vals + [0]), max(vals + [0])
         pad = (hi - lo) * 0.25 or 1
         ax.set_xlim(lo - pad, hi + pad)
-        written.append(_save(fig, plt, os.path.join(outdir, "after_cost_excess_cagr.png")))
+        written.append(_save(fig, plt, os.path.join(outdir, "after_cost_excess_cagr.png"), chart_credit(tested)))
     return written
 
 
-def _save(fig, plt, path):
+def _save(fig, plt, path, credit=""):
     fig.text(0.99, 0.01, NOTICE, ha="right", va="bottom", fontsize=7, color="#666666")
+    if credit:
+        fig.text(0.01, 0.01, credit, ha="left", va="bottom", fontsize=7, color="#666666")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(path, dpi=120, metadata={"Software": None})
     plt.close(fig)

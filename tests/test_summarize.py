@@ -77,6 +77,10 @@ class Summarize(unittest.TestCase):
         self.assertIn(summarize.num(res["strategy"]["sharpe"]), md)
         self.assertIn("**SYNTHETIC**", md)
         self.assertIn("Education only, not financial advice.", md)
+        self.assertEqual(summarize.chart_credit(rows), "SYNTHETIC data (random prices)")
+        real = dict(r, synthetic=False, results={"data_files": [{"source_tags": ["YAHOO_FINANCE"]}],
+                                                 "cash_rate": {"path": "data/fred/DTB3.csv"}})
+        self.assertEqual(summarize.chart_credit([real]), "Data: Yahoo Finance; FRED")
         self.assertTrue(md.startswith(summarize.START) and md.rstrip().endswith(summarize.END))
 
     def test_missing_result_file_fails_loudly(self):
