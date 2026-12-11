@@ -94,6 +94,10 @@ def _tested(report: str, path: str) -> str:
     return " ".join(m.group(1).split()).rstrip(".")
 
 
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
 def _verdict(report: str, path: str) -> str:
     m = re.search(r"^## Verdict:\s*(.+)$", report, re.M)
     if not m:
@@ -158,7 +162,7 @@ def collect(results_dir: str) -> List[dict]:
         rp = os.path.relpath(os.path.join(d, "report.md"), ROOT)
         claim = _report_field(report, "Paper's claim", rp)
         row = {"name": name, "paper": _citation(strategy), "title": strategy["paper"]["title"],
-               "claim": claim[:1].upper() + claim[1:], "tested": _tested(report, rp),
+               "claim": claim[:1].upper() + claim[1:], "tested": _cap(_tested(report, rp)),
                "caveats": _caveats(report), "report": os.path.relpath(os.path.join(d, "report.md"), ROOT),
                "strategy": strategy, "results": None, "stress": None, "low_cost": None}
         verdict = _verdict(report, rp)
@@ -263,7 +267,26 @@ def readme_section(rows: List[dict], charts_rel: str, xlsx_rel: str, index_path:
            f"Spreadsheet with every stress variation: [{os.path.basename(xlsx_rel)}]({xlsx_rel}).", ""]
     if any(r["synthetic"] for r in rows):
         out += ["> **Rows marked SYNTHETIC use random prices and say nothing about real markets.**", ""]
-    out += ["| Paper | Claim | What was tested | Period | CAGR | Benchmark CAGR | Sharpe (benchmark) | "
+    # 1. short table everyone can read
+    out += ["| Paper | Verdict | What was tested | Period | Yearly growth (buy-and-hold) | "
+            "Sharpe ratio (buy-and-hold) | Worst fall (buy-and-hold) |",
+            "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        m = metrics(r)
+        label = " **SYNTHETIC**" if r["synthetic"] else ""
+        cells = [f"[{r['paper']}]({r['report']}){label}", f"**{r['verdict']}**", r["tested"], period_text(r)]
+        if m:
+            cells += [f"{pct(m['cagr'])} ({pct(m['bench_cagr'])})", f"{num(m['sharpe'])} ({num(m['bench_sharpe'])})",
+                      f"{pct(m['max_drawdown'])} ({pct(m['bench_max_drawdown'])})"]
+        else:
+            cells += ["n/a"] * 3
+        out.append("| " + " | ".join(_md(c) for c in cells) + " |")
+    out += ["", "Yearly growth is after trading costs. The Sharpe ratio is return per unit of risk "
+            "above the cash rate; higher is better. Each paper's name links to its full report.", ""]
+
+    # 2. every column, folded away
+    out += ["<details>", "<summary>Full table: claim, turnover, costs, after publication, caveats</summary>", "",
+            "| Paper | Claim | What was tested | Period | CAGR | Benchmark CAGR | Sharpe (benchmark) | "
             "Max drawdown | Turnover / year | After costs | After publication | Verdict | Caveats |",
             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -278,9 +301,9 @@ def readme_section(rows: List[dict], charts_rel: str, xlsx_rel: str, index_path:
         cells += [after_costs_text(r), after_publication_text(r), f"**{r['verdict']}**",
                   "; ".join(r["caveats"]) or "see report"]
         out.append("| " + " | ".join(_md(c) for c in cells) + " |")
-    out += ["", "CAGR = yearly growth after costs. Sharpe = return per unit of risk, above the cash "
-            "rate. After costs: strategy CAGR minus benchmark CAGR at the base cost, then the "
-            "preregistered low-cost run, then the Sharpe ratio at the highest stress cost.", ""]
+    out += ["", "CAGR = yearly growth after costs. After costs: strategy CAGR minus benchmark CAGR at "
+            "the base cost, then the preregistered low-cost run, then the Sharpe ratio at the highest "
+            "stress cost.", "", "</details>", ""]
     tested = [r for r in rows if r["results"]]
     if tested:
         out += [f"![After-cost CAGR minus benchmark CAGR]({charts_rel}/after_cost_excess_cagr.png)", ""]

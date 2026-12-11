@@ -215,3 +215,11 @@ Each entry: what I chose, and why. Change any of them if you disagree.
     symbol**, so a deciles file becomes ten price indexes. A missing value (-99.99) stops it
     rather than being filled in.
 
+
+## Results in the README (10 December 2026)
+60. **The README results section, `results/summary.xlsx` and `docs/results/*.png` are
+    generated** by `tools/summarize.py` from each paper's result files; nothing is typed by
+    hand. It fails if a file is missing or a report's verdict disagrees with the engine.
+    The README shows a short table first (verdict, growth, Sharpe ratio, worst fall, each
+    against buy-and-hold) and folds the full table away; every chart and the section's
+    "Data credits" name the data sources.
