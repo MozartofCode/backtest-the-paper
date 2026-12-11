@@ -146,8 +146,12 @@ def run_stress(strategy: Strategy, data: PriceData, base_results: dict,
              "publication date unspecified in strategy.json")
     else:
         pub = _parse(pub_raw)
-        before = [d for d in dates if d < pub]
-        after = [d for d in dates if d >= pub]
+        # Never start before the base window: data before it only warms up indicators
+        # (a split starting earlier would have no warm-up and sit in cash). The after-side
+        # may run past the window's end, to use data published later.
+        first = _parse(start)
+        before = [d for d in dates if first <= d < pub]
+        after = [d for d in dates if d >= max(pub, first)]
         if len(before) < min_bars:
             skip("pre_publication", "publication", f"Before publication ({pub})",
                  f"only {len(before)} {freq} bars of data before {pub}")

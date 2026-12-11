@@ -153,6 +153,9 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(cats, {"base", "costs", "parameters", "periods", "publication"})
         ids = {v["id"]: v for v in st["variations"]}
         self.assertEqual(ids["pre_publication"]["status"], "ran")
+        # data before the test window (2008) only warms up indicators; the split starts
+        # at the window start, not at the first price
+        self.assertGreaterEqual(ids["pre_publication"]["changes"]["start"], "2009-01-01")
         self.assertEqual(ids["post_publication"]["status"], "ran")
         # the base variation reproduces results.json exactly
         self.assertEqual(ids["base"]["strategy"]["cagr"], res["strategy"]["cagr"])

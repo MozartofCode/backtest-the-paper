@@ -25,3 +25,7 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# Backtest results on real (licensed) prices: the curves and trade lists contain price data
+results/*/results.json
+!results/demo-*/results.json

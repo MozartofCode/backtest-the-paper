@@ -1,0 +1,621 @@
+{
+  "data_label": "USER-SUPPLIED",
+  "strategy_name": "brock-1992-vma-1-200",
+  "strategy_sha256": "58b4fdcecf25d21f0029b1ae48344982d68230751748e74a4e2f1a8825485e48",
+  "note": "All variations use the locked rules in strategy.json; only the listed setting changes. Publication split uses all available data on each side. Retail variations are shown for information and not counted in the verdict.",
+  "generated_at": "2026-12-10T20:39:51",
+  "variations": [
+    {
+      "id": "base",
+      "category": "base",
+      "description": "Same settings as run-backtest",
+      "changes": {},
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.04063792164324376,
+        "volatility": 0.1120516121788755,
+        "sharpe": 0.19647863667133822,
+        "t_stat_mean_excess_return": 1.128005011095582,
+        "max_drawdown": -0.4257026174372518,
+        "number_of_trades": 299,
+        "turnover_per_year": 9.063801975267658,
+        "total_return": 2.7212348829944437,
+        "average_gross_exposure": 0.7544239797760924
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "cost_20bps",
+      "category": "costs",
+      "description": "Trading cost 20 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 20.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.03123435995049917,
+        "volatility": 0.11218425702613845,
+        "sharpe": 0.11539270364487023,
+        "t_stat_mean_excess_return": 0.6624819377844806,
+        "max_drawdown": -0.4664053385231568,
+        "number_of_trades": 299,
+        "turnover_per_year": 9.063801975267658,
+        "total_return": 1.7582774489867075,
+        "average_gross_exposure": 0.7544239797760924
+      },
+      "benchmark": {
+        "cagr": 0.08442851209366298,
+        "volatility": 0.17578290079630904,
+        "sharpe": 0.4125360699606122,
+        "t_stat_mean_excess_return": 2.3684140019337336,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.49509343470796,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "cost_35bps",
+      "category": "costs",
+      "description": "Trading cost 35 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 35.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.017270739625745213,
+        "volatility": 0.11252875034292921,
+        "sharpe": -0.005865957528904842,
+        "t_stat_mean_excess_return": -0.03367709385395875,
+        "max_drawdown": -0.5405670016404942,
+        "number_of_trades": 299,
+        "turnover_per_year": 9.063801975267658,
+        "total_return": 0.7592182096077715,
+        "average_gross_exposure": 0.7544239797760924
+      },
+      "benchmark": {
+        "cagr": 0.08437906764451819,
+        "volatility": 0.17578290079630904,
+        "sharpe": 0.412536069960613,
+        "t_stat_mean_excess_return": 2.368414001933738,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.473307222130744,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "cost_50bps",
+      "category": "costs",
+      "description": "Trading cost 50 bps per unit traded (base 10)",
+      "changes": {
+        "cost_bps": 50.0
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.0034755876190573076,
+        "volatility": 0.11304639587062723,
+        "sharpe": -0.1261865528094988,
+        "t_stat_mean_excess_return": -0.7244505881832394,
+        "max_drawdown": -0.6198851091793613,
+        "number_of_trades": 299,
+        "turnover_per_year": 9.063801975267658,
+        "total_return": 0.12126236869395113,
+        "average_gross_exposure": 0.7544239797760924
+      },
+      "benchmark": {
+        "cagr": 0.08432955097163108,
+        "volatility": 0.175782900796309,
+        "sharpe": 0.41253606996061276,
+        "t_stat_mean_excess_return": 2.3684140019337367,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.451521009553526,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "param_slow_window_100",
+      "category": "parameters",
+      "description": "slow_window = 100 (base 200)",
+      "changes": {
+        "slow_window": 100
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.03169965454993018,
+        "volatility": 0.10710006798898664,
+        "sharpe": 0.11981598951862069,
+        "t_stat_mean_excess_return": 0.6878764983109007,
+        "max_drawdown": -0.48248704706499657,
+        "number_of_trades": 463,
+        "turnover_per_year": 14.035251888123497,
+        "total_return": 1.799630427129299,
+        "average_gross_exposure": 0.7060310581437342
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "param_slow_window_150",
+      "category": "parameters",
+      "description": "slow_window = 150 (base 200)",
+      "changes": {
+        "slow_window": 150
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.037070696374517764,
+        "volatility": 0.11027960474122062,
+        "sharpe": 0.1666550900720103,
+        "t_stat_mean_excess_return": 0.9567848184954163,
+        "max_drawdown": -0.3932445187682079,
+        "number_of_trades": 383,
+        "turnover_per_year": 11.610154369657234,
+        "total_return": 2.3227068990640523,
+        "average_gross_exposure": 0.7297459973516311
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "param_slow_window_250",
+      "category": "parameters",
+      "description": "slow_window = 250 (base 200)",
+      "changes": {
+        "slow_window": 250
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.04265996492787849,
+        "volatility": 0.11422059464069138,
+        "sharpe": 0.21194136593229945,
+        "t_stat_mean_excess_return": 1.2167782048996236,
+        "max_drawdown": -0.38008504738062854,
+        "number_of_trades": 241,
+        "turnover_per_year": 7.305606274379617,
+        "total_return": 2.967326431214005,
+        "average_gross_exposure": 0.7740459853135909
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "param_slow_window_300",
+      "category": "parameters",
+      "description": "slow_window = 300 (base 200)",
+      "changes": {
+        "slow_window": 300
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.04597277261978472,
+        "volatility": 0.11614901243164219,
+        "sharpe": 0.23766332903005014,
+        "t_stat_mean_excess_return": 1.364450764934803,
+        "max_drawdown": -0.42350500300868466,
+        "number_of_trades": 219,
+        "turnover_per_year": 6.638704456801395,
+        "total_return": 3.4049947337003106,
+        "average_gross_exposure": 0.7854821235102926
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold",
+        "first position signal only on 1993-03-09 (not enough price history before the start to compute the indicators)"
+      ]
+    },
+    {
+      "id": "param_ma_type_exponential",
+      "category": "parameters",
+      "description": "ma_type = exponential (base simple)",
+      "changes": {
+        "ma_type": "exponential"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.04129113084716507,
+        "volatility": 0.11399422733039272,
+        "sharpe": 0.2005638465639076,
+        "t_stat_mean_excess_return": 1.1514586410080483,
+        "max_drawdown": -0.4724827487860377,
+        "number_of_trades": 323,
+        "turnover_per_year": 9.791331230807536,
+        "total_return": 2.799068464568529,
+        "average_gross_exposure": 0.7771758757674251
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "period_half_1",
+      "category": "periods",
+      "description": "half 1 of 2: 1993-01-04 to 2009-06-26",
+      "changes": {
+        "start": "1993-01-04",
+        "end": "2009-06-26"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2009-06-26"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.029891183877580163,
+        "volatility": 0.11020417113136535,
+        "sharpe": 0.003902524098411552,
+        "t_stat_mean_excess_return": 0.015840686374595615,
+        "max_drawdown": -0.4257026174372518,
+        "number_of_trades": 172,
+        "turnover_per_year": 10.440917400698021,
+        "total_return": 0.6245012248001889,
+        "average_gross_exposure": 0.6888995906573562
+      },
+      "benchmark": {
+        "cagr": 0.058404350475464994,
+        "volatility": 0.18536865373334713,
+        "sharpe": 0.20980683916947676,
+        "t_stat_mean_excess_return": 0.8516242961527554,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.060703008143593154,
+        "total_return": 1.5474287994609006,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "period_half_2",
+      "category": "periods",
+      "description": "half 2 of 2: 2009-06-29 to 2025-12-31",
+      "changes": {
+        "start": "2009-06-29",
+        "end": "2025-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2009-06-29",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.05149543614924168,
+        "volatility": 0.11389125413356775,
+        "sharpe": 0.38282746037605175,
+        "t_stat_mean_excess_return": 1.5541172377277785,
+        "max_drawdown": -0.20715726838927506,
+        "number_of_trades": 127,
+        "turnover_per_year": 7.693937634765301,
+        "total_return": 1.290676544887444,
+        "average_gross_exposure": 0.8199325950890708
+      },
+      "benchmark": {
+        "cagr": 0.11036202264797956,
+        "volatility": 0.16565900453421264,
+        "sharpe": 0.6368375866835625,
+        "t_stat_mean_excess_return": 2.5852906949926737,
+        "max_drawdown": -0.37086171368168475,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.06058218610051418,
+        "total_return": 4.629392339370143,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "period_third_1",
+      "category": "periods",
+      "description": "third 1 of 3: 1993-01-04 to 2003-12-26",
+      "changes": {
+        "start": "1993-01-04",
+        "end": "2003-12-26"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2003-12-26"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.05493318300454919,
+        "volatility": 0.12015298004808375,
+        "sharpe": 0.17857535345190495,
+        "t_stat_mean_excess_return": 0.591839968549081,
+        "max_drawdown": -0.4257026174372518,
+        "number_of_trades": 123,
+        "turnover_per_year": 11.209019461077846,
+        "total_return": 0.7982684237404474,
+        "average_gross_exposure": 0.7298663777537017
+      },
+      "benchmark": {
+        "cagr": 0.1091561696724841,
+        "volatility": 0.1713061214543299,
+        "sharpe": 0.4616714380963998,
+        "t_stat_mean_excess_return": 1.5300857823953393,
+        "max_drawdown": -0.37846266661727734,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.09113023952095808,
+        "total_return": 2.1168697584928737,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "period_third_2",
+      "category": "periods",
+      "description": "third 2 of 3: 2003-12-29 to 2014-12-26",
+      "changes": {
+        "start": "2003-12-29",
+        "end": "2014-12-26"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2003-12-29",
+        "end": "2014-12-26"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.02796993444572915,
+        "volatility": 0.1013333378982476,
+        "sharpe": 0.18661806983478543,
+        "t_stat_mean_excess_return": 0.6184953883429171,
+        "max_drawdown": -0.17813660655718366,
+        "number_of_trades": 87,
+        "turnover_per_year": 7.914508094645081,
+        "total_return": 0.35423595258391005,
+        "average_gross_exposure": 0.7385337667027808
+      },
+      "benchmark": {
+        "cagr": 0.0509005960309965,
+        "volatility": 0.18145543322283422,
+        "sharpe": 0.28871409025872674,
+        "t_stat_mean_excess_return": 0.9568651820948059,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.09097135740971357,
+        "total_return": 0.7259002131159811,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "period_third_3",
+      "category": "periods",
+      "description": "third 3 of 3: 2014-12-29 to 2025-12-31",
+      "changes": {
+        "start": "2014-12-29",
+        "end": "2025-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "2014-12-29",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.03854638671173394,
+        "volatility": 0.11385810558720619,
+        "sharpe": 0.21946557813467868,
+        "t_stat_mean_excess_return": 0.7273596179431139,
+        "max_drawdown": -0.20715726838927584,
+        "number_of_trades": 91,
+        "turnover_per_year": 8.268097014925372,
+        "total_return": 0.5163032860351606,
+        "average_gross_exposure": 0.7941495124593716
+      },
+      "benchmark": {
+        "cagr": 0.0930286648912726,
+        "volatility": 0.17450841572315193,
+        "sharpe": 0.4876633572165857,
+        "t_stat_mean_excess_return": 1.616229005954822,
+        "max_drawdown": -0.37086171368168475,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.09085820895522388,
+        "total_return": 1.6618589808715236,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    },
+    {
+      "id": "pre_publication",
+      "category": "publication",
+      "description": "Before publication (1992-12-01)",
+      "status": "skipped",
+      "reason": "only 0 daily bars of data before 1992-12-01"
+    },
+    {
+      "id": "post_publication",
+      "category": "publication",
+      "description": "Data after publication: 1993-01-04 to 2025-12-31",
+      "changes": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "status": "ran",
+      "period": {
+        "start": "1993-01-04",
+        "end": "2025-12-31"
+      },
+      "hurdle": "benchmark",
+      "strategy": {
+        "cagr": 0.04063792164324376,
+        "volatility": 0.1120516121788755,
+        "sharpe": 0.19647863667133822,
+        "t_stat_mean_excess_return": 1.128005011095582,
+        "max_drawdown": -0.4257026174372518,
+        "number_of_trades": 299,
+        "turnover_per_year": 9.063801975267658,
+        "total_return": 2.7212348829944437,
+        "average_gross_exposure": 0.7544239797760924
+      },
+      "benchmark": {
+        "cagr": 0.084461435041008,
+        "volatility": 0.17578290079630907,
+        "sharpe": 0.4125360699606127,
+        "t_stat_mean_excess_return": 2.3684140019337363,
+        "max_drawdown": -0.5377856039829441,
+        "number_of_trades": 1,
+        "turnover_per_year": 0.030313718980828287,
+        "total_return": 13.509617576426104,
+        "average_gross_exposure": 1.0
+      },
+      "beats_hurdle": false,
+      "warnings": [
+        "data/yahoo/DJI_daily.csv: downloaded from Yahoo Finance with yfinance (unofficial; personal use only). Yahoo history can be shorter than a paper's sample, and Yahoo has no delisted stocks (survivorship bias); index symbols (^DJI) are price indexes with no dividends, which flatters timing rules against buy-and-hold"
+      ]
+    }
+  ]
+}

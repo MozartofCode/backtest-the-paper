@@ -173,7 +173,7 @@ def cmd_check_data(a) -> int:
                             "today's stocks, results will have survivorship bias")
     if start != "unspecified" and end != "unspecified":
         ps, pe = _parse(start), _parse_end(end)
-        for c in ([data.coverage(x) for x in syms if x in data.closes] if uni != "all_in_data"
+        for c in ([data.coverage(x) for x in dict.fromkeys(syms) if x in data.closes] if uni != "all_in_data"
                   else [data.coverage(bench)] if bench in data.closes else []):
             if c["available"]:
                 if dt.date.fromisoformat(c["first"]) > ps:

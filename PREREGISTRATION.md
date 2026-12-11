@@ -125,4 +125,18 @@ the label is shown next to the verdict.
 
 ## Amendments
 
-None yet.
+### 1. Publication split starts at the test window (10 December 2026, after seeing paper 1's results)
+
+**What changed:** the before/after-publication variations now start no earlier than the
+test window's start date. Data before the window is only for warming up indicators. The
+after-publication side may still run past the window's end.
+
+**Why:** in paper 1 the test window starts in 1993, and 1992 was there only to warm up
+the 200-day average. The engine ran a "before publication" variation on 1992 alone. With
+no warm-up the strategy sat in cash all year, so that row was meaningless, and it was
+counted (as a failure) in the verdict. This is a bug fix in `engine/stress.py`, with a
+test in `tests/test_strategy_and_cli.py`.
+
+**Effect on paper 1:** that row is now skipped (no data before publication inside the
+window). The verdict is unchanged, *did not hold up*, because the base case already
+missed its hurdle.
